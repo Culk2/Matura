@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flash Kartice — Slovenščina Matura 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e0b;
+    --surface: #1a1914;
+    --card: #1e1c15;
+    --card-hover: #232117;
+    --border: #2e2c22;
+    --border-hover: #3d3a2a;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #8a6e2a;
+    --cream: #f0e8d0;
+    --muted: #7a7260;
+    --muted2: #5a5447;
+    --green: #4a7c59;
+    --green-light: #7fc49a;
+    --green-bg: rgba(74,124,89,0.15);
+    --red: #8b3a3a;
+    --red-light: #c98080;
+    --red-bg: rgba(139,58,58,0.15);
+    --accent: #7a5c2e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BG texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(201,168,76,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 90%, rgba(122,92,46,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    z-index: 1;
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(26,21,8,0.8) 0%, transparent 100%);
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+  header p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 0.4rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* MAIN LAYOUT */
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 4rem;
+  }
+
+  /* MODE TABS */
+  .mode-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px;
+  }
+  .mode-tab {
+    flex: 1;
+    padding: 0.55rem 0.75rem;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.97rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .mode-tab:hover { color: var(--cream); background: rgba(255,255,255,0.04); }
+  .mode-tab.active {
+    background: var(--card);
+    color: var(--gold);
+    border: 1px solid var(--border-hover);
+    font-weight: 600;
+  }
+
+  /* STATS ROW */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 1.2rem;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.65rem 0.5rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--cream);
+    line-height: 1;
+  }
+  .stat-num.green { color: var(--green-light); }
+  .stat-num.red   { color: var(--red-light); }
+  .stat-num.gold  { color: var(--gold); }
+  .stat-lbl { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 3px; }
+
+  /* PROGRESS */
+  .progress-wrap { margin-bottom: 1.5rem; }
+  .progress-track {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    color: var(--muted2);
+    margin-top: 5px;
+  }
+
+  /* FILTER BAR */
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+    align-items: center;
+  }
+  .filter-label { font-size: 0.88rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .filter-tag {
+    font-size: 0.88rem;
+    padding: 0.25rem 0.8rem;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  .filter-tag:hover { border-color: var(--gold-dim); color: var(--gold); }
+  .filter-tag.active { background: rgba(201,168,76,0.1); border-color: var(--gold-dim); color: var(--gold-light); }
+
+  /* ========== FLASH CARD ========== */
+  .flash-wrap { perspective: 1200px; margin-bottom: 1rem; }
+  .flash-card {
+    position: relative;
+    width: 100%;
+    min-height: 240px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+  }
+  .flash-card.flipped { transform: rotateY(180deg); }
+
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .fc-face:hover { border-color: var(--border-hover); }
+  .fc-front { }
+  .fc-back  { transform: rotateY(180deg); border-color: var(--accent); background: #1c1a10; }
+
+  .fc-tag {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--gold-dim);
+    margin-bottom: 1rem;
+    padding: 0.25rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+  }
+  .fc-back .fc-tag { border-color: var(--accent); color: var(--gold); }
+  .fc-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted2);
+    margin-bottom: 0.8rem;
+  }
+  .fc-back .fc-label { color: var(--gold-dim); }
+  .fc-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 2.8vw, 1.5rem);
+    color: var(--cream);
+    line-height: 1.55;
+  }
+  .fc-back .fc-text { font-family: 'Source Sans 3', sans-serif; font-size: 1.15rem; font-weight: 300; }
+  .fc-hint {
+    position: absolute;
+    bottom: 1rem;
+    right: 1.2rem;
+    font-size: 0.85rem;
+    color: var(--muted2);
+  }
+
+  /* FLASH CONTROLS */
+  .flash-controls {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .btn {
+    padding: 0.5rem 1.1rem;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--cream);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.97rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.03em;
+  }
+  .btn:hover { border-color: var(--border-hover); background: var(--card-hover); }
+  .btn.green { border-color: var(--green); color: var(--green-light); }
+  .btn.green:hover { background: var(--green-bg); }
+  .btn.red { border-color: var(--red); color: var(--red-light); }
+  .btn.red:hover { background: var(--red-bg); }
+  .btn.gold { border-color: var(--gold-dim); color: var(--gold); }
+  .btn.gold:hover { background: rgba(201,168,76,0.08); }
+
+  /* ========== QUIZ ========== */
+  .quiz-tag-pill {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.2rem 0.7rem;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+  .quiz-q {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.15rem, 2.8vw, 1.4rem);
+    color: var(--cream);
+    line-height: 1.55;
+    margin-bottom: 1.4rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+  .quiz-opts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1rem; }
+  .quiz-opt {
+    width: 100%;
+    text-align: left;
+    padding: 0.95rem 1.2rem;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--cream);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 1rem;
+    font-weight: 300;
+    cursor: pointer;
+    transition: all 0.15s;
+    line-height: 1.4;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--border-hover); background: var(--card-hover); }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-opt.correct { background: var(--green-bg); border-color: var(--green); color: var(--green-light); }
+  .quiz-opt.wrong   { background: var(--red-bg);   border-color: var(--red);   color: var(--red-light); }
+  .quiz-opt.show-correct { background: var(--green-bg); border-color: var(--green); color: var(--green-light); }
+  .quiz-feedback {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.55;
+    display: none;
+    margin-bottom: 1rem;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-next-row { display: flex; justify-content: flex-end; }
+
+  /* DONE SCREEN */
+  .done-screen {
+    text-align: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3rem 2rem;
+    display: none;
+  }
+  .done-screen.show { display: block; }
+  .done-screen h2 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .done-score { font-size: 3rem; font-family: 'Playfair Display', serif; color: var(--cream); margin: 1rem 0; }
+  .done-screen p { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.5rem; }
+
+  /* SECTIONS */
+  #flash-section, #quiz-section { display: none; }
+  #flash-section.active, #quiz-section.active { display: block; }
+
+  /* RESPONSIVE */
+  @media (max-width: 500px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .fc-face { padding: 1.5rem 1.2rem; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+  .flash-wrap, .quiz-q, .quiz-opts { animation: fadeIn 0.25s ease; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="slovenscina.html"><h2>Nazaj</h2></a>
+  <h1>Flash Kartice &amp; Kviz</h1>
+  <p>Slovenščina &nbsp;·&nbsp; Poklicna matura 2025 &nbsp;·&nbsp; 65 kartic</p>
+</header>
+
+<div class="app">
+
+  <!-- MODE TABS -->
+  <div class="mode-tabs">
+    <button class="mode-tab active" onclick="setMode('flash')" id="tab-flash">🃏 Flash kartice</button>
+    <button class="mode-tab" onclick="setMode('quiz')"  id="tab-quiz">🧠 Kviz</button>
+    <button class="mode-tab" onclick="setMode('missing')" id="tab-missing">❌ Samo napačne</button>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="stat-num gold" id="st-total">65</div><div class="stat-lbl">Skupaj</div></div>
+    <div class="stat"><div class="stat-num"       id="st-seen">0</div><div class="stat-lbl">Videno</div></div>
+    <div class="stat"><div class="stat-num green" id="st-ok">0</div><div class="stat-lbl">Pravilno</div></div>
+    <div class="stat"><div class="stat-num red"   id="st-err">0</div><div class="stat-lbl">Napačno</div></div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="prog"></div></div>
+    <div class="progress-label"><span id="prog-lbl">0 / 65</span><span id="prog-pct">0 %</span></div>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-bar" id="filter-bar">
+    <span class="filter-label">Tema:</span>
+    <button class="filter-tag active" onclick="filterTag('Vse')" data-tag="Vse">Vse</button>
+  </div>
+
+  <!-- ===== FLASH SECTION ===== -->
+  <div id="flash-section" class="active">
+    <div class="flash-wrap" id="flash-wrap">
+      <div class="flash-card" id="fc" onclick="flipCard()">
+        <div class="fc-face fc-front">
+          <div class="fc-tag" id="fc-tag-f">—</div>
+          <div class="fc-label">Vprašanje — klikni za odgovor ↩</div>
+          <div class="fc-text" id="fc-q"></div>
+          <div class="fc-hint">klikni</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-tag" id="fc-tag-b">—</div>
+          <div class="fc-label">Odgovor</div>
+          <div class="fc-text" id="fc-a"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flash-controls">
+      <button class="btn red"   onclick="markCard(false)">✗ Nisem vedel</button>
+      <button class="btn green" onclick="markCard(true)">✓ Sem vedel</button>
+      <button class="btn"       onclick="prevCard()">← Nazaj</button>
+      <button class="btn gold"  onclick="shuffleDeck()">⇄ Premeši</button>
+    </div>
+
+    <div class="done-screen" id="flash-done">
+      <h2>Krog zaključen!</h2>
+      <div class="done-score" id="flash-score">—</div>
+      <p>Sem vedel / skupaj videnih kartic</p>
+      <button class="btn gold" onclick="resetFlash()">↩ Ponovi vse</button>
+      &nbsp;
+      <button class="btn red" onclick="setMode('missing')" id="btn-missing-done">↩ Samo napačne</button>
+    </div>
+  </div>
+
+  <!-- ===== QUIZ SECTION ===== -->
+  <div id="quiz-section">
+    <div class="quiz-tag-pill" id="q-tag">—</div>
+    <div class="quiz-q" id="q-text"></div>
+    <div class="quiz-opts" id="q-opts"></div>
+    <div class="quiz-feedback" id="q-feedback"></div>
+    <div class="quiz-next-row">
+      <button class="btn gold" onclick="nextQuiz()" id="q-next" style="display:none">Naslednje →</button>
+    </div>
+    <div class="done-screen" id="quiz-done">
+      <h2>Kviz končan!</h2>
+      <div class="done-score" id="quiz-score">—</div>
+      <p>pravilnih odgovorov</p>
+      <button class="btn gold" onclick="setMode('quiz')">↩ Ponovi kviz</button>
+      &nbsp;
+      <button class="btn red" onclick="setMode('missing')">❌ Samo napačne</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const ALL_CARDS = [
+  {q:"Kaj je PRILIKE (parabola)?", a:"Kratka biblijska poučna zgodba — primer iz vsakdanjega življenja ponazarja verski nauk. Hkrati prinaša resnico iz življenja.", tag:"Biblija"},
+  {q:"Kje je objavljena Prilika o izgubljenem sinu?", a:"Nova zaveza, Lukov evangelij (2. st.). Biblijo je za Slovence prevedel Jurij Dalmatin leta 1584.", tag:"Biblija"},
+  {q:"Naštej 3 slogovne značilnosti Prilike o izgubljenem sinu.", a:"Antiteze (bil je mrtev in je oživel), mnogovezje (in rekel in šel in pogledal), stopnjevanje, stalne svetopisemske besedne zveze.", tag:"Biblija"},
+  {q:"Razloži sestavo Biblije (Stara in Nova zaveza).", a:"Stara zaveza: 22 knjig v hebrejščini — zakoni, preroki, spisi (čas pred Kristusom). Nova zaveza: 27 knjig — Kristusovo življenje; prevedena v grščino in latinščino.", tag:"Biblija"},
+  {q:"Kaj je Homersko vprašanje?", a:"Kako je lahko SLEP pevec Homer napisal dve tako obsežni pesnitvi (Iliadо in Odisejo)?", tag:"Homer"},
+  {q:"Kateri mit je osnova Iliade?", a:"Mit o trojanski vojni — Paris ugrabi Heleno, Grki pod Agamemnonom oblegajo Trojo 10 let in jo zavzamejo z lesenega konja (Odisejeva ideja).", tag:"Homer"},
+  {q:"Katero leto trojanske vojne opisuje Iliada? Koliko verzov ima in kakšen je verz?", a:"10. leto vojne (51 dni); 15.000 verzov; verz je HEKSAMETER (šestomer).", tag:"Homer"},
+  {q:"Kaj so HOMERSKE PRIMERE?", a:"Dolge primere: 5 verzov + 'kot' + 5 verzov. Ena od tipičnih Homerjevih slogovnih značilnosti.", tag:"Homer"},
+  {q:"Kdo je Ahilov prijatelj, ki ga ubije Hektor? Kaj sledi?", a:"PATROKLES. Po njegovi smrti se Ahil vrne v boj in ubije Hektorja. Hektorjevo truplo vrne Priamu.", tag:"Homer"},
+  {q:"Naštej 3 značilnosti junaškega epa.", a:"Epska širina (15.000 verzov), epski junak (ima šibko točko — Ahil: peta), bogovi aktivno posegajo v dogajanje.", tag:"Homer"},
+  {q:"Kaj je KATARZA v antičnem gledališču?", a:"Duševno očiščenje gledalcev — s čustvovanjem z junakom se duševno očistijo. Cilj antične tragedije.", tag:"Sofoklej"},
+  {q:"Razloži temeljni dramski konflikt Antigone.", a:"Kreon: napisani DRŽAVNI zakoni (človekovi). Antigona: večni nenapisani BOŽJI zakoni. Spopad dveh vrednot — domovina/država vs. božja pravica/ljubezen.", tag:"Sofoklej"},
+  {q:"Kaj pomeni 'junak je kriv brez krivde' (tragičnost)?", a:"Ojdip je hotel preprečiti prerokbo, a jo je s tem uresničil. Antigona stremi k višjemu cilju. Fizično propadeta, a sta moralna zmagovalca.", tag:"Sofoklej"},
+  {q:"Kakšno je antično gledališče? Naštej 3 značilnosti.", a:"Polkrožno gledališče (amfiteater); samo moški igralci z maskami; zbor je ključna vloga — glasnik modrosti, vpliva na dogajanje.", tag:"Sofoklej"},
+  {q:"Kaj so Brižinski spomeniki?", a:"Najstarejši ohranjeni zapisi v slovenskem jeziku (~1000 n.š.) in najstarejše slovansko besedilo v latinici (karolinška minuskula).", tag:"Brižinski"},
+  {q:"Kje so bili Brižinski spomeniki najdeni in kdo jih je dokazal?", a:"Najdeni 1803 v Freisingu (Brižine); Jernej Kopitar je 1836 dokazal, da so slovenska (ne starocerkvenoslovanska); hranijo jih v Münchnu.", tag:"Brižinski"},
+  {q:"Kaj vsebuje II. Brižinski spomenik?", a:"Pridiga o grehu in pokori. Govori o tem, kako bi morali živeti, da bomo po sodbi odrešeni. Opozarja: pred Bogom grehov ne moremo skriti.", tag:"Brižinski"},
+  {q:"Kaj je PRIDIGA kot polliterarna vrsta?", a:"Verska polliterarna vrsta — govorjeno besedilo za oznanjanje verskega nauka. Zgradba (Trubar): eksampl 1 + eksampl 2 + pridično sporočilo.", tag:"Brižinski"},
+  {q:"Zakaj je Lepa Vida ŽENSKA BALADA?", a:"Opeva usodo deklet/žena/vdov; prevladujeta otožnost in žalost; junakinja postane žrtev lastnih strasti — hrepenenja po boljšem življenju.", tag:"Lepa Vida"},
+  {q:"Kakšno je zgodovinsko ozadje Lepe Vide?", a:"V 9.–11. st. so Saraceni plenili po Sredozemlju in ugrabljali mlada dekleta. Pesem je znana v vsaj 19 različicah.", tag:"Lepa Vida"},
+  {q:"Naštej 5 slogovnih prvin Lepe Vide.", a:"Narečni jezik, pomanjševalnice (sirotica), ukrasni pridevki (črn zamorc), ponavljanja, ljudska števila (3 nedelje), personifikacija (luna, sonce govorita).", tag:"Lepa Vida"},
+  {q:"Naštej 4 značilnosti ljudskega slovstva.", a:"Anonimnost, ustno izročilo, več različic, preprost narečni jezik, ponavljanja, ukrasni pridevki, pomanjševalnice.", tag:"Lepa Vida"},
+  {q:"Kaj je PROTESTANTIZEM / REFORMACIJA?", a:"Versko in politično gibanje 16. st., ki se odcepi od Rima. Martin Luther 1517 (95 tez). Zahteva: bogoslužje v narodnem jeziku, odprava odpustkov, celibata.", tag:"Trubar"},
+  {q:"Kaj je Trubarjevo najpomembnejše delo in prva knjiga?", a:"Cerkvena ordninga (Cerkveni red). Prva slov. tiskana knjiga: Abecednik in Katekizem (1550, najprej gotika, nato bohoričica).", tag:"Trubar"},
+  {q:"Kakšno je sporočilo pridigе Proti zidavi cerkva?", a:"Nasprotuje praznoverju in cerkveni razkošnosti. Kritizira katoliške duhovnike, ki vernike izkoriščajo in se bogatijo na njihov račun.", tag:"Trubar"},
+  {q:"Naštej 3 značilnosti Trubarjevega jezika.", a:"Dolenjsko narečje, popačenke iz nemščine (farmošter), nemški člen EN (en gospod), besedni red z glagolom na koncu, nižje pogovorne besede.", tag:"Trubar"},
+  {q:"Kdaj je slovensko razsvetljenstvo? Kdo so ključni predstavniki?", a:"1768–1809. Baron Žiga Zois (mecen), Vodnik, Linhart, Kopitar, Kumerdej, Japelj.", tag:"Linhart"},
+  {q:"Kateri so 3 viri komičnosti v Matičku se ženi?", a:"Situacijska (zamenjave oseb), besedna (pomenljiva imena: Naletel, Žužek, Bodalo), karakterna (značaji = imena).", tag:"Linhart"},
+  {q:"Kakšne razsvetljenske ideje zastopa lik Matička?", a:"Pamet, iznajdljivost, pogum, samozavest, pravica do enostavne sreče — vsak jo ima. Človeka cenimo po tem, kaj je, ne kaj ima.", tag:"Linhart"},
+  {q:"Čigava priredba je Linhartoва komedija in kdaj je bila prvič uprizorjena?", a:"Priredba Mozartovega/Da Ponteja Figara. V knjigi 1790, na odru šele 1848 (bila preveč kritična do oblasti).", tag:"Linhart"},
+  {q:"Naštej 5 romantičnih značilnosti.", a:"Čustva, domišljija, hrepenenje, beg v preteklost, razočaranje nad stvarnostjo, svoboda kot pravica, ljubezenska lirika prevladuje.", tag:"Romantika"},
+  {q:"Razloži zgradbo Sonetnega venca.", a:"14 sonetov + Magistrale. Magistrale ima akrostih (PRIMICOVI JULJI). Verzi Magistral prepletejo sonete v venec (krožna zgradba).", tag:"Prešeren"},
+  {q:"Kakšne teme so v Sonetnem vencu? Kje je vrh?", a:"Ljubezenska, domovinska, bivanjska, poetološka. Vrh: 7. in 8. sonet (Orfej, kritika slov. zgodovine).", tag:"Prešeren"},
+  {q:"Kakšna je zgradba Krsta pri Savici (3 deli)?", a:"Posvetilni sonet Čopu (lirika), Uvod (epika, tercine, sintetično, 26 kitic), Krst (lirika, oktava, analitično).", tag:"Prešeren"},
+  {q:"Kakšna je ideja Uvoda Krsta pri Savici?", a:"Bolje umreti, kot biti nesvoboden — svoboda je najpomembnejša vrednota.", tag:"Prešeren"},
+  {q:"Razloži zgradbo Zdravljice (koliko kitic, oblika, kakšen je vrh).", a:"8 kitic v obliki ČAŠE (likovna pesem). Okvir: 1. in 8. kitica. Vrh: 7. kitica — vsi narodi = danes himna RS.", tag:"Prešeren"},
+  {q:"Zakaj je bila Zdravljica cenzurirana?", a:"Zahteva po enakopravnosti narodov. Prvič objavljena šele 1848. Fran Miklošič je cenzuriral 4. kitico (panslovanstvo).", tag:"Prešeren"},
+  {q:"Kaj je objektivni realizem? Naštej 2 predstavnika.", a:"Stvarnost prikazuje nepristransko in objektivno. Predstavniki: Flaubert, Turgenjev, Gončarov, Lev Tolstoj.", tag:"Realizem"},
+  {q:"Zakaj je Gospa Bovary tipičen realistični roman?", a:"Snov iz vsakdanjega življenja (časopis), malomeščanski sloj, personalni pripovedovalec, objektivni opis, socialne razmere vplivajo na osebo.", tag:"Flaubert"},
+  {q:"Opiši značaj Eme Bovary in njene motivacije.", a:"Razklana med realnostjo in romantičnimi predstavami; egocentrična; ne sprejme vsakdanjega življenja → bankrot → samomor s strupom.", tag:"Flaubert"},
+  {q:"Kaj je psihološki realizem? Kdo ga predstavlja?", a:"Prikazuje protislovne, patološke osebnosti v zapletenih psiholoških položajih. Osrednji predstavnik: Dostojevski.", tag:"Dostojevski"},
+  {q:"Razloži Raskolnikovovo teorijo o nadčloveku.", a:"Redki posamezniki (Napoleon) so nad zakoni — v imenu dobrega jim je dovoljeno vse, celo umor. Ostali so 'uši', ki morajo ubogati.", tag:"Dostojevski"},
+  {q:"Kakšna je ideja Zločina in kazni?", a:"V svetu brez boga je dovoljeno vse — a tak svet je brez vrednot. Vrednote dajejo človeku trdnost v odnosih z drugimi.", tag:"Dostojevski"},
+  {q:"Kaj je NATURALIZEM? Začetnik?", a:"Skrajna oblika realizma (po 1870). Življenje določajo dednost, okolje, zgodovinsko obdobje. Začetnik: Emile Zola.", tag:"Ibsen/Naturalizem"},
+  {q:"Naštej 4 smeri evropske moderne.", a:"Nova romantika, simbolizem, dekadenca, impresionizem.", tag:"Moderna"},
+  {q:"Kaj je DEKADENCA?", a:"Poudarek na posamezniku, čutnosti, bolestnih stanjih; estetika grdega; larpurlartizem (umetnost zaradi umetnosti).", tag:"Moderna"},
+  {q:"Kaj je IMPRESIONIZEM v književnosti?", a:"Beleženje trenutnih vtisov iz narave; pesnik naredi refleksijo — prenese vtis na svojo notranjost in razmišlja o sebi, smislu, obstoju.", tag:"Moderna"},
+  {q:"Zakaj je Saloma POETIČNA DRAMA?", a:"Dramsko besedilo s pesniškim jezikom; mistični, zgodovinski motivi s simboličnim pomenom; med dramatiko in liriko.", tag:"Wilde"},
+  {q:"Kakšna je vloga simbola LUNE v Salomi?", a:"Vsaka oseba jo vidi drugačno (bela, rumena, rdeča...) — simbol za duhovno stanje, v katerem se nahaja.", tag:"Wilde"},
+  {q:"Kaj je PODOKNICA? Zakaj je Ketteva pesem Na trgu podoknica?", a:"Večerna ljubezenska pesem trubadurjev. Na trgu: nočni čas, ljubezenska izpoved pod oknom, tožba.", tag:"Kette"},
+  {q:"Razloži ONOMATOPOJO v pesmi Na trgu.", a:"'Rosice prše in vodice šume' — šumniki in sičniki zvočno ponazorijo šumenje vodnjaka.", tag:"Kette"},
+  {q:"Kakšna je osrednja tema pesmi Ko dobrave se mrače (Murn)?", a:"TUJSTVO — pesnik je skrajno osamljen, njegov klic ne doseže drugega. V 4. kitici želi dejavnejše življenje, a se vda v usodo.", tag:"Murn"},
+  {q:"Naštej simbole v črtici Kostanj posebne sorte in razloži enega.", a:"Kostanj = vitalnost; enooka Marjeta = popačenost vojne; zlati hrošči = bogati zajedalci; pokopališče = žrtve 1. sv. vojne.", tag:"Cankar"},
+  {q:"Opiši lik Martina Kačurja.", a:"Učitelj idealista, ki pod pritiskom opusti ideale. Je zguba (ne zdrži) ali žrtev (krivična družba ga uniči) — odvisno od razlage.", tag:"Cankar"},
+  {q:"Kakšna je simetrična zgradba Martina Kačurja?", a:"3 deli × 3 poglavja. Kraji: Zapolje (pol leta), Blatni Dol (11 let), Laze (8 let). Dva pripovedovalca: personalni + vsevedni.", tag:"Cankar"},
+  {q:"Kaj je MODERNIZEM v 1. pol. 20. st.?", a:"Prikazuje posameznikovo zavest, občutke, misli; spremenjen slog brez vezanosti na slovnična pravila (notranji monolog, tok zavesti).", tag:"Kafka"},
+  {q:"Kaj pomeni motiv preobrazbe v Kafkini Preobrazbi?", a:"Ostane NEpojasnjen (v pravljicah izvemo vzrok). Simbolni pomen: posameznikovo doživljanje sebe in medčloveških odnosov.", tag:"Kafka"},
+  {q:"Kaj je EKSPRESIONIZEM?", a:"Expressio = iztis. Klic po duhovni revoluciji, boljšem človeku. Teme: stiska, strah, obup, smrt. Pesem = krik, klic, svarilo.", tag:"Kosovel"},
+  {q:"Kakšna je tema in sporočilo Kosovelove Ekstaze smrti?", a:"Propad zahodne kapitalistične Evrope zaradi nemoralnega človeka. Rešitev: ko se bo človek duhovno preobrazil v boljšega.", tag:"Kosovel"},
+  {q:"Razloži dve ideji v noveli Matkova Tina.", a:"Religiozna: odrešitev z nebes (Marija pomaga). Socialna: novo rojeno bitje nosi naprej duh upora proti krivičnosti.", tag:"Pregelj"},
+  {q:"Kaj je SIMULTANO GLEDALIŠČE?", a:"Dogajanje poteka SOČASNO v več sobah hkrati — scena členjena na odprte sobe; ni posameznih prizorov. Tehnika Gruma v Dogodku v mestu Gogi.", tag:"Grum"},
+  {q:"Kaj so SAMORASTNIKI in kakšna je ideja novele?", a:"9 Mete in Ožbejevih nezakonskih otrok. Ideja: mali človek se ne sme podrediti — narod si bo skupaj priboril pravice.", tag:"Voranc"},
+  {q:"Kaj je SOCIALNI REALIZEM (1930–1941)?", a:"Prikazuje malega človeka (delavci, kmetje, hlapci). Socialne razlike, status določa položaj. Prevladuje epika. Predstavniki: Voranc, Kranjec, Bevk.", tag:"Voranc"},
+  {q:"Kaj pomeni naslov Croquis (Menart)?", a:"V francoščini: skica, osnutek. Pesnik v kavarni riše po razliti luži — podzavestno slika svet, ki si ga želi (hišica, klopca, lepa žena).", tag:"Menart"},
+  {q:"Razloži metaforo JUŽNEGA OTOKA (Kovič).", a:"Otok = najidealnejši del pesnikove ranljive osebnosti; možnost čistega bivanja. Beseda JE (ležeče) = možnost, ne trdno dejstvo.", tag:"Kovič"},
+  {q:"Kaj so GROTESKNE PRVINE?", a:"Spoj grdega in smešnega. Popačeni liki/dogodki, ki delujejo komično, a skrivajo strah in stisko. Najdemo pri Grumu, Strniši, Jančarju.", tag:"Groteskno"},
+  {q:"Opiši eksistencialistični položaj Berka v Menuetu za kitaro.", a:"Prvoosebni intelektualec, netipičen partizan. Svoboda = ideal. V vojni odnosi pristni. Ne izbere položaja, a nosi odgovornost zanj.", tag:"Zupan"},
+  {q:"Kaj je metafora VELIKEGA BRILJANTNEGA VALČKA?", a:"Metafora za sistem in ravnanje posameznika v njem: tisti, ki ga vzdržujejo, in žrtve sistema. Ujetnik želje mora ostati — uresničena želja = konec svobode.", tag:"Jančar"},
+];
+
+const TAGS = ['Vse', ...new Set(ALL_CARDS.map(c=>c.tag))];
+
+let mode = 'flash';
+let activeTags = new Set(['Vse']);
+let deck = [];
+let idx = 0;
+let seenSet = new Set();
+let okCount = 0, errCount = 0;
+let wrongCards = [];
+let quizIdx = 0;
+let quizAnswered = false;
+let quizOk = 0, quizErr = 0;
+
+// Build filter buttons
+const fb = document.getElementById('filter-bar');
+TAGS.forEach(t => {
+  if(t==='Vse') return;
+  const b = document.createElement('button');
+  b.className = 'filter-tag';
+  b.textContent = t;
+  b.dataset.tag = t;
+  b.onclick = () => filterTag(t);
+  fb.appendChild(b);
+});
+
+function getFilteredCards() {
+  if(activeTags.has('Vse')) return [...ALL_CARDS];
+  return ALL_CARDS.filter(c=>activeTags.has(c.tag));
+}
+
+function filterTag(tag) {
+  if(tag==='Vse') {
+    activeTags = new Set(['Vse']);
+  } else {
+    activeTags.delete('Vse');
+    if(activeTags.has(tag)) activeTags.delete(tag);
+    else activeTags.add(tag);
+    if(activeTags.size===0) activeTags.add('Vse');
+  }
+  document.querySelectorAll('.filter-tag').forEach(b=>{
+    b.classList.toggle('active', activeTags.has(b.dataset.tag));
+  });
+  resetCurrentMode();
+}
+
+function resetCurrentMode() {
+  okCount=0; errCount=0; seenSet.clear(); wrongCards=[];
+  deck = getFilteredCards().sort(()=>Math.random()-0.5);
+  idx = 0;
+  document.getElementById('st-total').textContent = deck.length;
+  updateStats();
+  if(mode==='flash') { hideDone(); renderFlash(); }
+  else { quizIdx=0; quizOk=0; quizErr=0; hideDone(); renderQuiz(); }
+}
+
+function setMode(m) {
+  mode = m;
+  ['flash','quiz','missing'].forEach(x=>{
+    document.getElementById('tab-'+x).classList.toggle('active', x===m);
+  });
+  document.getElementById('flash-section').classList.toggle('active', m!=='quiz');
+  document.getElementById('quiz-section').classList.toggle('active', m==='quiz');
+
+  if(m==='missing') {
+    if(wrongCards.length===0 && quizErr===0){
+      alert('Še nimaš napačnih odgovorov. Najprej reši kartice ali kviz!');
+      setMode('flash'); return;
+    }
+    deck = wrongCards.length>0?[...wrongCards]:[...ALL_CARDS].filter(c=>c._wrong);
+    wrongCards=[]; okCount=0; errCount=0; seenSet.clear(); idx=0;
+    document.getElementById('st-total').textContent = deck.length;
+    updateStats(); hideDone(); renderFlash();
+    return;
+  }
+  resetCurrentMode();
+}
+
+function hideDone() {
+  document.getElementById('flash-done').classList.remove('show');
+  document.getElementById('quiz-done').classList.remove('show');
+}
+
+/* ---- FLASH ---- */
+function renderFlash() {
+  if(deck.length===0) return;
+  if(idx>=deck.length) {
+    document.getElementById('flash-score').textContent = okCount + ' / ' + seenSet.size;
+    document.getElementById('flash-done').classList.add('show');
+    return;
+  }
+  const c = deck[idx];
+  document.getElementById('fc-tag-f').textContent = c.tag;
+  document.getElementById('fc-tag-b').textContent = c.tag;
+  document.getElementById('fc-q').textContent = c.q;
+  document.getElementById('fc-a').textContent = c.a;
+  document.getElementById('fc').classList.remove('flipped');
+  hideDone();
+}
+
+function flipCard() {
+  if(idx>=deck.length) return;
+  document.getElementById('fc').classList.toggle('flipped');
+  seenSet.add(idx);
+  updateStats();
+}
+
+function markCard(ok) {
+  if(idx>=deck.length) return;
+  if(!seenSet.has(idx)) { flipCard(); return; }
+  if(ok) okCount++;
+  else { errCount++; wrongCards.push(deck[idx]); }
+  idx++;
+  renderFlash(); updateStats();
+}
+
+function prevCard() {
+  if(idx>0) { idx--; seenSet.delete(idx); renderFlash(); updateStats(); }
+}
+
+function shuffleDeck() {
+  deck = getFilteredCards().sort(()=>Math.random()-0.5);
+  idx=0; seenSet.clear(); okCount=0; errCount=0; wrongCards=[];
+  updateStats(); hideDone(); renderFlash();
+}
+
+function resetFlash() {
+  deck = getFilteredCards().sort(()=>Math.random()-0.5);
+  idx=0; seenSet.clear(); okCount=0; errCount=0; wrongCards=[];
+  document.getElementById('st-total').textContent = deck.length;
+  updateStats(); hideDone(); renderFlash();
+}
+
+/* ---- QUIZ ---- */
+function renderQuiz() {
+  if(quizIdx>=deck.length) {
+    document.getElementById('quiz-score').textContent = quizOk + ' / ' + deck.length;
+    document.getElementById('quiz-done').classList.add('show');
+    return;
+  }
+  quizAnswered = false;
+  const c = deck[quizIdx];
+  document.getElementById('q-tag').textContent = c.tag;
+  document.getElementById('q-text').textContent = c.q;
+  document.getElementById('q-feedback').className = 'quiz-feedback';
+  document.getElementById('q-next').style.display = 'none';
+  document.getElementById('quiz-done').classList.remove('show');
+
+  const others = ALL_CARDS.filter(x=>x.a!==c.a).sort(()=>Math.random()-0.5).slice(0,3);
+  const opts = [...others.map(x=>x.a), c.a].sort(()=>Math.random()-0.5);
+  const div = document.getElementById('q-opts');
+  div.innerHTML = '';
+  opts.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.textContent = o.length>130 ? o.substring(0,130)+'…' : o;
+    b._full = o;
+    b.onclick = () => selectOpt(b, o, c.a);
+    div.appendChild(b);
+  });
+  seenSet.add(quizIdx);
+  updateStats();
+}
+
+function selectOpt(btn, chosen, correct) {
+  if(quizAnswered) return;
+  quizAnswered = true;
+  const isOk = (chosen === correct) || correct.startsWith(chosen.replace('…','').substring(0,60));
+  document.querySelectorAll('.quiz-opt').forEach(b => {
+    b.disabled = true;
+    if(b._full === correct || correct.startsWith(b._full.replace('…','').substring(0,60))) b.classList.add('show-correct');
+  });
+  if(isOk) { btn.classList.add('correct'); quizOk++; okCount++; }
+  else { btn.classList.add('wrong'); quizErr++; errCount++; wrongCards.push(deck[quizIdx]); }
+  const fb = document.getElementById('q-feedback');
+  fb.className = 'quiz-feedback show';
+  fb.innerHTML = (isOk
+    ? '<span style="color:var(--green-light)">✓ Pravilno!</span> '
+    : '<span style="color:var(--red-light)">✗ Napačno.</span> ') +
+    '<span style="color:var(--muted)">' + correct + '</span>';
+  document.getElementById('q-next').style.display = 'inline-block';
+  updateStats();
+}
+
+function nextQuiz() { quizIdx++; renderQuiz(); }
+
+/* ---- STATS ---- */
+function updateStats() {
+  document.getElementById('st-seen').textContent = seenSet.size;
+  document.getElementById('st-ok').textContent = okCount;
+  document.getElementById('st-err').textContent = errCount;
+  const pct = deck.length>0 ? Math.round((mode==='quiz'?quizIdx:idx)/deck.length*100) : 0;
+  document.getElementById('prog').style.width = Math.min(pct,100)+'%';
+  const cur = mode==='quiz' ? quizIdx : idx;
+  document.getElementById('prog-lbl').textContent = cur + ' / ' + deck.length;
+  document.getElementById('prog-pct').textContent = pct + ' %';
+}
+
+// INIT
+deck = [...ALL_CARDS].sort(()=>Math.random()-0.5);
+document.getElementById('st-total').textContent = deck.length;
+renderFlash();
+updateStats();
+</script>
+</body>
+</html>

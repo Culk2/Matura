@@ -1,0 +1,3897 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Računalništvo – Vprašanja za poklicno maturo</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #22263a;
+    --accent: #4f8ef7;
+    --accent2: #e05f7f;
+    --accent3: #38d9a9;
+    --text: #e4e8f7;
+    --text-muted: #8892b0;
+    --border: #2e3350;
+    --q-color: #ffd166;
+    --sub-color: #a8dadc;
+    --code-bg: #161b2e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #1a1d27 0%, #0f1117 50%, #1a1d27 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 20px 30px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  header h1 {
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+
+  header h1 span { color: var(--accent); }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 6px;
+  }
+
+  /* SEARCH */
+  .search-bar {
+    max-width: 600px;
+    margin: 16px auto 0;
+    position: relative;
+  }
+
+  .search-bar input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 10px 20px 10px 44px;
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-bar input:focus { border-color: var(--accent); }
+  .search-bar input::placeholder { color: var(--text-muted); }
+
+  .search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 1rem;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 16px 20px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    scrollbar-width: none;
+  }
+
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--text-muted);
+    padding: 6px 16px;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* MAIN CONTENT */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+  /* SECTION */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 36px 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .section-tag {
+    background: var(--accent2);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .section-header h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .q-card:hover { border-color: var(--accent); }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .q-num {
+    background: var(--surface2);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    min-width: 34px;
+    height: 24px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .q-title {
+    flex: 1;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--q-color);
+    line-height: 1.5;
+  }
+
+  .q-points {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    white-space: nowrap;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .q-toggle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: transform 0.25s;
+  }
+
+  .q-card.open .q-toggle { transform: rotate(90deg); color: var(--accent); }
+
+  /* ANSWER */
+  .q-answer {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 18px 18px 18px 66px;
+  }
+
+  .q-card.open .q-answer { display: block; }
+
+  .sub-section {
+    margin-bottom: 18px;
+  }
+
+  .sub-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--sub-color);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sub-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .sub-points {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .answer-text {
+    color: var(--text);
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  .answer-text ul {
+    list-style: none;
+    margin: 8px 0;
+  }
+
+  .answer-text ul li {
+    padding: 3px 0 3px 18px;
+    position: relative;
+    color: var(--text);
+  }
+
+  .answer-text ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.8em;
+  }
+
+  .answer-text strong {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  pre, code {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent3);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 10px 0;
+    font-size: 0.82rem;
+    color: var(--accent3);
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.6;
+  }
+
+  .highlight {
+    background: rgba(79, 142, 247, 0.1);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 0.88rem;
+  }
+
+  .warning {
+    background: rgba(255, 209, 102, 0.08);
+    border-left: 3px solid var(--q-color);
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 0.88rem;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    gap: 20px;
+    padding: 12px 20px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .stats-bar span { color: var(--text); font-weight: 600; }
+
+  .expand-all-btn {
+    margin-left: auto;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    padding: 4px 12px;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .expand-all-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* HIDDEN */
+  .q-card.hidden { display: none; }
+
+  /* SECTION HIDDEN */
+  .section-block.hidden { display: none; }
+
+  /* SCROLL TOP */
+  .scroll-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(79,142,247,0.4);
+    transition: background 0.2s;
+    z-index: 200;
+  }
+
+  .scroll-top:hover { background: #3a7ae0; }
+  .scroll-top.visible { display: flex; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 0.85rem;
+  }
+
+  th {
+    background: var(--surface2);
+    color: var(--accent);
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  td {
+    padding: 7px 12px;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  tr:hover td { background: var(--surface2); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Računalništvo <span>–</span> Poklicna matura</h1>
+  <div class="subtitle">Šolski center Velenje · Elektro in računalniška šola · 2021/22</div>
+  <div class="search-bar">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Išči vprašanje..." oninput="filterQuestions()">
+  </div>
+</header>
+
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="showSection('all', this)">Vsa vprašanja</button>
+  <button class="tab-btn" onclick="showSection('vis', this)">VIS EKI VOS (1.–3. l.)</button>
+  <button class="tab-btn" onclick="showSection('iks', this)">IKS (3. l.)</button>
+  <button class="tab-btn" onclick="showSection('upn', this)">UPN (2. l.)</button>
+  <button class="tab-btn" onclick="showSection('rsa', this)">RSA (3. l.)</button>
+  <button class="tab-btn" onclick="showSection('ppb', this)">PPB (3. l.)</button>
+</div>
+
+<div class="stats-bar">
+  Skupaj vprašanj: <span id="totalCount">80</span> &nbsp;|&nbsp;
+  Odprto: <span id="openCount">0</span>
+  <button class="expand-all-btn" onclick="toggleAll()">Razpri vse ▾</button>
+</div>
+
+<main>
+
+<!-- ===== VIS EKI VOS ===== -->
+<div class="section-block" data-section="vis">
+  <div class="section-header">
+    <span class="section-tag">VIS EKI VOS</span>
+    <h2>Strojni in sistemski del računalništva (1., 2. in 3. letnik)</h2>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-card" data-section="vis">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">01</div>
+      <div class="q-title">Kaj je BIOS, kje se nahaja in kako ga konfiguriramo? Kakšna je njegova vloga v računalniku?</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Pomen kratice BIOS <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <strong>BIOS</strong> pomeni <strong>Basic Input/Output System</strong> (osnovni vhodno-izhodni sistem). Gre za firmware oziroma osnovni program, ki omogoča komunikacijo med strojno opremo in operacijskim sistemom računalnika.
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Kje se nahaja, kako ga konfiguriramo <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          BIOS se nahaja na posebnem čipu na <strong>matični plošči</strong>, običajno v obliki ROM ali flash pomnilnika.<br><br>
+          Konfiguriramo ga ob zagonu računalnika s pritiskom tipke (odvisno od proizvajalca):
+          <ul>
+            <li><strong>Delete (Del)</strong></li>
+            <li><strong>F2</strong></li>
+            <li><strong>F10</strong></li>
+            <li><strong>Esc</strong></li>
+          </ul>
+          V BIOS-u nastavljamo: datum in čas, vrstni red zagona (boot order), nastavitve procesorja, RAM-a in diskov ter varnostne nastavitve.
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Vloga BIOS v računalniku <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>Preverjanje strojne opreme (POST)</strong> – Power-On Self Test preveri procesor, pomnilnik, tipkovnico, diske itd.</li>
+            <li><strong>Inicializacija strojne opreme</strong> – pripravi komponente za delovanje</li>
+            <li><strong>Zagon operacijskega sistema</strong></li>
+            <li><strong>Osnovna komunikacija med strojno in programsko opremo</strong> (tipkovnica, miška)</li>
+            <li><strong>Shranjevanje sistemskih nastavitev</strong> – čas, datum, konfiguracija naprav</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" data-section="vis">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">02</div>
+      <div class="q-title">Kaj je USB, za kaj se uporablja, kakšne so njegove prednosti?</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Pomen kratice USB <span class="sub-points">4 t.</span></div>
+        <div class="answer-text"><strong>USB</strong> pomeni <strong>Universal Serial Bus</strong> (univerzalno serijsko vodilo). Je standard za povezovanje različnih naprav z računalnikom.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Za kaj se uporablja <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Povezovanje zunanjih naprav (tipkovnica, miška, USB ključ, kamera)</li>
+            <li>Prenos podatkov</li>
+            <li>Napajanje oziroma polnjenje naprav</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Prednosti <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>Enostavna uporaba</strong> – naprave priključimo hitro in preprosto</li>
+            <li><strong>Plug and Play</strong> – večina naprav deluje takoj po priklopu</li>
+            <li><strong>Hitri prenosi podatkov</strong> – USB 3.1 je najhitrejši</li>
+            <li><strong>Možnost napajanja naprav</strong></li>
+            <li><strong>Univerzalnost</strong> – podpira veliko različnih naprav</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" data-section="vis">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">03</div>
+      <div class="q-title">Kaj je trdi disk (HDD), kako je sestavljen in opišite delovanje.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Kaj je trdi disk <span class="sub-points">4 t.</span></div>
+        <div class="answer-text"><strong>HDD (Hard Disk Drive)</strong> je magnetni shranjevalni medij za trajno shranjevanje podatkov. Na njem so shranjeni operacijski sistem, programi in uporabniški podatki.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Sestava <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>Magnetne plošče</strong> – krožne plošče, na katere se zapisujejo podatki</li>
+            <li><strong>Bralne/pisalne glave</strong> – berejo in zapisujejo podatke</li>
+            <li><strong>Motor (spindle motor)</strong> – vrti plošče z veliko hitrostjo</li>
+            <li><strong>Krmilna elektronika</strong> – upravlja delovanje diska in komunikacijo</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Delovanje <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Krmilnik usmeri bralno/pisalno glavo na ustrezen del plošče</li>
+            <li>Plošče se hitro vrtijo (5400 ali 7200 obr/min)</li>
+            <li>Glava ne dotika plošče, ampak lebdi blizu površine</li>
+            <li>Podatki so zapisani v obliki <strong>magnetnih polaritet (0 in 1)</strong></li>
+            <li>Ob branju glava zazna magnetne spremembe in jih pretvori v digitalne podatke</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" data-section="vis">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">04</div>
+      <div class="q-title">Opišite pomnilnik. Kakšna je njegova vloga v računalniku? Katere vrste pomnilnika poznate?</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Opis pomnilnika <span class="sub-points">4 t.</span></div>
+        <div class="answer-text"><strong>Pomnilnik</strong> je del računalniškega sistema za shranjevanje podatkov in programov. Omogoča, da računalnik hrani informacije začasno ali trajno.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Vloga pomnilnika <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Shranjevanje podatkov in programov med delovanjem</li>
+            <li>Omogočanje hitrega dostopa do podatkov za procesor</li>
+            <li>Začasno hranjenje podatkov, ki jih računalnik trenutno uporablja</li>
+            <li>Omogočanje nemotenega delovanja programov in OS</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Vrste pomnilnika <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>RAM (delovni pomnilnik)</strong> – začasen, izgubi podatke ob izklopu</li>
+            <li><strong>ROM (bralni pomnilnik)</strong> – trajni, vsebuje sistemske programe (BIOS)</li>
+            <li><strong>Zunanji (sekundarni) pomnilnik</strong> – HDD, SSD, USB ključ</li>
+            <li><strong>Predpomnilnik (cache)</strong> – zelo hiter pomnilnik znotraj procesorja</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card" data-section="vis">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">05</div>
+      <div class="q-title">Opišite predpomnilnik centralne procesne enote. Kaj je zanj značilno, kakšna je njegova vloga?</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Kaj je predpomnilnik <span class="sub-points">4 t.</span></div>
+        <div class="answer-text"><strong>Predpomnilnik</strong> je zelo hiter pomnilnik v ali blizu CPE. Začasno shranjuje pogosto uporabljene podatke in ukaze, da jih procesor hitreje doseže kot iz RAM-a.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Značilnosti <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Je <strong>zelo hiter</strong>, hitrejši od RAM-a</li>
+            <li>Ima <strong>majhno kapaciteto</strong></li>
+            <li>Je <strong>dražji</strong></li>
+            <li>Razdeljen na nivoje: <strong>L1, L2, L3</strong> (L1 najhitrejši, a najmanjši)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Vloga predpomnilnika <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Pospeševanje delovanja procesorja</li>
+            <li>Zmanjšanje časa dostopa do podatkov</li>
+            <li>Shranjevanje pogosto uporabljenih podatkov in ukazov</li>
+            <li>Zmanjšanje obremenitve RAM-a</li>
+            <li>Izboljšanje splošne zmogljivosti računalnika</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" data-section="vis">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">06</div>
+      <div class="q-title">Opišite centralno procesno enoto (CPE), kateri so njeni deli in kakšne so njene funkcije. Kakšna je prednost več-jedrnih CPE?</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Kaj je CPE, njeni deli <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <strong>CPE (centralna procesna enota)</strong> oz. procesor je glavni del računalnika, ki izvaja ukaze programov in obdeluje podatke – »možgani računalnika«.<br><br>
+          Glavni deli:
+          <ul>
+            <li><strong>ALU (Aritmetično-logična enota)</strong> – matematične in logične operacije</li>
+            <li><strong>Krmilna enota (CU)</strong> – nadzoruje delovanje in usmerja ukaze</li>
+            <li><strong>Registri</strong> – hiter notranji pomnilnik za začasne podatke</li>
+            <li><strong>Predpomnilnik</strong> – hiter pomnilnik za pogosto uporabljene podatke</li>
+            <li><strong>Jedra procesorja</strong> – enote za obdelavo podatkov</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Funkcije CPE <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Izvajanje programskih ukazov</li>
+            <li>Obdelava podatkov</li>
+            <li>Izvajanje matematičnih in logičnih operacij</li>
+            <li>Nadzor in usklajevanje delovanja других komponent</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Prednost več-jedrnih CPE <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Hitrejše izvajanje več programov istočasno</li>
+            <li>Boljša zmogljivost pri zahtevnih opravilih</li>
+            <li>Učinkovitejša večopravilnost (multitasking)</li>
+            <li>Manjša obremenitev posameznega jedra in boljša energijska učinkovitost</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card" data-section="vis">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">07</div>
+      <div class="q-title">Kaj je bliskovni (Flash) pomnilnik, kaj je zanj značilno? Kako deluje, v katerih komponentah se uporablja?</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Kaj je flash pomnilnik, značilnosti <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <strong>Bliskovni (Flash) pomnilnik</strong> je vrsta elektronskega pomnilnika za trajno shranjevanje podatkov – podatke ohrani tudi po izklopu napajanja.<br><br>
+          Značilnosti: hitro branje/zapisovanje, brez gibljivih delov, majhna poraba energije, tiho delovanje, odporen na tresljaje.
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Delovanje <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          Deluje s pomočjo elektronskih celic (tranzistorjev), ki hranijo električni naboj.
+          <ul>
+            <li>Podatki se zapisujejo v obliki binarnih vrednosti (0 in 1)</li>
+            <li>Električni naboj v celici predstavlja vrednost</li>
+            <li>Celice hranijo podatke brez napajanja</li>
+            <li>Branje in zapisovanje potekata elektronsko, brez mehanskega premikanja</li>
+            <li>Delovanje je hitrejše kot pri HDD</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Kje se uporablja <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>SSD diski</li>
+            <li>USB ključi</li>
+            <li>Pomnilniške kartice (SD, microSD)</li>
+            <li>Mobilni telefoni</li>
+            <li>BIOS/UEFI čipi</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card" data-section="vis">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">08</div>
+      <div class="q-title">Kakšne vrste zaslonov poznate? Opišite princip delovanja zaslonov s tekočimi kristali.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Vrste zaslonov <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>CRT</strong> – katodni zasloni</li>
+            <li><strong>LCD</strong> – zasloni s tekočimi kristali</li>
+            <li><strong>LED</strong> – izboljšani LCD zasloni z LED osvetlitvijo</li>
+            <li><strong>OLED</strong> – organske LED diode (vsak piksel sveti sam)</li>
+            <li><strong>Plazemski zasloni</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Delovanje zaslonov <span class="sub-points">9 t.</span></div>
+        <div class="answer-text">
+          Slika je sestavljena iz slikovnih pik (pikslov), ki skupaj tvorijo celotno sliko.<br><br>
+          <strong>CRT:</strong> Elektronski žarek iz katodne cevi zadene fosforno površino, ki zasvetli in tvori sliko.<br><br>
+          <strong>Plazemski zaslon:</strong> Majhne celice z inertnim plinom; električni tok plin pretvori v plazmo, ki oddaja UV svetlobo → ta vzbudi fosforne premaze in ustvari barvo.<br><br>
+          <strong>LCD (tekoči kristali):</strong> Tekoči kristali nadzorujejo prehod svetlobe iz ozadja (backlight). Kristali sami ne svetijo, ampak prepuščajo ali blokirajo svetlobo → nastane slika iz pikslov.<br><br>
+          <strong>LED:</strong> Izboljšan LCD, kjer se za osvetlitev ozadja uporabljajo LED diode – boljša svetlost, kontrast in manjša poraba energije.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card" data-section="vis">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">09</div>
+      <div class="q-title">Kaj je matična plošča? Kakšna je njena vloga, kateri so njeni najpomembnejši deli?</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Kaj je matična plošča <span class="sub-points">4 t.</span></div>
+        <div class="answer-text"><strong>Matična plošča (motherboard)</strong> je glavno tiskano vezje v računalniku, na katero so priključene vse ključne komponente. Omogoča fizično povezavo in komunikacijo med vsemi deli računalnika.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Vloga matične plošče <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Povezovanje vseh komponent računalnika</li>
+            <li>Omogočanje komunikacije med procesorjem, pomnilnikom in drugimi napravami</li>
+            <li>Razdeljevanje električne energije komponentam</li>
+            <li>Omogočanje delovanja računalniškega sistema kot celote</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Najpomembnejši deli <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>CPU socket</strong> – podnožek za procesor</li>
+            <li><strong>Reže za RAM</strong> – za delovni pomnilnik</li>
+            <li><strong>Čipovje (chipset)</strong> – upravlja komunikacijo med komponentami</li>
+            <li><strong>PCIe reže</strong> – za grafične in razširitvene kartice</li>
+            <li><strong>Priključki (SATA, M.2, USB, napajanje)</strong> – za diske in naprave</li>
+            <li><strong>BIOS čip</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card" data-section="vis">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">10</div>
+      <div class="q-title">Kakšne ukrepe je potrebno upoštevati za varno delo z računalniškimi komponentami? Kako preprečimo poškodbe zaradi statične elektrike?</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Delovni prostor <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">Delovni prostor mora biti čist, suh in dobro osvetljen. Na mizi ne sme biti tekočin ali hrane. Komponente sestavljamo na neprevodni podlagi. Računalnik mora biti izklopljen in odklopljen iz omrežja.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Obleka in obutev <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Nosimo oblačila iz naravnih materialov (bombaž)</li>
+            <li>Izogibamo se volnenim in sintetičnim oblačilom</li>
+            <li>Obutev z gumijastim podplatom</li>
+            <li>Ne nosimo ohlapnega nakita (ure, prstani, zapestnice)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Ukrepi proti statični elektriki <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>Antistatična zapestnica (ESD)</strong> – priključena na ozemljitev</li>
+            <li><strong>Antistatična podloga (ESD mat)</strong></li>
+            <li>Pred delom se ozemljimo (dotik kovinskega ohišja)</li>
+            <li>Komponente shranjujemo v antistatičnih vrečkah</li>
+            <li>Izogibamo se drgnjenju materialov, ki ustvarjajo statiko</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-card" data-section="vis">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">11</div>
+      <div class="q-title">Kaj je optični pogon in kakšne vrste poznate? Kaj je značilno za DVD?</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Kaj je optični pogon <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">Optični pogon je naprava za branje/zapisovanje podatkov na optične nosilce s pomočjo laserskega žarka. Podatki so zapisani v obliki vdolbinic in ravnih delov. Uporablja se za predvajanje glasbe/filmov, namestitev programov, shranjevanje podatkov.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Vrste optičnih pogonov <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>CD-ROM</strong> – samo branje</li>
+            <li><strong>CD-R</strong> – enkratno zapisovanje</li>
+            <li><strong>CD-RW</strong> – večkratno zapisovanje</li>
+            <li><strong>DVD-ROM</strong> – branje DVD</li>
+            <li><strong>DVD-RW</strong> – branje in zapisovanje</li>
+            <li><strong>Blu-ray</strong> – branje/zapisovanje visoke ločljivosti</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Značilnosti DVD <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          Vrste DVD: DVD-ROM (samo branje), DVD-R/+R (enkratno), DVD-RW/+RW/RAM (večkratno).<br><br>
+          Značilnosti: laserski žarek rdeče barve, večja kapaciteta kot CD (4,7 GB – 17 GB), hitrejši prenos kot CD.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-card" data-section="vis">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">12</div>
+      <div class="q-title">Naštejte standarde za razširitvene reže na matični plošči in jih primerjajte. V kakšne reže vgrajujemo grafične kartice?</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Standardi za kartice / reže <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>ISA</strong> – star standard</li>
+            <li><strong>PCI</strong> – naslednik ISA</li>
+            <li><strong>AGP</strong> – za grafične kartice</li>
+            <li><strong>PCI Express (PCIe)</strong> – sodoben standard</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Primerjava standardov <span class="sub-points">7 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>Standard</th><th>Hitrost</th><th>Namen</th><th>Status</th></tr>
+            <tr><td>ISA</td><td>Najnižja</td><td>Splošno</td><td>Zastarel</td></tr>
+            <tr><td>PCI</td><td>Zmerna</td><td>Zvočne, mrežne kartice</td><td>Zastarel</td></tr>
+            <tr><td>AGP</td><td>Višja</td><td>Grafične kartice</td><td>Zastarel</td></tr>
+            <tr><td>PCIe</td><td>Zelo visoka</td><td>GPU, SSD, mrežne</td><td>Sodoben</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Reže za grafične kartice <span class="sub-points">2 t.</span></div>
+        <div class="answer-text">Danes: <strong>PCI Express x16</strong>. V starejših računalnikih: <strong>AGP reže</strong>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-card" data-section="vis">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">13</div>
+      <div class="q-title">Naštejte kazalne naprave. Kakšna je njihova funkcija, katere so najbolj razširjene?</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Vrste kazalnih naprav <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Miška</li>
+            <li>Sledilna ploščica (touchpad)</li>
+            <li>Sledilna kroglica (trackball)</li>
+            <li>Igralna palica (joystick)</li>
+            <li>Zaslon na dotik (touchscreen)</li>
+            <li>Grafična tablica</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Funkcija <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Premikanje kazalca po zaslonu</li>
+            <li>Izbiranje ikon, datotek in ukazov</li>
+            <li>Klikanje in potrjevanje ukazov</li>
+            <li>Risanje, igranje iger, delo v programih</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Najbolj razširjene <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>Miška</strong> – namizni računalniki</li>
+            <li><strong>Sledilna ploščica (touchpad)</strong> – prenosniki</li>
+            <li><strong>Zaslon na dotik</strong> – telefoni, tablice</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-card" data-section="vis">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">14</div>
+      <div class="q-title">Kaj je SSD pogon, kaj ga sestavlja? Opišite vlogo krmilnika in predpomnilnika.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Kaj je SSD, sestavni deli <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <strong>SSD (Solid State Drive)</strong> je shranjevalna naprava, ki uporablja flash pomnilnik brez gibljivih delov → hitrejši, tišji, manj občutljiv na udarce, porabi manj energije.<br><br>
+          Sestava: pomnilniški čipi NAND Flash, krmilnik, predpomnilnik (cache), vmesnik (SATA ali NVMe/PCIe).
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Vloga krmilnika <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Upravljanje branja in zapisovanja podatkov</li>
+            <li>Komunikacija med računalnikom in SSD-jem</li>
+            <li>Razporejanje podatkov po pomnilniških celicah</li>
+            <li>Enakomerna obraba celic (<strong>wear leveling</strong>)</li>
+            <li>Upravljanje napak in popravljanje podatkov</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Vloga predpomnilnika <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Začasno shranjevanje pogosto uporabljenih podatkov</li>
+            <li>Pospeševanje branja in zapisovanja</li>
+            <li>Zmanjšanje zakasnitev pri dostopu do podatkov</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-card" data-section="vis">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">15</div>
+      <div class="q-title">Kaj je mikrokrmilnik, kaj je zanj značilno? Kakšne so razlike v primerjavi z mikroprocesorjem?</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Kaj je mikrokrmilnik <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <strong>Mikrokrmilnik</strong> je integrirano vezje (čip), ki vsebuje: procesorsko enoto (CPU), pomnilnik (RAM in ROM/Flash) ter vhodno-izhodne enote (I/O). Gre za »mini računalnik na enem čipu«, namenjen krmiljenju naprav.
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Značilnosti in uporaba <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          Majhna fizična velikost, nizka poraba energije, nizki stroški, vgrajen pomnilnik in I/O vmesniki, deluje za specifične naloge.<br><br>
+          Uporaba: gospodinjski aparati, avtomobilski sistemi, robotski sistemi, Arduino.
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Razlike proti mikroprocesorjem <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>Mikrokrmilnik</th><th>Mikroprocesor</th></tr>
+            <tr><td>CPU + RAM + ROM + I/O v enem čipu</td><td>Vsebuje samo CPU</td></tr>
+            <tr><td>Namenjen specifičnim opravilom</td><td>Splošna uporaba</td></tr>
+            <tr><td>Deluje samostojno</td><td>Potrebuje zunanji RAM, ROM, I/O</td></tr>
+            <tr><td>Manj zmogljiv</td><td>Zmogljivejši</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="q-card" data-section="vis">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">16</div>
+      <div class="q-title">Kaj je zvočna kartica, kakšna je njena vloga? Kaj vpliva na kakovost zajema in predvajanja zvoka?</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Kaj je zvočna kartica, njena vloga <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">
+          Zvočna kartica je razširitvena ali integrirana komponenta za obdelavo zvoka. Vloga: pretvorba digitalnega signala v analogni (predvajanje) in analognega v digitalnega (snemanje). Omogoča vhod (mikrofon) in izhod (zvočniki, slušalke).
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Kakovost zajema zvoka (ADC) <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>Frekvenca vzorčenja</strong> – višja = natančnejši zajem (44,1 kHz, 48 kHz)</li>
+            <li><strong>Bitna globina</strong> – več bitov = večja natančnost (16-bit, 24-bit)</li>
+            <li>Kakovost mikrofonov</li>
+            <li>Šum in motnje v signalu</li>
+            <li>Kakovost ADC pretvornika</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Kakovost predvajanja zvoka (DAC) <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Kakovost DAC pretvornika</li>
+            <li>Frekvenca vzorčenja predvajanja</li>
+            <li>Bitna globina zvoka</li>
+            <li>Kakovost ojačevalnika v zvočni kartici</li>
+            <li>Kakovost zvočnikov ali slušalk</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="q-card" data-section="vis">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">17</div>
+      <div class="q-title">Kaj je grafična kartica, kakšna je njena naloga? Kateri so njeni sestavni deli? Vrste grafičnih kartic.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Kaj je grafična kartica, njena naloga <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          Grafična kartica skrbi za obdelavo in izris grafike na zaslonu. Naloge: pretvorba podatkov v sliko, izris 2D/3D grafike, pospeševanje grafičnih izračunov, razbremenitev CPU.
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Sestavni deli <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>GPU</strong> – grafični procesor</li>
+            <li><strong>VRAM</strong> – video pomnilnik za teksture in slike</li>
+            <li><strong>PCB plošča</strong> – osnovno vezje</li>
+            <li><strong>Hladilni sistem</strong> – ventilator ali hladilnik</li>
+            <li><strong>Napajalni priključki</strong></li>
+            <li><strong>Vmesniki za izhod slike</strong> (HDMI, DisplayPort, DVI)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Vrste grafičnih kartic <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>Integrirane</strong> – vgrajene v procesor/matično ploščo, manj zmogljive</li>
+            <li><strong>Diskretne (namenske)</strong> – ločene kartice z lastnim VRAM</li>
+            <li><strong>Gaming</strong> – za igre in 3D grafiko</li>
+            <li><strong>Profesionalne (workstation)</strong> – za CAD, 3D modeliranje, video</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== IKS ===== -->
+<div class="section-block" data-section="iks">
+  <div class="section-header">
+    <span class="section-tag">IKS</span>
+    <h2>Informacijska in komunikacijska strojna oprema (3. letnik)</h2>
+  </div>
+
+  <!-- Q18 -->
+  <div class="q-card" data-section="iks">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">18</div>
+      <div class="q-title">Aktivni elementi računalniških mrež – stikalo.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Značilnosti aktivne opreme <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">Aktivni elementi potrebujejo električno napajanje in aktivno obdelujejo podatke. Obdelujejo ali usmerjajo omrežni promet in lahko povečujejo domet omrežja.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Kje naletimo na aktivne elemente <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Dostopni del (LAN) – stikala, dostopne točke</li>
+            <li>Distribucijski del – usmerjevalniki, večja stikala</li>
+            <li>Jedro omrežja (core) – visoko zmogljivi usmerjevalniki</li>
+            <li>Brezžični del – Wi-Fi dostopne točke</li>
+            <li>Povezava med omrežji (WAN) – usmerjevalniki in modemi</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Vloga stikala <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          Stikalo (switch) povezuje naprave v LAN. Vloga:
+          <ul>
+            <li>Sprejema podatkovne okvirje in jih posreduje pravim napravam</li>
+            <li>Uporablja <strong>MAC naslove</strong> za usmerjanje</li>
+            <li>Zmanjšuje nepotreben promet</li>
+            <li>Omogoča hkratno komunikacijo več naprav</li>
+            <li>Povečuje učinkovitost lokalnega omrežja</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="q-card" data-section="iks">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">19</div>
+      <div class="q-title">Aktivni elementi računalniških mrež – usmerjevalnik.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Vloga usmerjevalnika <span class="sub-points">3 t.</span></div>
+        <div class="answer-text"><strong>Usmerjevalnik (router)</strong> je omrežna naprava, ki povezuje različna računalniška omrežja in usmerja podatkovni promet med njimi.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Kje naletimo na aktivne elemente <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Dostopni del (LAN) – stikala, dostopne točke</li>
+            <li>Distribucijski del – usmerjevalniki</li>
+            <li>Jedro omrežja – visoko zmogljivi usmerjevalniki</li>
+            <li>WAN – usmerjevalniki in modemi</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Vloga usmerjevalnika (podrobno) <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Določa najboljšo pot za prenos podatkov (routing)</li>
+            <li>Povezuje LAN z internetom (WAN)</li>
+            <li>Uporablja <strong>IP naslove</strong> za usmerjanje paketov</li>
+            <li>Omogoča deljenje internetne povezave</li>
+            <li>Vključuje NAT, požarni zid</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="q-card" data-section="iks">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">20</div>
+      <div class="q-title">Pojasnite značilne topologije računalniških mrež.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Kaj je topologija omrežja <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">Topologija predstavlja fizično ali logično razporeditev naprav in povezav v omrežju. Ločimo <strong>fizično topologijo</strong> (dejanska povezava kablov) in <strong>logično topologijo</strong> (potek podatkov).</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Vrste topologij <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>Vodilna (bus)</strong></li>
+            <li><strong>Zvezdna (star)</strong></li>
+            <li><strong>Obročna (ring)</strong></li>
+            <li><strong>Mrežna (mesh)</strong></li>
+            <li><strong>Drevesna (tree)</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Zvezdna topologija (s stikalom) <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Vse naprave so povezane na eno centralno napravo (stikalo)</li>
+            <li>Komunikacija poteka preko stikala</li>
+            <li>Okvara ene naprave ne vpliva na druge</li>
+            <li>Enostavno dodajanje ali odstranjevanje naprav</li>
+            <li>Visoka učinkovitost, manj trkov kot pri vodilni topologiji</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q21 -->
+  <div class="q-card" data-section="iks">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">21</div>
+      <div class="q-title">Naštejte in opišite žične prenosne medije (UTP, koaksialni, optični kabel).</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Funkcija prenosnih medijev <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">Prenosni mediji prenašajo podatke med napravami. Prenašajo električne ali svetlobne signale ter povezujejo omrežne naprave.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Primerjava medijev <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>Medij</th><th>Hitrost</th><th>Uporaba</th></tr>
+            <tr><td>UTP (zvita parica)</td><td>do 10 Gbit/s (Cat6a)</td><td>LAN omrežja</td></tr>
+            <tr><td>Koaksialni kabel</td><td>Zmerna</td><td>Kabelska TV, internet</td></tr>
+            <tr><td>Optični kabel</td><td>10–100+ Gbit/s</td><td>Hrbtenična omrežja, WAN</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Prenos podatkov z optičnim kablom <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Oddajnik pretvori električni signal v svetlobni (LED ali laser)</li>
+            <li>Svetloba potuje skozi optično vlakno</li>
+            <li>Popolni notranji odboj ohranja svetlobo znotraj vlakna</li>
+            <li>Sprejemnik pretvori svetlobo nazaj v električni signal</li>
+          </ul>
+          Prednosti: velika hitrost, velike razdalje, odpornost na motnje, visoka varnost.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q22 -->
+  <div class="q-card" data-section="iks">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">22</div>
+      <div class="q-title">Pojasnite ISO/OSI-referenčni model.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Kaj je OSI referenčni model <span class="sub-points">3 t.</span></div>
+        <div class="answer-text"><strong>ISO/OSI model</strong> (Open Systems Interconnection) je standardni referenčni model, ki opisuje, kako različni omrežni protokoli medsebojno delujejo. Razvila ga je organizacija ISO. Razdeljen je na <strong>7 plasti</strong>, ki vsaka opravlja določeno funkcijo pri prenosu podatkov.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; 7 plasti OSI modela <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>#</th><th>Plast</th><th>Naloga</th></tr>
+            <tr><td>7</td><td><strong>Aplikacijska</strong></td><td>Vmesnik za aplikacije (HTTP, FTP, SMTP)</td></tr>
+            <tr><td>6</td><td><strong>Predstavitvena</strong></td><td>Kodiranje, kompresija, šifriranje</td></tr>
+            <tr><td>5</td><td><strong>Sejanska</strong></td><td>Vzpostavljanje in vzdrževanje sej</td></tr>
+            <tr><td>4</td><td><strong>Transportna</strong></td><td>Zanesljiv prenos (TCP, UDP)</td></tr>
+            <tr><td>3</td><td><strong>Omrežna</strong></td><td>Usmerjanje paketov (IP)</td></tr>
+            <tr><td>2</td><td><strong>Podatkovna povezava</strong></td><td>MAC naslovi, okvirji (Ethernet)</td></tr>
+            <tr><td>1</td><td><strong>Fizična</strong></td><td>Prenos bitov po fizičnem mediju</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Uporaba manj plasti v praksi <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          Da. V praksi se pogosto uporablja <strong>TCP/IP model</strong>, ki ima samo <strong>4 plasti</strong>:
+          <ul>
+            <li>Aplikacijska (7+6+5)</li>
+            <li>Transportna (4)</li>
+            <li>Omrežna (3)</li>
+            <li>Dostop do omrežja (2+1)</li>
+          </ul>
+          OSI model je bolj teoretičen, TCP/IP pa praktično implementiran v internetu.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q23 -->
+  <div class="q-card" data-section="iks">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">23</div>
+      <div class="q-title">Pojasnite TCP/IP-model in ga primerjajte z ISO/OSI.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Kaj je TCP/IP model <span class="sub-points">3 t.</span></div>
+        <div class="answer-text"><strong>TCP/IP model</strong> je praktični omrežni model, na katerem temelji internet. Sestavljen je iz 4 plasti in opisuje, kako se podatki prenašajo med napravami.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Razlike od OSI modela <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>TCP/IP (4 plasti)</th><th>OSI (7 plasti)</th></tr>
+            <tr><td>Aplikacijska</td><td>Aplikacijska + Predstavitvena + Sejanska</td></tr>
+            <tr><td>Transportna</td><td>Transportna</td></tr>
+            <tr><td>Omrežna (Internet)</td><td>Omrežna</td></tr>
+            <tr><td>Dostop do omrežja</td><td>Podatkovna + Fizična</td></tr>
+          </table>
+          TCP/IP je praktičen in implementiran v internetu; OSI je bolj teoretičen referenčni model.
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Plasti TCP/IP in njihova funkcija <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>Aplikacijska plast</strong> – protokoli za aplikacije: HTTP, FTP, SMTP, DNS</li>
+            <li><strong>Transportna plast</strong> – zanesljiv prenos (TCP) ali hitri brez zagotovil (UDP)</li>
+            <li><strong>Omrežna plast (Internet)</strong> – usmerjanje paketov z IP protokolom</li>
+            <li><strong>Dostop do omrežja</strong> – fizični prenos podatkov po kablu ali brezžično</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q24 -->
+  <div class="q-card" data-section="iks">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">24</div>
+      <div class="q-title">Pojasnite naslavljanje po IPv4 in IPv6. Kako zapišemo IP-naslov? Kaj je maska omrežja?</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Zapis IPv4 naslova <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">
+          <strong>IPv4</strong> naslov je sestavljen iz <strong>32 bitov</strong>, zapisanih kot 4 okteti v desetiški obliki, ločeni s pikami.<br>
+          <div class="code-block">Primer: 192.168.1.100
+Vsak oktet: od 0 do 255</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Sestava IP naslova <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          IP naslov sestoji iz dveh delov:
+          <ul>
+            <li><strong>Omrežni del</strong> – identificira omrežje (določen z masko)</li>
+            <li><strong>Gostiteljski del</strong> – identificira napravo v omrežju</li>
+          </ul>
+          <strong>IPv6</strong> naslov je sestavljen iz <strong>128 bitov</strong>, zapisan v šestnajstiški obliki, ločen z dvopičji.
+          <div class="code-block">IPv6 primer: 2001:0db8:85a3:0000:0000:8a2e:0370:7334</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Maska omrežja <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <strong>Maska omrežja (subnet mask)</strong> je 32-bitno število, ki določa, kateri del IP naslova je omrežni del in kateri gostiteljski.<br><br>
+          Primer: maska <code>255.255.255.0</code> (ali /24) pomeni, da so prvi 24 bitov omrežni del.
+          <div class="code-block">IP:    192.168.1.100
+Maska: 255.255.255.0
+Omrežje: 192.168.1.0</div>
+          Maska omogoča usmerjevalniku, da ugotovi, ali je prejemnik v istem ali drugem omrežju.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q25 -->
+  <div class="q-card" data-section="iks">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">25</div>
+      <div class="q-title">Razlika med hub, stikalom in usmerjevalnikom.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Delovanje stikala <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <strong>Stikalo (switch)</strong> deluje na 2. plasti (podatkovna povezava). Prepozna <strong>MAC naslove</strong> naprav in posreduje podatkovne okvirje samo pravi napravi – ne vsem. Zmanjšuje promet v omrežju.
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Delovanje usmerjevalnika <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <strong>Usmerjevalnik (router)</strong> deluje na 3. plasti (omrežna). Prepozna <strong>IP naslove</strong> in usmerja pakete med različnimi omrežji. Omogoča dostop do interneta.
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Kdaj usmerjevalnik namesto stikala <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>Naprava</th><th>Plast</th><th>Naslov</th><th>Pošilja podatke</th></tr>
+            <tr><td>Hub</td><td>1 (fizična)</td><td>–</td><td>Vsem (broadcast)</td></tr>
+            <tr><td>Stikalo</td><td>2 (podatkovna)</td><td>MAC</td><td>Pravi napravi v LAN</td></tr>
+            <tr><td>Usmerjevalnik</td><td>3 (omrežna)</td><td>IP</td><td>Med različnimi omrežji</td></tr>
+          </table>
+          Usmerjevalnik uporabimo, kadar moramo <strong>povezati dve različni omrežji</strong> (npr. LAN z internetom).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q26 -->
+  <div class="q-card" data-section="iks">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">26</div>
+      <div class="q-title">Osnovni pojmi v telekomunikacijah: prenosni medij, smernost, analogni/digitalni signal, serijski/paralelni prenos.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Pojem prenosnega medija <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <strong>Prenosni medij</strong> je fizično sredstvo, po katerem se prenašajo podatki.<br>
+          Ločimo:
+          <ul>
+            <li><strong>Žični mediji</strong> – UTP kabel, koaksialni kabel, optični kabel</li>
+            <li><strong>Brezžični mediji</strong> – radijski valovi (Wi-Fi, Bluetooth), infrardeča svetloba</li>
+          </ul>
+          <strong>Smernost</strong>:
+          <ul>
+            <li><strong>Simplex</strong> – prenos samo v eno smer (npr. TV oddajanje)</li>
+            <li><strong>Half-duplex</strong> – izmenično v obe smeri (npr. walkie-talkie)</li>
+            <li><strong>Full-duplex</strong> – hkrati v obe smeri (npr. telefon)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Paralelni vs. serijski prenos <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>Serijski prenos</th><th>Paralelni prenos</th></tr>
+            <tr><td>Biti se prenašajo enega za drugim</td><td>Več bitov hkrati po ločenih vodnikih</td></tr>
+            <tr><td>En vodnik, počasnejši</td><td>Več vodnikov, hitrejši</td></tr>
+            <tr><td>USB, Ethernet, RS-232</td><td>Stari tiskalniški port, PCI vodilo</td></tr>
+            <tr><td>Manj motenj, daljše razdalje</td><td>Možne motnje med vodniki</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Postopek prenosa analognega podatka kot serijskega signala <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>Vzorčenje (sampling)</strong> – analogni signal merimo v rednih časovnih intervalih</li>
+            <li><strong>Kvantizacija</strong> – vsako vzorčeno vrednost zaokrožimo na diskretno vrednost</li>
+            <li><strong>Kodiranje</strong> – vrednost pretvorimo v binarne bite (0 in 1)</li>
+            <li><strong>Serijski prenos</strong> – bite pošljemo enega za drugim po vodniku</li>
+            <li><strong>Dekodiranje</strong> – sprejemnik bite pretvori nazaj v analogni signal (DAC)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q27 -->
+  <div class="q-card" data-section="iks">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">27</div>
+      <div class="q-title">Pojasnite načine multipleksiranja prenosnih poti.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Zakaj multipleksiramo <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <strong>Multipleksiranje</strong> je tehnika, ki omogoča prenos več signalov hkrati po enem prenosnem mediju.<br><br>
+          Razlogi:
+          <ul>
+            <li>Zmanjšanje stroškov infrastrukture</li>
+            <li>Boljša izkoriščenost prenosnega medija</li>
+            <li>Več komunikacij hkrati po eni poti</li>
+            <li>Povečanje skupne prenosne zmogljivosti</li>
+            <li>Ekonomičnost – ni potrebe po ločenih kablih za vsako zvezo</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Načini multipleksiranja <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>FDM (frekvenčni multipleks)</strong> – vsak kanal uporablja svojo frekvenco</li>
+            <li><strong>TDM (časovni multipleks)</strong> – vsak kanal dobi določen časovni interval</li>
+            <li><strong>WDM (valovnodolžinski multipleks)</strong> – za optična vlakna, vsak kanal ima svojo valovno dolžino</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Časovni multipleks (TDM) <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          Pri <strong>TDM (Time Division Multiplexing)</strong> se prenosni medij razdeli na enake časovne intervale (reže).<br><br>
+          <ul>
+            <li>Vsak kanal/vir dobi svojo časovno režo</li>
+            <li>V svoji reži ima izključno pravico do prenosa</li>
+            <li>Multiplekser na oddajni strani zbira podatke iz več virov</li>
+            <li>Demultiplekser na sprejemni strani jih razdeli nazaj</li>
+            <li>Reže se menjavajo ciklično → vsak vir dobi čas po vrsti</li>
+          </ul>
+          <div class="highlight">Primer: 4 viri, vsak dobi ¼ celotnega časa, ciklično izmenično</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== UPN ===== -->
+<div class="section-block" data-section="upn">
+  <div class="section-header">
+    <span class="section-tag">UPN</span>
+    <h2>Uvod v programiranje (2. letnik)</h2>
+  </div>
+
+  <!-- Q28 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">28</div>
+      <div class="q-title">Kaj je algoritem in katere so njegove lastnosti? Navedite primer.</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Definicija algoritma <span class="sub-points">4 t.</span></div>
+        <div class="answer-text"><strong>Algoritem</strong> je natančno določeno zaporedje korakov (navodil), ki rešijo določen problem v končnem številu korakov. Je osnova vsakega računalniškega programa.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Lastnosti in načini zapisa <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          Lastnosti algoritma:
+          <ul>
+            <li><strong>Določenost (determinizem)</strong> – vsak korak je natančno določen</li>
+            <li><strong>Končnost</strong> – algoritem se mora zaključiti v končnem številu korakov</li>
+            <li><strong>Vhod</strong> – algoritem ima 0 ali več vhodnih podatkov</li>
+            <li><strong>Izhod</strong> – algoritem vrne vsaj en rezultat</li>
+            <li><strong>Splošnost</strong> – reši celotni razred problemov, ne samo posebnega primera</li>
+          </ul>
+          Načini zapisa: psevdokoda, diagram poteka, naravni jezik, programska koda.
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Primer algoritma <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          Algoritem za izračun vsote dveh števil:
+          <div class="code-block">ZAČETEK
+  Preberi število A
+  Preberi število B
+  vsota = A + B
+  Izpiši vsota
+KONEC</div>
+          Primer sortiranja (Bubble sort): primerjaj sosednja elementa, zamenjaj ju, če sta v napačnem vrstnem redu; ponavljaj, dokler ni seznam urejen.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q29 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">29</div>
+      <div class="q-title">Kaj je diagram poteka? Narišite in razložite gradnike. Pokažite na primeru.</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Definicija diagrama poteka <span class="sub-points">3 t.</span></div>
+        <div class="answer-text"><strong>Diagram poteka (flowchart)</strong> je grafični prikaz algoritma. Koraki algoritma so prikazani s standardiziranimi simboli, ki so med seboj povezani s puščicami, ki prikazujejo tok izvajanja.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Gradniki in njihov pomen <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>Simbol</th><th>Oblika</th><th>Pomen</th></tr>
+            <tr><td>Začetek/Konec</td><td>Ovalna oblika</td><td>Začetek ali konec algoritma</td></tr>
+            <tr><td>Akcija</td><td>Pravokotnik</td><td>Izvedba operacije ali prireditvenega stavka</td></tr>
+            <tr><td>Odločitev</td><td>Romb (diamant)</td><td>Pogojno razvejišče (DA/NE)</td></tr>
+            <tr><td>Vhod/Izhod</td><td>Paralelogram</td><td>Branje vhoda ali izpis izhoda</td></tr>
+            <tr><td>Puščice</td><td>Puščice</td><td>Tok izvajanja</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Diagram poteka na primeru <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          Primer: ali je število pozitivno?
+          <div class="code-block">[ ZAČETEK ]
+      ↓
+[ Vnesi število A ]
+      ↓
+&lt; A > 0? &gt;
+  DA ↓        ↓ NE
+[Izpiši  [Izpiši "Ni
+"Pozitivno"] pozitivno"]
+      ↓         ↓
+       [ KONEC ]</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q30 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">30</div>
+      <div class="q-title">Semantika, sintaksa in primer napake. Kaj je izvorna koda? Zakaj potrebujemo prevajalnik?</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Definicija pojmov <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>Sintaksa</strong> – pravila pisanja programske kode (gramatika programskega jezika). Določa, kako moramo zapisati ukaze.</li>
+            <li><strong>Semantika</strong> – pomen programske kode. Določa, kaj ukazi naredijo.</li>
+            <li><strong>Izvorna koda</strong> – besedilo programa, ki ga napiše programer v programskem jeziku (npr. C++, Java).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Primer napake <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <strong>Sintaktična napaka</strong> (prevajalnik jo zazna):
+          <div class="code-block">int x = 5   // manjka podpičje ; → sintaktična napaka</div>
+          <strong>Semantična napaka</strong> (logična napaka, prevajalnik je ne zazna):
+          <div class="code-block">int starost = -5;  // koda je sintaktično pravilna, a negativna
+                         // starost nima smisla → semantična napaka</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Prevajalnik in izvorna koda <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          <strong>Prevajalnik (compiler)</strong> pretvori izvorno kodo v strojno kodo (0 in 1), ki jo procesor razume.<br><br>
+          Zakaj ga potrebujemo: računalnik razume samo strojno kodo. Programer piše v višjem jeziku (bolj berljivo), prevajalnik to prevede.<br><br>
+          Napake, ki jih prevajalnik prepozna:
+          <ul>
+            <li>Sintaktične napake (manjkajoč ; , napačna ključna beseda)</li>
+            <li>Napake tipov (npr. dodajanje besedila k številki)</li>
+            <li>Napake pri deklaracijah (nedeklarirane spremenljivke)</li>
+          </ul>
+          <div class="warning">Prevajalnik NE zazna logičnih (semantičnih) napak in napak med izvajanjem!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q31 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">31</div>
+      <div class="q-title">Razlike med prevajanjem (kompajliranjem) in tolmačenjem (interpretiranjem).</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Razlike, prednosti in slabosti <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th></th><th>Prevajanje (compiler)</th><th>Tolmačenje (interpreter)</th></tr>
+            <tr><td>Kdaj se prevede</td><td>Enkrat pred izvajanjem</td><td>Vrstico po vrstico med izvajanjem</td></tr>
+            <tr><td>Hitrost izvajanja</td><td>Hitrejše</td><td>Počasnejše</td></tr>
+            <tr><td>Primer</td><td>C, C++, Java</td><td>Python, JavaScript, PHP</td></tr>
+            <tr><td>Prednost</td><td>Hitrost, optimizacija</td><td>Lažje razhroščevanje</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Definicija pojmov <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>Prevajanje</strong> – pretvorba celotne izvorne kode v strojno kodo naenkrat</li>
+            <li><strong>Program</strong> – zaporedje ukazov, ki jih računalnik izvaja</li>
+            <li><strong>Programska koda</strong> – ukazi, zapisani v programskem jeziku</li>
+            <li><strong>Izvorna koda</strong> – original, berljiv zapis programa, ki ga napiše programer</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Postopek prevajanja <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>Leksična analiza</strong> – prevajalnik razdeli kodo na žetone (tokens)</li>
+            <li><strong>Sintaktična analiza</strong> – preveri pravilnost gramatike</li>
+            <li><strong>Semantična analiza</strong> – preveri pomen (tipi, deklaracije)</li>
+            <li><strong>Optimizacija</strong> – izboljšanje kode za hitrejše izvajanje</li>
+            <li><strong>Generiranje strojne kode</strong> – ustvari izvršljivo datoteko (.exe)</li>
+            <li><strong>Povezovanje (linking)</strong> – poveže knjižnice in module</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q32 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">32</div>
+      <div class="q-title">Zgradba programa v C/C++. Napišite strukturo programa. Kaj so zaglavne datoteke?</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Definicija programa <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">Program je zaporedje ukazov, ki jih računalnik izvaja, da reši določen problem. V C/C++ je program sestavljen iz funkcij, od katerih je <strong>main()</strong> obvezna – to je vstopna točka programa.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Struktura programa v C++ <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">#include &lt;iostream&gt;    // vključimo knjižnico
+using namespace std;  // uporaba standardnega imenskega prostora
+
+int main() {          // glavna funkcija – vstopna točka
+    int x = 5;        // deklaracija spremenljivke
+    cout &lt;&lt; "Vrednost: " &lt;&lt; x &lt;&lt; endl;  // izpis
+    return 0;         // zaključek programa
+}</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Zaglavne datoteke (knjižnice) <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <strong>Zaglavne datoteke (header files)</strong> so datoteke z končnico <code>.h</code> ali <code>.hpp</code>, ki vsebujejo deklaracije funkcij, konstant in tipov.<br><br>
+          Vključimo jih z ukazom <code>#include</code>:
+          <ul>
+            <li><code>&lt;iostream&gt;</code> – vhod/izhod (cout, cin)</li>
+            <li><code>&lt;cmath&gt;</code> – matematične funkcije (sqrt, pow)</li>
+            <li><code>&lt;string&gt;</code> – delo z nizi</li>
+            <li><code>&lt;cstdlib&gt;</code> – splošne funkcije (rand, atoi)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q33 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">33</div>
+      <div class="q-title">Kaj so spremenljivke in lastnosti? Deklaracija, definicija in inicializacija.</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Opis spremenljivke <span class="sub-points">4 t.</span></div>
+        <div class="answer-text"><strong>Spremenljivka</strong> je poimenovano mesto v pomnilniku, ki hrani vrednost določenega tipa. Lastnosti: ima ime, podatkovni tip, vrednost in pomnilniški naslov.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Deklaracija spremenljivke <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <strong>Deklaracija</strong> – pove prevajalnik, da spremenljivka obstaja (tip in ime):
+          <div class="code-block">int x;       // deklaracija – rezerviramo prostor za int</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Deklaracija, definicija in inicializacija s primeri <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">// DEKLARACIJA – samo napovedamo ime in tip
+int starost;
+
+// DEFINICIJA – dodelimo pomnilnik (v C++ je pogosto skupaj z deklaracijo)
+int starost;   // tu se dejansko rezervira pomnilnik
+
+// INICIALIZACIJA – dodelimo začetno vrednost
+int starost = 18;    // deklaracija + inicializacija skupaj
+starost = 25;        // samo dodelitev vrednosti (prireditveni stavek)</div>
+          Razlika: deklaracija pove, kaj je, definicija rezervira prostor, inicializacija nastavi vrednost.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q34 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">34</div>
+      <div class="q-title">Kaj je prireditveni stavek? Tri primere in operatorja ++ in --.</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Opis prireditvenega stavka <span class="sub-points">4 t.</span></div>
+        <div class="answer-text"><strong>Prireditveni stavek</strong> dodeli vrednost spremenljivki. Operator je <code>=</code>. Leva stran je spremenljivka, desna stran je izraz, katerega vrednost se shrani v spremenljivko.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Trije primeri <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">// 1. Enostavna prirejditev vrednosti
+int x = 10;
+
+// 2. Prirejditev izračunanega rezultata
+int vsota = a + b;
+
+// 3. Prirejditev z izkoriščanjem prejšnje vrednosti
+x = x + 5;   // poveča x za 5 (ali krajše: x += 5)</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Operatorja ++ in -- <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">int x = 5;
+x++;    // x = x + 1 → x postane 6  (inkrement)
+x--;    // x = x - 1 → x postane 5  (dekrement)
+
+// Razlika med pred- in po-inkrement:
+int a = x++;   // a dobi staro vrednost, x se poveča
+int b = ++x;   // x se poveča, b dobi novo vrednost</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q35 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">35</div>
+      <div class="q-title">Enostavni podatkovni tipi v C/C++ s primeri. Kako je s tabelami/polji?</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Podatkovni tipi <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>Tip</th><th>Opis</th><th>Primer vrednosti</th></tr>
+            <tr><td><code>int</code></td><td>Celo število</td><td>5, -3, 0</td></tr>
+            <tr><td><code>float</code></td><td>Decimalno število (manj natančno)</td><td>3.14f</td></tr>
+            <tr><td><code>double</code></td><td>Decimalno število (bolj natančno)</td><td>3.14159</td></tr>
+            <tr><td><code>char</code></td><td>En znak</td><td>'A', '5'</td></tr>
+            <tr><td><code>bool</code></td><td>Logična vrednost</td><td>true / false</td></tr>
+            <tr><td><code>string</code></td><td>Niz znakov</td><td>"Pozdrav"</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Primer deklaracije in inicializacije <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">int starost = 18;
+double cena = 9.99;
+char ocena = 'A';
+bool jePolnoleten = true;
+string ime = "Maja";</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Tabele/polja <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          Tabela (polje) je zbirka elementov istega tipa. Deklaracija in inicializacija:
+          <div class="code-block">int ocene[5] = {1, 2, 3, 4, 5};  // tabela 5 intov
+cout &lt;&lt; ocene[0];               // izpis prvega elementa (indeks od 0)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q36 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">36</div>
+      <div class="q-title">Aritmetični operatorji. Celoštevilčno deljenje, ostanek. Problem deljenja z 0.</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Aritmetični operatorji <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>Operator</th><th>Opis</th><th>Primer</th></tr>
+            <tr><td><code>+</code></td><td>Seštevanje</td><td>5 + 3 = 8</td></tr>
+            <tr><td><code>-</code></td><td>Odštevanje</td><td>5 - 3 = 2</td></tr>
+            <tr><td><code>*</code></td><td>Množenje</td><td>5 * 3 = 15</td></tr>
+            <tr><td><code>/</code></td><td>Deljenje</td><td>10 / 3 = 3 (int) ali 3.33 (float)</td></tr>
+            <tr><td><code>%</code></td><td>Ostanek pri deljenju (modulo)</td><td>10 % 3 = 1</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Celoštevilčno deljenje in ostanek <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">int a = 10, b = 3;
+
+// Celoštevilčno deljenje (rezultat je int brez decimalk)
+int kolicnik = a / b;   // = 3 (ne 3.33!)
+
+// Ostanek pri deljenju (modulo)
+int ostanek = a % b;    // = 1 (ker 10 = 3×3 + 1)
+
+// Primer uporabe modulo – ali je število sodo?
+if (x % 2 == 0) cout &lt;&lt; "sodo";</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Problem deljenja z 0 <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Pri celih številih (int/int): <strong>nedefinirana obnašanje</strong> ali napaka pri izvajanju (runtime error / crash)</li>
+            <li>Pri decimalnih (float/double): rezultat je <strong>inf</strong> (neskončno) ali <strong>NaN</strong> (Not a Number)</li>
+            <li>Rešitev: vedno preveriti, ali je delitelj ≠ 0 pred deljenjem</li>
+          </ul>
+          <div class="code-block">if (b != 0) cout &lt;&lt; a / b;
+else cout &lt;&lt; "Napaka: deljenje z 0!";</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q37 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">37</div>
+      <div class="q-title">Sintaksa stavka IF–ELSE. Primer in gnezdeni IF.</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Sintaksa <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">if (pogoj) {
+    // ukazi, če je pogoj resničen
+} else {
+    // ukazi, če je pogoj neresničen
+}</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Primer in delovanje <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">int ocena = 4;
+
+if (ocena >= 2) {
+    cout &lt;&lt; "Opravil!";
+} else {
+    cout &lt;&lt; "Ni opravil.";
+}
+// Izpis: "Opravil!"</div>
+          Delovanje: program preveri pogoj. Če je TRUE, izvede if-blok, sicer else-blok.
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Gnezdeni IF <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">int ocena = 4;
+
+if (ocena == 5) {
+    cout &lt;&lt; "Odlično";
+} else if (ocena == 4) {
+    cout &lt;&lt; "Prav dobro";
+} else if (ocena == 3) {
+    cout &lt;&lt; "Dobro";
+} else {
+    cout &lt;&lt; "Nezadostno";
+}
+// Izpis: "Prav dobro"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q38 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">38</div>
+      <div class="q-title">Sintaksa stavka SWITCH. Primer, delovanje, razlika z IF.</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Sintaksa <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">switch (izraz) {
+    case vrednost1:
+        // ukazi
+        break;
+    case vrednost2:
+        // ukazi
+        break;
+    default:
+        // ukazi, če se nič ne ujema
+}</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Primer in delovanje <span class="sub-points">7 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">int dan = 1;
+switch (dan) {
+    case 1: cout &lt;&lt; "Ponedeljek"; break;
+    case 2: cout &lt;&lt; "Torek"; break;
+    case 3: cout &lt;&lt; "Sreda"; break;
+    default: cout &lt;&lt; "Neustrezen dan";
+}</div>
+          Delovanje: izraz se primerja z vsako case vrednostjo. Ko se ujame, se izvedejo ukazi in break zaustavi izvajanje switch-a. Brez break se izvajanje nadaljuje v naslednjem case (fall-through).
+          <br><br>Podatkovni tipi v SWITCH: <strong>int, char, enum</strong> (NE float/double ali string, ker niso primerni za natančno primerjavo).
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Razlika z IF <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>SWITCH primerja samo enakost ene spremenljivke z več vrednostmi</li>
+            <li>IF omogoča kompleksne pogoje (&lt;, &gt;, &&, ||)</li>
+            <li>SWITCH je preglednejši, ko imamo veliko enakih primerjav</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q39 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">39</div>
+      <div class="q-title">Pogojni stavek. Primerjalni in logični operatorji.</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Opis pogojnega stavka <span class="sub-points">5 t.</span></div>
+        <div class="answer-text"><strong>Pogojni stavek</strong> (if) izvede določene ukaze samo, če je pogoj resničen (TRUE). Pogoj je logični izraz, ki vrne TRUE ali FALSE.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Primerjalni operatorji <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>Operator</th><th>Pomen</th><th>Primer</th></tr>
+            <tr><td><code>==</code></td><td>Enako</td><td>x == 5</td></tr>
+            <tr><td><code>!=</code></td><td>Ni enako</td><td>x != 5</td></tr>
+            <tr><td><code>&lt;</code></td><td>Manjše</td><td>x &lt; 5</td></tr>
+            <tr><td><code>&gt;</code></td><td>Večje</td><td>x &gt; 5</td></tr>
+            <tr><td><code>&lt;=</code></td><td>Manjše ali enako</td><td>x &lt;= 5</td></tr>
+            <tr><td><code>&gt;=</code></td><td>Večje ali enako</td><td>x &gt;= 5</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Logični operatorji <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>Operator</th><th>Pomen</th><th>Primer</th></tr>
+            <tr><td><code>&&</code></td><td>IN (AND) – oba pogoja res</td><td>x &gt; 0 && x &lt; 10</td></tr>
+            <tr><td><code>||</code></td><td>ALI (OR) – vsaj eden resničen</td><td>x == 1 || x == 2</td></tr>
+            <tr><td><code>!</code></td><td>NE (NOT) – negacija</td><td>!(x == 5)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q40 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">40</div>
+      <div class="q-title">Sintaksa stavkov WHILE in DO-WHILE. Primer za oba in razlika med njima.</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Sintaksa <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">// WHILE – preveri pogoj PRED izvedbo
+while (pogoj) {
+    // ukazi
+}
+
+// DO-WHILE – preveri pogoj PO izvedbi
+do {
+    // ukazi
+} while (pogoj);</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Primer uporabe <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">// WHILE – morda se ne izvede niti enkrat
+int x = 1;
+while (x &lt;= 3) {
+    cout &lt;&lt; x &lt;&lt; " ";
+    x++;
+}
+// Izpis: 1 2 3
+
+// DO-WHILE – izvede se vsaj enkrat
+int y = 1;
+do {
+    cout &lt;&lt; y &lt;&lt; " ";
+    y++;
+} while (y &lt;= 3);
+// Izpis: 1 2 3</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Razlika <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>WHILE</strong> – preveri pogoj <em>pred</em> izvedbo; če je pogoj od začetka FALSE, se telo ne izvede niti enkrat</li>
+            <li><strong>DO-WHILE</strong> – preveri pogoj <em>po</em> izvedbi; telo se izvede <em>vsaj enkrat</em>, ne glede na pogoj</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q41 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">41</div>
+      <div class="q-title">Zgradba FOR zanke in delovanje. Neskončna FOR zanka.</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Sintaksa <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">for (inicializacija; pogoj; korak) {
+    // ukazi
+}</div>
+          <ul>
+            <li><strong>Inicializacija</strong> – nastavi števec pred zanko</li>
+            <li><strong>Pogoj</strong> – preveri se pred vsako iteracijo; če FALSE, zanka konča</li>
+            <li><strong>Korak</strong> – posodobi števec po vsaki iteraciji</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Primer uporabe <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">// Izpiše 1 do 5
+for (int i = 1; i &lt;= 5; i++) {
+    cout &lt;&lt; i &lt;&lt; " ";
+}
+// Izpis: 1 2 3 4 5
+
+// Vsota elementov tabele
+int vsota = 0;
+int tab[5] = {1, 2, 3, 4, 5};
+for (int i = 0; i &lt; 5; i++) {
+    vsota += tab[i];
+}</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Neskončna FOR zanka <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">// Neskončna zanka – vsi deli so prazni
+for (;;) {
+    // ukazi se ponavljajo v nedogled
+    // prekinemo z: break;
+}</div>
+          Neskončno zanko prekinemo z <code>break</code> ali z ukazom <code>return</code>. Uporablja se npr. v strežnikih in igrah (game loop).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q42 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">42</div>
+      <div class="q-title">Naštejte in opišite zanke. Kaj je neskončna zanka in kako jo zaključimo?</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Vrste zank <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>FOR</strong> – za znano število ponovitev</li>
+            <li><strong>WHILE</strong> – ponavlja, dokler je pogoj TRUE (preveri pred)</li>
+            <li><strong>DO-WHILE</strong> – izvede vsaj enkrat, preveri pogoj po izvedbi</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Primer uporabe <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">// FOR
+for (int i = 0; i &lt; 3; i++) cout &lt;&lt; i &lt;&lt; " ";  // 0 1 2
+
+// WHILE
+int x = 0;
+while (x &lt; 3) { cout &lt;&lt; x++ &lt;&lt; " "; }           // 0 1 2
+
+// DO-WHILE
+int y = 0;
+do { cout &lt;&lt; y++ &lt;&lt; " "; } while (y &lt; 3);       // 0 1 2</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Neskončna zanka <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          Neskončna zanka se nikoli ne zaključi, ker pogoj nikoli ne postane FALSE.<br>
+          Zaključimo jo z: <code>break</code>, <code>return</code>, ali s tipko Ctrl+C.
+          <div class="code-block">while (true) {
+    // ukazi
+    if (pogoj_za_izhod) break;  // izhod iz zanke
+}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q43 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">43</div>
+      <div class="q-title">Stavka break in continue – lastnosti, kdaj in kako ju uporabimo.</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Definicija in mesto zapisa <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>break</strong> – takoj zaključi izvajanje zanke ali switch stavka</li>
+            <li><strong>continue</strong> – preskoči preostanek trenutne iteracije in skoči na naslednjo</li>
+          </ul>
+          Oba se zapišeta znotraj zanke (for, while, do-while) ali switch.
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Kdaj ju uporabimo <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>break</strong> – ko smo našli iskano vrednost, ob napaki, ko hočemo predčasno zapustiti zanko</li>
+            <li><strong>continue</strong> – ko hočemo preskočiti določene elemente (npr. izpiši samo soda števila)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Primer uporabe <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">// BREAK – ustavi zanko pri i=3
+for (int i = 0; i &lt; 5; i++) {
+    if (i == 3) break;
+    cout &lt;&lt; i &lt;&lt; " ";  // Izpis: 0 1 2
+}
+
+// CONTINUE – preskoči soda števila
+for (int i = 0; i &lt; 6; i++) {
+    if (i % 2 == 0) continue;
+    cout &lt;&lt; i &lt;&lt; " ";  // Izpis: 1 3 5
+}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q44 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">44</div>
+      <div class="q-title">Kaj je funkcija? Deklaracija in klic funkcije. Knjižnice in vključitev.</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Definicija in namen <span class="sub-points">4 t.</span></div>
+        <div class="answer-text"><strong>Funkcija</strong> je zaključen blok kode, ki opravlja določeno nalogo. Ima ime, morebitne parametre in vrne vrednost. Zmanjšuje ponavljanje kode in izboljšuje preglednost.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Deklaracija in klic funkcije <span class="sub-points">7 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">// DEKLARACIJA (prototip) – pred main()
+int sestej(int a, int b);
+
+// DEFINICIJA – implementacija funkcije
+int sestej(int a, int b) {
+    return a + b;
+}
+
+// KLIC funkcije
+int main() {
+    int rezultat = sestej(3, 5);  // klic
+    cout &lt;&lt; rezultat;            // izpis: 8
+    return 0;
+}</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Knjižnice in vključitev <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">
+          <strong>Knjižnica</strong> je zbirka vnaprej napisanih funkcij. Vključimo jo z <code>#include</code>.
+          <div class="code-block">#include &lt;iostream&gt;  // cin, cout
+#include &lt;cmath&gt;     // sqrt(), pow(), sin()
+#include &lt;cstdlib&gt;   // rand(), srand()</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q45 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">45</div>
+      <div class="q-title">Kaj so tabele (polja)? Kako jih deklariramo in kako uporabljamo?</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Definicija tabele <span class="sub-points">4 t.</span></div>
+        <div class="answer-text"><strong>Tabela (polje/array)</strong> je zbirka elementov istega podatkovnega tipa, shranjenih v sosednjih pomnilniških mestih. Elemente dostopamo z indeksom (od 0 naprej).</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Deklaracija in inicializacija <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">// Deklaracija
+int ocene[5];           // tabela 5 elementov tipa int
+
+// Inicializacija ob deklaraciji
+int ocene[5] = {1, 2, 3, 4, 5};
+
+// Brez podane velikosti (prevajalnik jo določi sam)
+int ocene[] = {1, 2, 3, 4, 5};</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Vpis in izpis iz tabele <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">int ocene[5];
+
+// Vpis s for zanko
+for (int i = 0; i &lt; 5; i++) {
+    cin &gt;&gt; ocene[i];
+}
+
+// Izpis s for zanko
+for (int i = 0; i &lt; 5; i++) {
+    cout &lt;&lt; ocene[i] &lt;&lt; " ";
+}
+
+// Dostop do posameznega elementa
+ocene[0] = 5;        // nastavi prvi element na 5
+cout &lt;&lt; ocene[2];   // izpiše tretji element</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q46 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">46</div>
+      <div class="q-title">Večdimenzionalne tabele (polja) – deklaracija in uporaba.</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Definicija <span class="sub-points">4 t.</span></div>
+        <div class="answer-text"><strong>Večdimenzionalna tabela</strong> je tabela tabel – tabela z več dimenzijami. Najpogosteje 2D (matrika): vrstice in stolpci.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Deklaracija in inicializacija <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">// 2D tabela (matrika 3x3)
+int matrika[3][3];
+
+// Inicializacija
+int matrika[2][3] = {
+    {1, 2, 3},   // vrstica 0
+    {4, 5, 6}    // vrstica 1
+};</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Primer vpisa vrednosti <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">// Izpis celotne matrike z gnezdeno for zanko
+for (int i = 0; i &lt; 2; i++) {
+    for (int j = 0; j &lt; 3; j++) {
+        cout &lt;&lt; matrika[i][j] &lt;&lt; " ";
+    }
+    cout &lt;&lt; endl;
+}
+// Izpis:
+// 1 2 3
+// 4 5 6</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q47 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">47</div>
+      <div class="q-title">Nizi znakov v C/C++ – deklaracija, inicializacija, vpis in izpis.</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Definicija niza, končni znak <span class="sub-points">4 t.</span></div>
+        <div class="answer-text"><strong>Niz znakov (string)</strong> v C je tabela znakov tipa <code>char</code>, ki se zaključi z <strong>ničelnim znakom '\0'</strong>. Ta znak pove, kje se niz konča. V C++ imamo tudi tip <code>string</code> iz knjižnice.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Deklaracija in inicializacija <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">// C-slog niz (char tabela)
+char ime[20] = "Maja";
+// v pomnilniku: 'M' 'a' 'j' 'a' '\0'
+
+// C++ string
+#include &lt;string&gt;
+string ime = "Maja";</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Vpis in izpis niza <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">// C-slog
+char ime[50];
+cin >> ime;         // vpis (brez presledkov)
+cin.getline(ime, 50);  // vpis z presledki
+cout &lt;&lt; ime;       // izpis
+
+// C++ string
+string ime;
+getline(cin, ime);  // vpis celotne vrstice
+cout &lt;&lt; ime;       // izpis</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q48 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">48</div>
+      <div class="q-title">Funkcija za primerjavo dveh nizov znakov. Argumenti, kaj vrača, primer.</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Definicija in argumenti <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          V C se za primerjavo nizov uporablja funkcija <strong><code>strcmp()</code></strong> iz knjižnice <code>&lt;cstring&gt;</code>.<br>
+          <div class="code-block">int strcmp(const char* s1, const char* s2);</div>
+          Argumenta sta dva niza znakov (char*), ki ju primerjamo.
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Delovanje in trije možni rezultati <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>Rezultat</th><th>Pomen</th></tr>
+            <tr><td><code>0</code></td><td>Niza sta enaka</td></tr>
+            <tr><td>Negativna vrednost</td><td>s1 je leksikografsko manjši od s2</td></tr>
+            <tr><td>Pozitivna vrednost</td><td>s1 je leksikografsko večji od s2</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Primer uporabe <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">#include &lt;cstring&gt;
+
+char s1[] = "abc";
+char s2[] = "abc";
+char s3[] = "xyz";
+
+if (strcmp(s1, s2) == 0) cout &lt;&lt; "Enaka!";    // Izpiše "Enaka!"
+if (strcmp(s1, s3) &lt; 0)  cout &lt;&lt; "abc &lt; xyz"; // Izpiše "abc < xyz"
+
+// V C++ s string tipom:
+string a = "abc", b = "abc";
+if (a == b) cout &lt;&lt; "Enaka!";</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q49 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">49</div>
+      <div class="q-title">Lokalne in globalne spremenljivke. Spremenljivke v zankah.</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Definicija <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>Lokalna spremenljivka</strong> – deklarirana znotraj funkcije ali bloka; vidna samo v tem bloku</li>
+            <li><strong>Globalna spremenljivka</strong> – deklarirana zunaj vseh funkcij; vidna v celotnem programu</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Mesto deklaracije in uporaba <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">int globalna = 100;  // GLOBALNA – zunaj funkcij
+
+int main() {
+    int lokalna = 5;  // LOKALNA – znotraj main()
+    cout &lt;&lt; globalna;  // dostopna
+    cout &lt;&lt; lokalna;   // dostopna
+    return 0;
+}
+
+// Lokalna spremenljivka NI vidna zunaj svojega bloka!</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Spremenljivke v zankah <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          Spremenljivka, deklarirana v zanki, je <strong>lokalna za to zanko</strong> – ni vidna zunaj nje.
+          <div class="code-block">for (int i = 0; i &lt; 5; i++) {
+    int znotraj = i * 2;  // lokalna za zanko
+    cout &lt;&lt; znotraj;
+}
+// cout &lt;&lt; i;        // NAPAKA! i ni vidna tukaj
+// cout &lt;&lt; znotraj;  // NAPAKA! znotraj ni vidna tukaj</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q50 -->
+  <div class="q-card" data-section="upn">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">50</div>
+      <div class="q-title">Generiranje naključnih števil. Seme, omejevanje obsega, primer.</div>
+      <div class="q-points">14 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Princip generiranja naključnih števil <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          Računalnik generira <strong>psevdonaključna</strong> števila – zaporedje je videti naključno, a ga določa algoritem. Funkcija <code>rand()</code> iz <code>&lt;cstdlib&gt;</code> vrne psevdonaključno celo število.<br>
+          <strong>Seme (seed)</strong> je začetna vrednost algoritma. Enako seme vedno da enako zaporedje. Za različna zaporedja vsako zagotovitev nastavimo seme na različno vrednost (npr. sistemski čas).
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Omejevanje obsega <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">// Naključno število med 0 in RAND_MAX
+rand();
+
+// Naključno število od 0 do 9
+rand() % 10;
+
+// Naključno število od 1 do 10
+rand() % 10 + 1;
+
+// Splošno: od MIN do MAX
+MIN + rand() % (MAX - MIN + 1);</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Primer uporabe <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">#include &lt;iostream&gt;
+#include &lt;cstdlib&gt;
+#include &lt;ctime&gt;
+using namespace std;
+
+int main() {
+    srand(time(0));  // nastavi seme na trenutni čas
+
+    for (int i = 0; i &lt; 5; i++) {
+        int stevilo = 1 + rand() % 100; // naključno 1–100
+        cout &lt;&lt; stevilo &lt;&lt; " ";
+    }
+    return 0;
+}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RSA ===== -->
+<div class="section-block" data-section="rsa">
+  <div class="section-header">
+    <span class="section-tag">RSA</span>
+    <h2>Razvoj spletnih aplikacij (3. letnik)</h2>
+  </div>
+
+  <!-- Q51 -->
+  <div class="q-card" data-section="rsa">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">51</div>
+      <div class="q-title">Kaj je internet, kako je zgrajen in kako deluje? Storitve interneta.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Definicija in zgradba interneta <span class="sub-points">3 t.</span></div>
+        <div class="answer-text"><strong>Internet</strong> je globalno omrežje medsebojno povezanih računalniških omrežij, ki omogoča izmenjavo podatkov po vsem svetu.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Delovanje in protokoli <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          Podatki se prenašajo v obliki <strong>paketov</strong>. Postopek: zahteva → razdelitev na pakete → pot skozi omrežja → sestavljanje na cilju.<br><br>
+          Protokoli: TCP (zanesljiv prenos), IP (naslovi, usmerjanje), HTTP/HTTPS (spletne strani), FTP (datoteke), SMTP (pošta), POP3/IMAP (prejemanje), DNS (domene → IP).
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Vsaj 4 storitve interneta <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>WWW</strong> – pregledovanje spletnih strani</li>
+            <li><strong>E-mail</strong> – elektronska pošta</li>
+            <li><strong>FTP</strong> – prenos datotek</li>
+            <li><strong>VoIP</strong> – internetna telefonija</li>
+            <li>Videokonference (Zoom, Teams)</li>
+            <li>Pretakanje vsebin (YouTube, Netflix)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q52 -->
+  <div class="q-card" data-section="rsa">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">52</div>
+      <div class="q-title">Osnovna zgradba HTML dokumenta. Kaj zapišemo v glavo dokumenta?</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Osnovna zgradba <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Moja stran&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Pozdravljen svet&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Opis posameznih delov <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><code>&lt;!DOCTYPE html&gt;</code> – pove, da gre za HTML5 dokument</li>
+            <li><code>&lt;html&gt;</code> – korenski element dokumenta</li>
+            <li><code>&lt;head&gt;</code> – vsebuje metapodatke o dokumentu</li>
+            <li><code>&lt;body&gt;</code> – vsebuje vidno vsebino spletne strani</li>
+            <li><code>&lt;title&gt;</code> – naslov zavihka v brskalniku</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Elementi v glavi dokumenta <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><code>&lt;title&gt;</code> – naslov strani</li>
+            <li><code>&lt;meta&gt;</code> – metapodatki (kodiranje, opis strani)</li>
+            <li><code>&lt;link&gt;</code> – povezava na CSS datoteko</li>
+            <li><code>&lt;style&gt;</code> – notranji CSS</li>
+            <li><code>&lt;script&gt;</code> – JavaScript</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q53 -->
+  <div class="q-card" data-section="rsa">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">53</div>
+      <div class="q-title">Kaj potrebujemo za prikaz spletne strani? Komunikacija med brskalnikom in strežnikom.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Strojna oprema, programska oprema, storitev <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Računalnik ali telefon</li>
+            <li>Internetna povezava</li>
+            <li>Spletni brskalnik (Chrome, Firefox...)</li>
+            <li>Spletni strežnik (Apache, Nginx...)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Komunikacija brskalnik–strežnik <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Uporabnik vnese URL</li>
+            <li>DNS poišče IP naslov strežnika</li>
+            <li>Brskalnik pošlje HTTP/HTTPS zahtevo</li>
+            <li>Strežnik obdela zahtevo</li>
+            <li>Strežnik vrne HTML dokument</li>
+            <li>Brskalnik prikaže stran</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Multimedijske vsebine <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">Po prejemu HTML brskalnik pošlje dodatne zahteve za slike, videoposnetke, zvok, CSS in JavaScript datoteke. Vsaka datoteka se prenese posebej.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q54 -->
+  <div class="q-card" data-section="rsa">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">54</div>
+      <div class="q-title">SESSION in COOKIE – čemu ju uporabljamo, razlike, dostop do podatkov.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Namen <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">Uporabljamo ju za: prijavo uporabnikov, shranjevanje nastavitev, nakupovalne košarice, sledenje seji.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Razlike <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>SESSION</th><th>COOKIE</th></tr>
+            <tr><td>Shranjena na strežniku</td><td>Shranjen v brskalniku</td></tr>
+            <tr><td>Varnejša</td><td>Manj varna</td></tr>
+            <tr><td>Izbriše se po zaključku seje</td><td>Ostane lahko dlje časa</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Dostop do podatkov <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">// SESSION
+session_start();
+$_SESSION["uporabnik"] = "Maja";   // shrani
+echo $_SESSION["uporabnik"];       // preberi
+
+// COOKIE
+setcookie("jezik", "sl", time() + 3600);  // nastavi
+echo $_COOKIE["jezik"];                    // preberi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q55 -->
+  <div class="q-card" data-section="rsa">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">55</div>
+      <div class="q-title">Razlika med GET in POST metodo. $_POST, $_GET in $_REQUEST.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Razlika in določitev metode <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>GET</th><th>POST</th></tr>
+            <tr><td>Podatki vidni v URL</td><td>Podatki skryti</td></tr>
+            <tr><td>Primerno za iskanje</td><td>Primerno za gesla, obrazce</td></tr>
+            <tr><td>Omejitev dolžine URL</td><td>Brez omejitve dolžine</td></tr>
+          </table>
+          <div class="code-block">&lt;form method="get"&gt;  ali  &lt;form method="post"&gt;</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Dostop do podatkov <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">$ime = $_GET["ime"];   // dostop do GET podatkov
+$ime = $_POST["ime"];  // dostop do POST podatkov</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; $_POST, $_GET in $_REQUEST <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><code>$_GET</code> – podatki poslani z metodo GET</li>
+            <li><code>$_POST</code> – podatki poslani z metodo POST</li>
+            <li><code>$_REQUEST</code> – združuje podatke iz GET, POST in COOKIE</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q56 -->
+  <div class="q-card" data-section="rsa">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">56</div>
+      <div class="q-title">Kaj je CSS in kako ga uporabljamo? Primeri.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Kratica CSS <span class="sub-points">3 t.</span></div>
+        <div class="answer-text"><strong>CSS</strong> – Cascading Style Sheets (prekrivne slogovne predloge). Skrbi za vizualni videz HTML dokumenta.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Povezava med HTML in CSS, vključitev <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          HTML določa vsebino, CSS pa videz. Vključitev:
+          <div class="code-block">&lt;!-- Zunanja datoteka --&gt;
+&lt;link rel="stylesheet" href="style.css"&gt;
+
+&lt;!-- Notranji CSS --&gt;
+&lt;style&gt;
+    p { color: blue; }
+&lt;/style&gt;
+
+&lt;!-- Inline CSS --&gt;
+&lt;p style="color: red;"&gt;Besedilo&lt;/p&gt;</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Dva primera uporabe <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">h1 {
+    color: red;
+    font-size: 24px;
+}
+
+p {
+    font-size: 16px;
+    margin: 10px;
+}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q57 -->
+  <div class="q-card" data-section="rsa">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">57</div>
+      <div class="q-title">Zgradba obrazca v HTML in za kaj ga uporabljamo.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Namen in oznaka <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">Obrazec gebruikt za vnos podatkov uporabnika (prijava, registracija, iskanje). Oznaka: <code>&lt;form&gt;</code></div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Atributi oznake form <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><code>action</code> – datoteka, ki obdela podatke</li>
+            <li><code>method</code> – GET ali POST</li>
+            <li><code>enctype</code> – način kodiranja (za upload: multipart/form-data)</li>
+            <li><code>name/id</code> – identifikator obrazca</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Vsaj 4 elementi v obrazcu <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">&lt;input type="text"&gt;      &lt;!-- besedilno polje --&gt;
+&lt;input type="password"&gt;  &lt;!-- geslo --&gt;
+&lt;input type="checkbox"&gt;  &lt;!-- potrditveno polje --&gt;
+&lt;input type="radio"&gt;     &lt;!-- izbirni gumb --&gt;
+&lt;select&gt;&lt;/select&gt;        &lt;!-- spustni seznam --&gt;
+&lt;input type="submit"&gt;    &lt;!-- gumb za pošiljanje --&gt;
+&lt;textarea&gt;&lt;/textarea&gt;   &lt;!-- večvrstično besedilo --&gt;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q58 -->
+  <div class="q-card" data-section="rsa">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">58</div>
+      <div class="q-title">Razlike med statično in dinamično spletno stranjo.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Razlike v delovanju <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>Statična stran</th><th>Dinamična stran</th></tr>
+            <tr><td>Vnaprej pripravljena HTML datoteka</td><td>Vsebina se ustvari sproti</td></tr>
+            <tr><td>Enaka vsebina za vse</td><td>Prilagojena vsebina</td></tr>
+            <tr><td>Brez strežniškega jezika</td><td>PHP, Python, Java...</td></tr>
+            <tr><td>Ni podatkovne baze</td><td>Pogosto z bazo</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Namen ene ali druge <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">
+          <strong>Statična:</strong> predstavitvene strani, dokumentacija, redko spremenljiva vsebina.<br>
+          <strong>Dinamična:</strong> spletne trgovine, družbena omrežja, forumi, portali z računi.
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Kaj potrebuje dinamična stran <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Spletni strežnik (Apache, Nginx)</li>
+            <li>Strežniški programski jezik (PHP, Python)</li>
+            <li>Podatkovna baza (MySQL, PostgreSQL)</li>
+            <li>Internetna povezava</li>
+            <li>Spletni brskalnik</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q59 -->
+  <div class="q-card" data-section="rsa">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">59</div>
+      <div class="q-title">Pomen kratice URL/URI. Sestavni deli spletnega naslova. Domena in poddomena.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; URL in URI <span class="sub-points">3 t.</span></div>
+        <div class="answer-text"><strong>URL</strong> (Uniform Resource Locator) – spletni naslov, ki določa lokacijo vira na internetu. <strong>URI</strong> (Uniform Resource Identifier) – širši pojem; URL je posebna vrsta URI.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Sestavni deli naslova <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">https://www.fri.uni-lj.si/studij/index.html
+
+https      → protokol
+www        → poddomena
+fri.uni-lj.si → domena
+/studij/   → pot (mapa)
+index.html → datoteka</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Domena in poddomena <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>Domena</strong> – ime spletnega mesta (uni-lj.si). Vsebuje ime in domeno višjega reda (.si, .com, .org)</li>
+            <li><strong>Poddomena</strong> – del domene, ki označuje oddelek ali storitev (fri.uni-lj.si, kjer je fri poddomena)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q60 -->
+  <div class="q-card" data-section="rsa">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">60</div>
+      <div class="q-title">Kaj pomeni HTML? Kaj omogoča? Splošen zapis elementa in vsaj 5 elementov.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Kratica HTML <span class="sub-points">3 t.</span></div>
+        <div class="answer-text"><strong>HTML</strong> – HyperText Markup Language (opisni jezik za označevanje hiperteksta).</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Kaj omogoča, splošen zapis <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          HTML omogoča: izdelavo spletnih strani, strukturiranje vsebine, prikaz besedila, slik, povezav, tabel, obrazcev.<br>
+          <div class="code-block">Splošen zapis: &lt;oznaka&gt;Vsebina&lt;/oznaka&gt;
+Primer: &lt;p&gt;Odstavek&lt;/p&gt;</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Vsaj 5 HTML elementov <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>Element</th><th>Opis</th></tr>
+            <tr><td><code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code></td><td>Naslovi (od največjega do najmanjšega)</td></tr>
+            <tr><td><code>&lt;p&gt;</code></td><td>Odstavek besedila</td></tr>
+            <tr><td><code>&lt;a href="..."&gt;</code></td><td>Hiperpovezava</td></tr>
+            <tr><td><code>&lt;img src="..."&gt;</code></td><td>Slika</td></tr>
+            <tr><td><code>&lt;ul&gt;&lt;li&gt;</code></td><td>Neurejen seznam</td></tr>
+            <tr><td><code>&lt;table&gt;</code></td><td>Tabela</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q61 -->
+  <div class="q-card" data-section="rsa">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">61</div>
+      <div class="q-title">Zgradba HTML elementa. Bločni in vrstični elementi. Atributi.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Zgradba elementa <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">&lt;p class="besedilo"&gt;Pozdravljen svet&lt;/p&gt;
+
+Sestavni deli:
+- začetna oznaka: &lt;p&gt;
+- vsebina: Pozdravljen svet
+- končna oznaka: &lt;/p&gt;
+- atribut: class="besedilo"</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Bločni in vrstični elementi <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>Bločni elementi</th><th>Vrstični elementi</th></tr>
+            <tr><td>Zasedejo celotno širino</td><td>Zasedejo samo potreben prostor</td></tr>
+            <tr><td>Začnejo v novi vrstici</td><td>Ne prekinejo vrstice</td></tr>
+            <tr><td>&lt;div&gt;, &lt;p&gt;, &lt;h1&gt;–&lt;h6&gt;, &lt;ul&gt;, &lt;table&gt;</td><td>&lt;span&gt;, &lt;a&gt;, &lt;strong&gt;, &lt;em&gt;, &lt;img&gt;</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Atributi <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          Atributi so lastnosti HTML elementov, zapisani v začetni oznaki.
+          <div class="code-block">&lt;a href="https://www.google.com"&gt;Google&lt;/a&gt;
+               ↑ atribut: href
+
+Pogosti atributi: id, class, src, alt, title, href, style</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q62 -->
+  <div class="q-card" data-section="rsa">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">62</div>
+      <div class="q-title">CSS – selektor, lastnost, vrednost. Primer.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Selektor, vrste <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <strong>Selektor</strong> določa, kateri HTML elementi bodo oblikovani.
+          <div class="code-block">p { }        /* element selektor */
+.novica { }  /* class selektor */
+#glava { }   /* ID selektor */
+* { }        /* univerzalni selektor */</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Lastnost, skupine <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">
+          <strong>Lastnost</strong> določa, kaj spreminjamo. Skupine lastnosti: barve, pisave, odmiki, robovi, ozadja, postavitve.
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Trije primeri vrednosti <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">/* Barva besedila */
+color: blue;
+
+/* Odmik (margin) */
+margin: 20px;
+
+/* Okvir (border) */
+border: 1px solid black;
+
+/* Ozadje */
+background-color: #f0f0f0;
+
+/* Pisava */
+font-size: 16px;
+font-family: Arial, sans-serif;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q63 -->
+  <div class="q-card" data-section="rsa">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">63</div>
+      <div class="q-title">Načini vključitve CSS, prednosti/slabosti in hierarhija.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Trije načini vključitve <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>Inline CSS</strong> – znotraj HTML elementa</li>
+            <li><strong>Interni CSS</strong> – v &lt;style&gt; v &lt;head&gt;</li>
+            <li><strong>Zunanji CSS</strong> – v ločeni .css datoteki</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Prednosti, slabosti in hierarhija <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>Način</th><th>Prednost</th><th>Slabost</th></tr>
+            <tr><td>Inline</td><td>Takojšnji učinek</td><td>Nepregledno, ni za vzdrževanje</td></tr>
+            <tr><td>Interni</td><td>Vse na enem mestu</td><td>Ne deli med stranmi</td></tr>
+            <tr><td>Zunanji</td><td>Pregledno, za vse strani</td><td>Dodaten HTTP zahtevek</td></tr>
+          </table>
+          <strong>Hierarhija (prioriteta):</strong> Inline &gt; Interni &gt; Zunanji
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Primeri <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">&lt;!-- Inline --&gt;
+&lt;p style="color:red;"&gt;Besedilo&lt;/p&gt;
+
+&lt;!-- Interni --&gt;
+&lt;style&gt;
+    p { color: red; }
+&lt;/style&gt;
+
+&lt;!-- Zunanji --&gt;
+&lt;link rel="stylesheet" href="style.css"&gt;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q64 -->
+  <div class="q-card" data-section="rsa">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">64</div>
+      <div class="q-title">Kaj je PHP in čemu je namenjen? Vključitev PHP v HTML. Izvajanje.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Kaj je PHP <span class="sub-points">3 t.</span></div>
+        <div class="answer-text"><strong>PHP</strong> je strežniški programski jezik za razvoj dinamičnih spletnih strani. Uporablja se za delo z bazami, prijavo uporabnikov, obdelavo obrazcev, generiranje HTML.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Vključitev PHP v HTML <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">&lt;p&gt;
+    &lt;?php echo "Pozdrav!"; ?&gt;
+&lt;/p&gt;</div>
+          PHP koda se vpiše med <code>&lt;?php</code> in <code>?&gt;</code>.
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Kje se izvaja, primer prijave <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          PHP se izvaja na <strong>strežniku</strong>. Brskalnik dobi samo HTML rezultat (ne vidi PHP kode).
+          <div class="code-block">&lt;?php
+if ($_POST["uporabnik"] == "admin" &&
+    $_POST["geslo"] == "1234") {
+    echo "Prijava uspešna!";
+} else {
+    echo "Napačni podatki.";
+}
+?&gt;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q65 -->
+  <div class="q-card" data-section="rsa">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">65</div>
+      <div class="q-title">Razlika med id in class selektorjema v CSS. Primeri.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Razlika <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>id</th><th>class</th></tr>
+            <tr><td>Unikaten na celotni strani</td><td>Več elementov ima enako class</td></tr>
+            <tr><td>Samo en element</td><td>Skupina elementov</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Zapis v HTML <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">&lt;div id="glava"&gt;&lt;/div&gt;    &lt;!-- id --&gt;
+&lt;p class="opomba"&gt;&lt;/p&gt;   &lt;!-- class --&gt;</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; CSS zapis <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">/* ID selektor – z # */
+#glava {
+    background-color: yellow;
+}
+
+/* Class selektor – s . */
+.opomba {
+    color: red;
+    font-weight: bold;
+}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PPB ===== -->
+<div class="section-block" data-section="ppb">
+  <div class="section-header">
+    <span class="section-tag">PPB</span>
+    <h2>Podatkovne baze (3. letnik)</h2>
+  </div>
+
+  <!-- Q66 -->
+  <div class="q-card" data-section="ppb">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">66</div>
+      <div class="q-title">Kaj je SUPB? Naštejte SUPB in opišite naloge.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Definicija SUPB <span class="sub-points">4 t.</span></div>
+        <div class="answer-text"><strong>SUPB (DBMS – Database Management System)</strong> je programska oprema za ustvarjanje, upravljanje, vzdrževanje in nadzor podatkovnih baz. Je posrednik med uporabnikom in podatkovno bazo.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Primeri SUPB <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>MySQL</li>
+            <li>PostgreSQL</li>
+            <li>Oracle Database</li>
+            <li>Microsoft SQL Server</li>
+            <li>SQLite</li>
+            <li>MongoDB</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Naloge SUPB <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Ustvarjanje podatkovnih baz in tabel</li>
+            <li>Shranjevanje, urejanje in brisanje podatkov</li>
+            <li>Iskanje in obdelava podatkov</li>
+            <li>Nadzor dostopa uporabnikov</li>
+            <li>Zaščita podatkov in varnostne kopije</li>
+            <li>Zagotavljanje integritete podatkov</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q67 -->
+  <div class="q-card" data-section="ppb">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">67</div>
+      <div class="q-title">Kaj je podatek in kaj je informacija? Razlika in primer.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Definicija podatka <span class="sub-points">3 t.</span></div>
+        <div class="answer-text"><strong>Podatek</strong> je surovo dejstvo, simbolna vrednost brez konteksta ali razlage. Sam po sebi nima posebnega smisla.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Definicija informacije <span class="sub-points">3 t.</span></div>
+        <div class="answer-text"><strong>Informacija</strong> je obdelan, urejen in razumljiv podatek, ki ima pomen za prejemnika. Nastane, ko podatke povežemo v smiseln kontekst.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Primeri in razlika <span class="sub-points">7 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Podatek: „25", „Ljubljana", „18 °C" – posamezni podatki brez konteksta</li>
+            <li>Informacija: „V Ljubljani je danes 18 °C." – podatki so smiselno povezani</li>
+          </ul>
+          <strong>Razlika:</strong> Podatek je surovo dejstvo. Informacija je obdelan podatek z jasnim pomenom. Podatki postanejo informacije, ko jih uredimo, povežemo in razložimo.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q68 -->
+  <div class="q-card" data-section="ppb">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">68</div>
+      <div class="q-title">Prednosti in slabosti podatkovne baze v primerjavi z besedilnimi datotekami.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Vsaj 3 prednosti SUPB <span class="sub-points">6 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Hitrejše iskanje in obdelava podatkov</li>
+            <li>Večja varnost podatkov</li>
+            <li>Manj podvajanja podatkov</li>
+            <li>Delo več uporabnikov hkrati</li>
+            <li>Večja zanesljivost in integriteta podatkov</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Vsaj 2 slabosti SUPB <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Večja zahtevnost uporabe</li>
+            <li>Višji stroški (licenčnine, strežniki)</li>
+            <li>Večja poraba sistemskih virov</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Kdaj podatkovna baza ni primerna <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>Ko imamo zelo malo podatkov</li>
+            <li>Ko podatkov skoraj nikoli ne spreminjamo</li>
+            <li>Za enostavne programe, kjer zadostuje besedilna datoteka</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q69 -->
+  <div class="q-card" data-section="ppb">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">69</div>
+      <div class="q-title">Kaj je SQL in za kaj se uporablja?</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Definicija SQL <span class="sub-points">4 t.</span></div>
+        <div class="answer-text"><strong>SQL (Structured Query Language)</strong> je standardni programski jezik za delo s podatkovnimi bazami. Uporablja se pri relacijskih bazah (MySQL, PostgreSQL, Oracle).</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Vsaj 2 skupini ukazov <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li><strong>DDL (Data Definition Language)</strong> – definiranje strukture baze: CREATE, ALTER, DROP</li>
+            <li><strong>DML (Data Manipulation Language)</strong> – delo s podatki: SELECT, INSERT, UPDATE, DELETE</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Primer SQL stavka <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">SELECT ime, priimek
+FROM dijaki
+WHERE razred = '4A';</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q70 -->
+  <div class="q-card" data-section="ppb">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">70</div>
+      <div class="q-title">Prednosti referenčne integritete.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Zaščita pred brisanjem <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          RI preprečuje brisanje zapisa v nadrejeni tabeli, če so nanj vezani zapisi v podrejeni. Primer: ne moremo izbrisati učenca, če ima ocene.
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Zaščita pred pisanjem <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          RI preprečuje vnos podatkov, ki se sklicujejo na neobstoječ zapis. Primer: ne moremo dodati ocene za neobstoječega učenca.
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Kako vzpostavimo RI <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">
+          <ul>
+            <li>PRIMARY KEY v nadrejeni tabeli</li>
+            <li>FOREIGN KEY v podrejeni tabeli</li>
+            <li>Pravila: ON DELETE CASCADE ali RESTRICT</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q71 -->
+  <div class="q-card" data-section="ppb">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">71</div>
+      <div class="q-title">E-R model s praktičnim primerom.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Narisan E-R model <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">DIJAK               PREDMET
+-----------         -----------
+id_dijak (PK)       id_predmet (PK)
+ime                 naziv
+priimek             opis
+    \               /
+     \             /
+      [  VPIS  ]
+      -----------
+      id_dijak (FK)
+      id_predmet (FK)
+      datum_vpisa</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Primarni, tuji ključi in kardinalnosti <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          DIJAK (PK: id_dijak) ←→ VPIS (FK: id_dijak, FK: id_predmet) ←→ PREDMET (PK: id_predmet)<br>
+          Kardinalnost: DIJAK M:N PREDMET (prek tabele VPIS)
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Razširitev z novo entiteto <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          Dodamo entiteto UČITELJ (id_ucitelj, ime, priimek) in jo povežemo z PREDMET v razmerju 1:N (en učitelj poučuje več predmetov):
+          <div class="code-block">PREDMET.id_ucitelj (FK) → UČITELJ.id_ucitelj (PK)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q72 -->
+  <div class="q-card" data-section="ppb">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">72</div>
+      <div class="q-title">Osnovni gradniki E-R modela: entiteta, atribut, kardinalnost.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Kaj je entiteta <span class="sub-points">4 t.</span></div>
+        <div class="answer-text"><strong>Entiteta</strong> je objekt iz realnega sveta, o katerem shranjujemo podatke. Npr. oseba, predmet, dogodek (dijak, matematika, naročilo).</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Atribut in vrste <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <strong>Atribut</strong> je lastnost entitete. Primer: Dijak → ime, priimek, datum rojstva.<br>
+          Vrste: enostavni, sestavljeni, večvrednostni, izpeljani.
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Kardinalnost in vrste relacij <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <strong>Kardinalnost</strong> pove razmerje med entitetami:
+          <ul>
+            <li><strong>1:1</strong> – ena proti ena (oseba – osebna izkaznica)</li>
+            <li><strong>1:N</strong> – ena proti mnogo (učitelj – predmeti)</li>
+            <li><strong>M:N</strong> – mnogo proti mnogo (dijak – predmet prek vpisa)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q73 -->
+  <div class="q-card" data-section="ppb">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">73</div>
+      <div class="q-title">Primer SELECT stavka z WHERE, INNER JOIN in ORDER BY.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; SELECT z WHERE <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">SELECT ime, priimek
+FROM dijaki
+WHERE razred = '4A';</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; SELECT z INNER JOIN <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">SELECT dijaki.ime, dijaki.priimek, ocene.ocena
+FROM dijaki
+INNER JOIN ocene
+ON dijaki.id_dijak = ocene.id_dijak;</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; SELECT z ORDER BY <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">SELECT ime, priimek
+FROM dijaki
+ORDER BY priimek ASC;   -- ASC = naraščajoče, DESC = padajoče</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q74 -->
+  <div class="q-card" data-section="ppb">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">74</div>
+      <div class="q-title">Primer UPDATE stavka.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; UPDATE z filtrom <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">UPDATE dijaki
+SET razred = '4B'
+WHERE id_dijak = 10;</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; UPDATE – poveča vrednost za 5 <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">UPDATE ocene
+SET ocena = ocena + 5;</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; UPDATE – odpravi NULL vrednosti <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">UPDATE dijaki
+SET telefon = 'ni podatka'
+WHERE telefon IS NULL;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q75 -->
+  <div class="q-card" data-section="ppb">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">75</div>
+      <div class="q-title">Primer INSERT stavka.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; INSERT z minimalnimi polji <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">INSERT INTO dijaki (id_dijak, ime, priimek)
+VALUES (1, 'Matic', 'Novak');</div>
+          Minimalno: vsa obvezna polja (NOT NULL brez DEFAULT).
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Ali INSERT vstavi v več tabel? <span class="sub-points">4 t.</span></div>
+        <div class="answer-text"><strong>Ne.</strong> En INSERT vstavi podatke samo v eno tabelo.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; INSERT s tujim ključem <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">INSERT INTO ocene (id_ocena, id_dijak, ocena)
+VALUES (1, 10, 5);   -- id_dijak je tuji ključ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q76 -->
+  <div class="q-card" data-section="ppb">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">76</div>
+      <div class="q-title">Primer DELETE stavka.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; DELETE z pogojem <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">DELETE FROM dijaki
+WHERE id_dijak = 10;</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; DELETE iz več tabel hkrati? <span class="sub-points">4 t.</span></div>
+        <div class="answer-text"><strong>Ne.</strong> En DELETE briše samo iz ene tabele.</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Vrstni red DELETE pri več tabelah <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          Najprej brišemo <strong>podrejene tabele</strong> (s tujimi ključi), nato nadrejene.<br>
+          Primer: najprej ocene, nato dijaki (da ne ostanejo osiroteli zapisi).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q77 -->
+  <div class="q-card" data-section="ppb">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">77</div>
+      <div class="q-title">Kako deluje JOIN? Primer dveh in treh tabel. INNER JOIN.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Primer JOIN dveh tabel <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">SELECT dijaki.ime, dijaki.priimek, ocene.ocena
+FROM dijaki d
+INNER JOIN ocene o
+ON d.id = o.id_dijak;</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Dodajanje tretje tabele <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">SELECT dijaki.ime, ocene.ocena, predmeti.naziv
+FROM dijaki d
+INNER JOIN ocene o
+    ON d.id = o.id_dijak
+INNER JOIN predmeti p
+    ON o.id_predmet = p.id;</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Kaj vidimo z INNER JOIN <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">INNER JOIN prikaže samo zapise, ki se <strong>ujemajo v obeh tabelah</strong> (presek). Zapisi brez ujemanja se ne prikažejo.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q78 -->
+  <div class="q-card" data-section="ppb">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">78</div>
+      <div class="q-title">Združitvene (agregatne) funkcije v SQL.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Vse združitvene funkcije <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <table>
+            <tr><th>Funkcija</th><th>Opis</th></tr>
+            <tr><td><code>COUNT()</code></td><td>Šteje število vrstic</td></tr>
+            <tr><td><code>SUM()</code></td><td>Sešteje vrednosti</td></tr>
+            <tr><td><code>AVG()</code></td><td>Izračuna povprečje</td></tr>
+            <tr><td><code>MIN()</code></td><td>Najmanjša vrednost</td></tr>
+            <tr><td><code>MAX()</code></td><td>Največja vrednost</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Primer COUNT <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">SELECT COUNT(*) AS stevilo_dijakov
+FROM dijaki;</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Primer AVG <span class="sub-points">4 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">SELECT AVG(ocena) AS povprecna_ocena
+FROM ocene;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q79 -->
+  <div class="q-card" data-section="ppb">
+    <div class="q-header" onclick="toggle(this)">
+      <div class="q-num">79</div>
+      <div class="q-title">SQL poizvedba za vse podatke iz tabele. Pogoj z LIKE.</div>
+      <div class="q-points">13 t.</div>
+      <div class="q-toggle">▶</div>
+    </div>
+    <div class="q-answer">
+      <div class="sub-section">
+        <div class="sub-title">A &nbsp; Vsi podatki iz tabele <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">SELECT *
+FROM Dijaki;</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">B &nbsp; Pogoj z LIKE (vsebuje črko A) <span class="sub-points">5 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">SELECT *
+FROM Dijaki
+WHERE ime LIKE '%A%';
+-- % pomeni katerikoli niz znakov (tudi prazen)</div>
+        </div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-title">C &nbsp; Ime se konča na A <span class="sub-points">3 t.</span></div>
+        <div class="answer-text">
+          <div class="code-block">SELECT *
+FROM Dijaki
+WHERE ime LIKE '%A';
+-- % je samo pred A → se konča na A</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+<script>
+  let allExpanded = false;
+
+  function toggle(header) {
+    const card = header.parentElement;
+    card.classList.toggle('open');
+    updateCount();
+  }
+
+  function toggleAll() {
+    const cards = document.querySelectorAll('.q-card:not(.hidden)');
+    allExpanded = !allExpanded;
+    cards.forEach(c => c.classList.toggle('open', allExpanded));
+    document.querySelector('.expand-all-btn').textContent = allExpanded ? 'Zapri vse ▲' : 'Razpri vse ▾';
+    updateCount();
+  }
+
+  function updateCount() {
+    const open = document.querySelectorAll('.q-card.open:not(.hidden)').length;
+    document.getElementById('openCount').textContent = open;
+  }
+
+  function showSection(section, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const blocks = document.querySelectorAll('.section-block');
+    const cards = document.querySelectorAll('.q-card');
+
+    if (section === 'all') {
+      blocks.forEach(b => b.classList.remove('hidden'));
+      cards.forEach(c => c.classList.remove('hidden'));
+    } else {
+      blocks.forEach(b => {
+        b.classList.toggle('hidden', b.dataset.section !== section);
+      });
+      cards.forEach(c => {
+        c.classList.toggle('hidden', c.dataset.section !== section);
+      });
+    }
+
+    const visible = document.querySelectorAll('.q-card:not(.hidden)').length;
+    document.getElementById('totalCount').textContent = visible;
+    updateCount();
+    document.getElementById('searchInput').value = '';
+  }
+
+  function filterQuestions() {
+    const term = document.getElementById('searchInput').value.toLowerCase();
+    const cards = document.querySelectorAll('.q-card');
+    let visible = 0;
+
+    // Reset tab to all when searching
+    cards.forEach(card => {
+      if (!term) {
+        card.classList.remove('hidden');
+        visible++;
+      } else {
+        const text = card.textContent.toLowerCase();
+        const match = text.includes(term);
+        card.classList.toggle('hidden', !match);
+        if (match) visible++;
+      }
+    });
+
+    // Show/hide section blocks
+    document.querySelectorAll('.section-block').forEach(block => {
+      const hasVisible = block.querySelectorAll('.q-card:not(.hidden)').length > 0;
+      block.classList.toggle('hidden', !hasVisible);
+    });
+
+    document.getElementById('totalCount').textContent = visible;
+    updateCount();
+  }
+
+  // Scroll top button
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('scrollTopBtn');
+    btn.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Init count
+  document.getElementById('totalCount').textContent = document.querySelectorAll('.q-card').length;
+</script>
+</body>
+</html>

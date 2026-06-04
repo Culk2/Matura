@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slovenščina – Poklicna matura 2025 | Odgovori</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+
+  :root {
+    --bg: #0f0e0b;
+    --surface: #1a1914;
+    --card: #211f18;
+    --border: #2e2c22;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f0e8d0;
+    --muted: #8a8270;
+    --accent: #7a5c2e;
+    --green: #4a7c59;
+    --red: #8b3a3a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #1a1508 0%, #0f0e0b 60%, #1a1206 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+  header p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* NAVIGATION */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  nav span {
+    color: var(--muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-right: 0.75rem;
+  }
+  nav a {
+    display: inline-block;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    margin-right: 0.4rem;
+    transition: all 0.2s;
+    background: var(--card);
+  }
+  nav a:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  /* MAIN */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 5rem;
+  }
+
+  /* EPOCH DIVIDERS */
+  .epoch {
+    margin: 3rem 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .epoch-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+  .epoch-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  /* QUESTION CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--accent); }
+
+  .card-header {
+    padding: 1.1rem 1.5rem;
+    background: rgba(201,168,76,0.04);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    user-select: none;
+  }
+  .card-header:hover { background: rgba(201,168,76,0.07); }
+
+  .num {
+    background: var(--gold);
+    color: var(--bg);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--cream);
+    flex: 1;
+    line-height: 1.4;
+  }
+
+  .toggle {
+    color: var(--muted);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    transition: transform 0.3s;
+    margin-top: 2px;
+  }
+  .card.open .toggle { transform: rotate(180deg); color: var(--gold); }
+
+  .card-body {
+    display: none;
+    padding: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .card.open .card-body { display: block; }
+
+  /* CONTENT STYLES */
+  .section {
+    margin-bottom: 1.4rem;
+  }
+  .section:last-child { margin-bottom: 0; }
+
+  .label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  p { margin-bottom: 0.6rem; }
+  p:last-child { margin-bottom: 0; }
+
+  ul, ol {
+    padding-left: 1.2rem;
+    margin-bottom: 0.6rem;
+  }
+  li { margin-bottom: 0.3rem; }
+
+  .highlight {
+    background: rgba(201,168,76,0.08);
+    border-left: 3px solid var(--gold);
+    padding: 0.7rem 1rem;
+    border-radius: 0 3px 3px 0;
+    margin: 0.8rem 0;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 0.93rem;
+  }
+
+  strong { color: var(--gold-light); font-weight: 600; }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    margin: 0.1rem 0.2rem 0.1rem 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .tag-period { background: rgba(74,124,89,0.2); color: #7fc49a; border: 1px solid rgba(74,124,89,0.3); }
+  .tag-genre  { background: rgba(122,92,46,0.2);  color: #c9a060; border: 1px solid rgba(122,92,46,0.3); }
+  .tag-dir    { background: rgba(139,58,58,0.2);  color: #c98080; border: 1px solid rgba(139,58,58,0.3); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin: 0.8rem 0;
+  }
+  th {
+    background: rgba(201,168,76,0.08);
+    color: var(--gold);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.5rem 0.7rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 0.45rem 0.7rem;
+    border-bottom: 1px solid rgba(46,44,34,0.5);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* BACK TO TOP */
+  #top { position: absolute; top: 0; }
+</style>
+</head>
+<body>
+
+<span id="top"></span>
+<header>
+  <a href="slovenscina.html"><h2>Nazaj</h2></a>
+  <h1>Slovenščina — Poklicna matura 2025</h1>
+  <p>Šolski center Velenje &nbsp;·&nbsp; Elektro in računalniška šola &nbsp;·&nbsp; Vprašanja + odgovori</p>
+</header>
+
+<nav>
+  <span>Skoči:</span>
+  <a href="#q1">1</a><a href="#q2">2</a><a href="#q3">3</a><a href="#q4">4</a><a href="#q5">5</a>
+  <a href="#q6">6</a><a href="#q7">7</a><a href="#q8">8</a><a href="#q9">9</a><a href="#q10">10</a>
+  <a href="#q11">11</a><a href="#q12">12</a><a href="#q13">13</a><a href="#q14">14</a><a href="#q15">15</a>
+  <a href="#q16">16</a><a href="#q17">17</a><a href="#q18">18</a><a href="#q19">19</a><a href="#q20">20</a>
+  <a href="#q21">21</a><a href="#q22">22</a><a href="#q23">23</a><a href="#q24">24</a><a href="#q25">25</a>
+  <a href="#q26">26</a><a href="#q27">27</a><a href="#q28">28</a><a href="#q29">29</a><a href="#q30">30</a>
+  <a href="#q31">31</a><a href="#q32">32</a><a href="#q33">33</a><a href="#q34">34</a><a href="#q35">35</a>
+  <a href="#q36">36</a>
+</nav>
+
+<main>
+
+<!-- ======================= ORIENT ======================= -->
+<div class="epoch"><div class="epoch-line"></div><div class="epoch-title">Književnost starega Orienta</div><div class="epoch-line" style="background:linear-gradient(to left,var(--border),transparent)"></div></div>
+
+<div class="card" id="q1">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">1</div>
+    <div class="card-title">Biblija: Prilika o izgubljenem sinu — nastanek in sestava; kulturni in literarni pomen Biblije; prilika kot vrsta kratke zgodbe</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Hebrejska / Staro­judovska književnost</span>
+      <span class="tag tag-genre">Epika · Prilika (parabola)</span>
+      <p>Besedilo je iz <strong>Nove zaveze, Lukovega evangelija</strong>, nastalo v 2. stoletju. Za Slovence je Biblijo prevedel <strong>Jurij Dalmatin</strong> leta 1584.</p>
+    </div>
+
+    <div class="section">
+      <div class="label">Sestava Biblije</div>
+      <table>
+        <tr><th>Del</th><th>Vsebina</th><th>Obseg</th></tr>
+        <tr><td><strong>Stara zaveza</strong></td><td>Zgodovina Izraelcev pred Kristusom; zapisana v hebrejščini. Trije deli: zakoni, preroki, spisi.</td><td>22 knjig</td></tr>
+        <tr><td><strong>Nova zaveza</strong></td><td>Kristusovo življenje in čas po njem; prevod v grščino (2. st. p.n.š.), latinščino (4. st.)</td><td>27 knjig</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="label">Kulturni in literarni pomen Biblije</div>
+      <ul>
+        <li><strong>Verski:</strong> sveta knjiga Židov in kristjanov.</li>
+        <li><strong>Moralni:</strong> uči, kaj je dobro in prav.</li>
+        <li><strong>Zgodovinski:</strong> priča o številnih zgodovinskih dogodkih.</li>
+        <li><strong>Literarni:</strong> v Bibliji so prisotne vse tri zvrsti — prevladuje epika, pogosta je lirika (psalmi: Visoka pesem), malo dramatike. Literarne vrste: bajka, pravljica, <em>prilika</em>, legenda, basen, psalm, ljubezenska pesem...</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="label">Vsebina prilike</div>
+      <p>Oče ima dva sinova. Mlajši vzame dediščino, zapravlja jo po svetu in se brez ničesar vrne domov. Oče mu priredi gostijo, kar prizadene starejšega sina, ki je ves čas delal doma. Oče mu pojasni, da se mora poveseliti, saj je mlajši "veljal za mrtvega."</p>
+      <div class="highlight">Brezpogojna očetova ljubezen do pogrešanega sina — oče je prispodoba Boga, mlajši sin je "grešna ovca."</div>
+    </div>
+
+    <div class="section">
+      <div class="label">Značilnosti prilike</div>
+      <p><strong>Prilika (parabola)</strong> je kratka biblijska poučna zgodba: primer iz vsakdanjega življenja ponazarja verski nauk in hkrati prinaša resnico iz življenja.</p>
+      <p><strong>Jezikovni slog:</strong></p>
+      <ul>
+        <li>Tipično <strong>svetopisemski</strong> slog</li>
+        <li><strong>Stalne besedne zveze:</strong> Rekel je, šel je vase…</li>
+        <li><strong>Antiteze:</strong> Bil je mrtev in je oživel, bil je izgubljen in je najden…</li>
+        <li><strong>Stopnjevanje:</strong> brž prinesite pitano tele … specite…</li>
+        <li><strong>Mnogovezje (polisindeton):</strong> in rekel je in šel in pogledal…</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======================= ANTIKA ======================= -->
+<div class="epoch"><div class="epoch-line"></div><div class="epoch-title">Antična književnost</div><div class="epoch-line" style="background:linear-gradient(to left,var(--border),transparent)"></div></div>
+
+<div class="card" id="q2">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">2</div>
+    <div class="card-title">Homer: Odiseja ali Iliada — epika, junaški ep, mit o trojanski vojni, epska širina</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Antična / Grška književnost (Arhaično obdobje 8.–6. st. p. n. š.)</span>
+      <span class="tag tag-genre">Epika · Junaški ep</span>
+      <p><strong>Homer</strong> — slep grški pevec. <em>Homersko vprašanje:</em> kako je lahko slep pevec napisal dve tako obsežni pesnitvi?</p>
+    </div>
+
+    <div class="section">
+      <div class="label">Mit o trojanski vojni</div>
+      <p>Na Ahilovi svatbi niso povabili boginje prepira Eride. Ta je vrgla med svate zlato jabolko z napisom »najlepši«. Potegovale so se Hera, Atena in Afrodita. Razsodnik Paris je jabolko dosodil Afroditi, ki mu je obljubila najlepšo žensko — Heleno, ženo špartanskega kralja Menelaja. Paris jo je ugrabil. Grki so se odločili za maščevalni pohod pod vodjo Agamemnonom. Obleganje Troje je trajalo 10 let — zavzeli so jo z <strong>zvijačo lesenega konja</strong> (Odisejeva ideja).</p>
+    </div>
+
+    <div class="section">
+      <div class="label">Vsebina Iliade</div>
+      <p>Ep se dogaja <strong>v 10. letu vojne</strong> (v 51 dneh). Imenujemo jo tudi »pesem o Ahilovem srdu«. Ahil se umakne iz boja, ker mu Agamemnon hoče vzeti vojni plen (sužnjo). Ko Hektor ubije Ahilovega prijatelja Patrokla, se Ahil vrne in v dvoboju ubije Hektorja. Na prošnjo trojanskega kralja Priama izroči Hektorjevo truplo za pokop.</p>
+      <p><strong>Ključna speva:</strong> 6. (Hektor se poslavlja od žene in otroka) in 22. (boj med Ahilom in Hektorjem).</p>
+    </div>
+
+    <div class="section">
+      <div class="label">Značilnosti epa</div>
+      <ul>
+        <li><strong>Epska širina:</strong> 15.000 verzov, dolgi verzi (heksameter/šestomer)</li>
+        <li><strong>Epski junak:</strong> po lastnostih podoben bogovom, ima šibko točko (Ahil — peta)</li>
+        <li><strong>Poseg bogov:</strong> v dogajanje aktivno posegajo bogovi (Atena premakne tehtnico na Ahilovo stran)</li>
+        <li><strong>Dramske prvine:</strong> ep je tragična pesnitev</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="label">Jezik in slog</div>
+      <ul>
+        <li>Ritmična razgibanost (izmenjata se žalost in veselje, zmaga in poraz)</li>
+        <li>Številne <strong>prispodobe</strong></li>
+        <li><strong>Okrasni pridevki</strong> (bridke strelice)</li>
+        <li><strong>Homerske primere</strong>: dolga primera — 5 verzov + kot + 5 verzov</li>
+        <li>Poudarjen dialog</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="card" id="q3">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">3</div>
+    <div class="card-title">Sofoklej: Kralj Ojdip ali Antigona — dramatika, tebanski mit, dramska zgradba, nastanek tragedije, antično gledališče</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Antična / Grška književnost (Atiško obdobje 5.–4. st. p. n. š.)</span>
+      <span class="tag tag-genre">Dramatika · Tragedija</span>
+      <p><strong>Sofoklej</strong> — eden najznamenitejših grških dramatikov. Iz mita o tebanski kraljevi hiši je napisal <strong>Kralj Ojdip</strong> in <strong>Antigono</strong>.</p>
+    </div>
+
+    <div class="section">
+      <div class="label">Tebanski mit</div>
+      <p>Kralju Laju je bilo prerokovano, da bo ubil očeta in se poročil z materjo. Otroka (Ojdipa) izročita pastirju, da ga da zverem. Ojdip preživi, odraste pri krušnih starših. Ko izve za prerokbo, zapusti dom — a ravno s tem jo uresniči: ubije Laja, reši Tebe s sfingino uganko in dobi za ženo Jokasto (svojo mater). Ima 4 otroke: Eteokla, Polinejka, Ismeno in Antigono. Ko izve resnico, si iztakne oči, Jokasta napravi samomor. <em>= Vsebina Kralja Ojdipa.</em></p>
+      <p>Po Ojdipovi smrti se za oblast spopadeta sinova — oba padeta. Ker je Polinejk bil napadalec, kralj <strong>Kreon</strong> prepove njegov pokop. <strong>Antigona</strong> brata vseeno pokoplje, Kreon jo obsodi na smrt (zakoplje v skalni grob, kjer se obesi). Zabode se Hajmon (Antigonin zaročenec, Kreonov sin), umre tudi žena Evridika. Kreon ostane sam in strt. <em>= Vsebina Antigone.</em></p>
+    </div>
+
+    <div class="section">
+      <div class="label">Antično gledališče</div>
+      <ul>
+        <li>Najprej igrali na prostem (orkestra — okrogel prostor za zbor), pozneje <strong>polkrožna gledališča – amfiteatri</strong></li>
+        <li>Igrali samo moški z maskami (le trije igralci, vsak po več vlog), v podloženih oblačilih in čevljih</li>
+        <li>Ni dekoracije — le žerjav za spuščanje na oder</li>
+        <li><strong>Zbor</strong>: najpomembnejša vloga — vpliva na dogajanje, je glasnik modrosti, kritičen do strasti, daje vzdušje</li>
+        <li>Cilj: pri gledalcih vzbuditi <strong>katarzo</strong> — duševno očiščenje skozi čustvovanje z junakom</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="label">Značilnosti tragedije</div>
+      <ul>
+        <li><strong>Tragičnost:</strong> junak je kriv brez krivde (Ojdip je hotel preprečiti prerokbo; Antigona stremi k višjemu cilju — ljubezni do brata)</li>
+        <li>Tragični junak je visokega rodu, pozitivnih lastnosti</li>
+        <li>Tragičen konec — fizični propad, a moralna zmaga</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="label">Temeljni dramski konflikt Antigone</div>
+      <div class="highlight">Antigona je tragedija dveh idej: Kreon izhaja iz napisanih državnih zakonov, Antigona pa iz večnih nenapisanih božjih zakonov. Spopad dveh najvišjih vrednot: <strong>domovina/država</strong> in <strong>božja pravica/ljubezen do brata</strong>.</div>
+    </div>
+
+    <div class="section">
+      <div class="label">Zgradba</div>
+      <ul>
+        <li>Dramski trikotnik: zasnova – zaplet – vrh – razplet – razsnova</li>
+        <li>Uvodni prizor + 5 prizorov + sklepni prizor</li>
+        <li>Enotnost kraja, časa in dogajanja (en dogodek, en dan, eno mesto)</li>
+        <li>Simetrična dramska tehnika (časovno zaporedje); Kralj Ojdip — analitična tehnika (resnica pride na koncu)</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======================= SREDNJI VEK ======================= -->
+<div class="epoch"><div class="epoch-line"></div><div class="epoch-title">Srednjeveška književnost</div><div class="epoch-line" style="background:linear-gradient(to left,var(--border),transparent)"></div></div>
+
+<div class="card" id="q4">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">4</div>
+    <div class="card-title">Pridiga o grehu in pokori (II. Brižinski spomenik) — vsebina in pomen; pridiga kot polliterarna vrsta</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Srednjeveško pismenstvo na Slovenskem (10.–15. st.)</span>
+      <span class="tag tag-genre">Epika · Pridiga (polliterarna vrsta)</span>
+      <p>Brižinski spomeniki so <strong>najstarejši ohranjeni zapisi v slovenskem jeziku</strong> in najstarejše slovansko besedilo v latinici (karolinška minuskula — same male črke).</p>
+    </div>
+
+    <div class="section">
+      <div class="label">Dejstva</div>
+      <ul>
+        <li>Nastali okoli leta 1000 ob Vrbskem jezeru; prepisi besedil iz 8. st.</li>
+        <li>Ime po mestu Freising (slovensko: Brižine) — tam so jih našli 1803</li>
+        <li>1836: Jernej Kopitar dokazal, da so slovenska (ne starocerkvenoslovanska)</li>
+        <li>Hranijo jih v münchenski knjižnici</li>
+        <li><strong>Zgradba:</strong> I. in III. sp. = obrazca splošne spovedi; II. sp. = <em>Pridiga o grehu in pokori</em></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="label">Vsebina pridigе</div>
+      <p>Pridigar govori o tem, kako bi morali ljudje živeti. Če naši predniki (Adam) ne bi grešili, bi živeli večno v raju — brez bolečine, skrbi, bolezni in smrti. Grehe je treba spovedati, saj bomo na dan poslednje sodbe sami odgovarjali zanje; nihče nas ne bo mogel skriti pred Bogom. Za zgled postavi svetnike, ki so delali dobra dela, in obljublja raj.</p>
+    </div>
+
+    <div class="section">
+      <div class="label">Pridiga kot polliterarna vrsta</div>
+      <ul>
+        <li><strong>Verska polliterarna vrsta</strong> — govorjeno besedilo pri verskih obredih</li>
+        <li>Namen: oznanjanje in razlaganje verskega nauka</li>
+        <li>Zgradba (pri Trubarju): primeri/eksampli + pridično sporočilo</li>
+        <li>Razcvet v reformaciji (Trubar) in protireformaciji (Svetokriški)</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="label">Jezikovni slog</div>
+      <ul>
+        <li>Privzdignjen obredni slog</li>
+        <li>Večina besed še danes živih; slovenščina brez narečij (narečja se pojavijo šele v 14. st.)</li>
+        <li>Preprosta skladnja; zamenjan besedni red (<em>če bi ded naš ne grešil</em>)</li>
+        <li>Stopnjevanje in naštevanje (<em>lačnega hranili, žejnega napajali, bosega obuvali</em>)</li>
+        <li>Mnogovezje (<em>bolečine in skrbi prišle in bolezni in po tem smrt</em>)</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="card" id="q5">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">5</div>
+    <div class="card-title">Od lepe Vide — epska/lirska ljudska pesem; motivi, jezik in slog; ljudsko slovstvo</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+
+    <div class="section">
+      <div class="label">Ljudsko slovstvo – značilnosti</div>
+      <ul>
+        <li><strong>Anonimnost</strong> — avtor je neznan</li>
+        <li>Prenašanje <strong>iz roda v rod po ustnem izročilu</strong></li>
+        <li><strong>Več različic</strong> istega dela (ustno dodajanje/odvzemanje)</li>
+        <li>Preprost, pogosto narečni jezik</li>
+        <li>Stilne značilnosti: ponavljanja, ljudska števila, ukrasni pridevki, pomanjševalnice, pretiravanja</li>
+        <li><strong>Pomen:</strong> s to književnostjo Slovenci segamo dlje v kulturno preteklost kot z zapisano besedo</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Ljudsko slovstvo (davna preteklost, nedoločljivo)</span>
+      <span class="tag tag-genre">Epika in Lirika · Ženska balada</span>
+      <p>Najdemo jo v <strong>vsaj 19 različicah</strong>. <strong>Zgodovinska tema:</strong> v 9.–11. st. so po Sredozemlju plenili Saraceni in ugrabljali mlada dekleta.</p>
+    </div>
+
+    <div class="section">
+      <div class="label">Vsebina</div>
+      <p>Lepa Vida se poroči s starcem, ima bolnega otroka. Zamorec jo povabi za dojilje na španskem dvoru (priznan poklic). Ko Vida odide, obžaluje — od lune in sonca (<strong>personifikacija</strong>) izve, da ji je otrok umrl in mož žaluje. Ko jo najde kraljica, se Vida izgovori, da je razbila zlato posodo.</p>
+    </div>
+
+    <div class="section">
+      <div class="label">Interpretacija</div>
+      <p><strong>Ženska balada:</strong> opeva usodo deklet, žena ali vdov; prevladujeta otožnost in žalost nad kruto usodo. Junakinja postane žrtev lastnih strasti — <strong>hrepenenja po boljšem življenju</strong>.</p>
+      <div class="highlight">Lepa Vida je postala simbol neuresničenega hrepenenja po boljšem življenju. Motiv najdemo pri Jurčiču, Bevku, Cankarju (drama z istim naslovom).</div>
+    </div>
+
+    <div class="section">
+      <div class="label">Slog</div>
+      <ul>
+        <li>Preprost narečni jezik (<em>rudeča</em>)</li>
+        <li>Pomanjševalnice (<em>sirotica</em>)</li>
+        <li>Ukrasni pridevki (<em>črn zamorc, lepa Vida</em>)</li>
+        <li>Ponavljanja (<em>tebe išče, se po tebi joka</em>)</li>
+        <li>Ljudska števila (<em>3 nedelje</em>)</li>
+        <li>Zamenjan besedni red (<em>Vida lepa je odgovorila</em>)</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======================= RENESANSA ======================= -->
+<div class="epoch"><div class="epoch-line"></div><div class="epoch-title">Evropska renesančna književnost</div><div class="epoch-line" style="background:linear-gradient(to left,var(--border),transparent)"></div></div>
+
+<div class="card" id="q6">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">6</div>
+    <div class="card-title">Shakespeare: Romeo in Julija — renesančna tragedija, vzroki tragičnosti, zgradba, prostor, čas, osebe, renesančno gledališče</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Evropska renesančna književnost (16. st.)</span>
+      <span class="tag tag-genre">Dramatika · Tragedija</span>
+      <p>Gradivo v dokumentu se za to vprašanje neposredno sklicuje na Shakespeara v okviru renesančne dramatike. Ključne točke za razlago:</p>
+    </div>
+
+    <div class="section">
+      <div class="label">Vzroki tragičnosti</div>
+      <p>Za razliko od antične tragedije, kjer je junak kriv brez krivde, je renesančna tragedija pogosto posledica <strong>zunanjih okoliščin</strong> (sovraštvo med družinama Montague in Capulet) in <strong>usode/naključja</strong> — sporočilo ne pride pravi čas.</p>
+      <ul>
+        <li>Ljubezen je nemogoča zaradi sovraštva med družinama</li>
+        <li>Tragičen konec: oba zaljubljenca umreta</li>
+        <li>Moralna zmaga: njuna smrt spravita sovražni družini</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="label">Zgradba drame (dramski trikotnik)</div>
+      <ul>
+        <li><strong>Zasnova:</strong> spoznanje Romea in Julije na plesu</li>
+        <li><strong>Zaplet:</strong> tajna poroka, uboj Tybalta, izgnanstvo Romea</li>
+        <li><strong>Vrh:</strong> Julijin napoj za "smrt"</li>
+        <li><strong>Razplet:</strong> Romeo ne dobi sporočila, misli, da je Julija mrtva</li>
+        <li><strong>Razsnova:</strong> oba umreta, sprava med družinama</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="label">Prostor, čas, osebe</div>
+      <ul>
+        <li><strong>Prostor:</strong> Verona (in Mantova med izgnanstvom)</li>
+        <li><strong>Čas:</strong> nekaj dni (Shakespeare ne upošteva nujno antičnih enotnosti)</li>
+        <li><strong>Osebe:</strong> Romeo (Montague), Julija (Capulet), Mercutio, Tybalt, frater Lorenzo, dojnica</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="label">Renesančno gledališče</div>
+      <ul>
+        <li>Gledišče <strong>Globe Theatre</strong> v Londonu — okroglo, na prostem</li>
+        <li>Oder se je stegal v publiko (oder-oder je bil neposredni stik z gledalci)</li>
+        <li>Ni scenografije — besede ustvarijo prizorišče</li>
+        <li>Vloge žensk so igrali moški (fantje)</li>
+        <li>Mešano občinstvo (vsi sloji)</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======================= REFORMACIJA ======================= -->
+<div class="epoch"><div class="epoch-line"></div><div class="epoch-title">Reformacija, protireformacija in barok na Slovenskem</div><div class="epoch-line" style="background:linear-gradient(to left,var(--border),transparent)"></div></div>
+
+<div class="card" id="q7">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">7</div>
+    <div class="card-title">Primož Trubar: Proti zidavi cerkva — protestantske ideje, jezik in slog</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Protestantizem / Reformacija (1550–1600)</span>
+      <span class="tag tag-genre">Epika · Pridiga (polliterarna vrsta)</span>
+      <p><strong>Primož Trubar</strong> — duhovnik iz Raščice na Dolenjskem. Napisal 22 knjig v slovenščini in 2 v nemščini (vse z versko vsebino). Najpomembnejše delo: <em>Cerkvena ordninga</em>. Napiše <strong>prvo slovensko tiskano knjigo</strong> (1550): Abecednik in Katekizem (najprej v gotici, nato v bohoričici).</p>
+    </div>
+
+    <div class="section">
+      <div class="label">Protestantske ideje v besedilu</div>
+      <ul>
+        <li>Nasprotuje <strong>odpustkom</strong> in izkoriščanju vernikov</li>
+        <li>Nasprotuje <strong>praznoverju</strong> — prikazovanji svetnikov in svetnic</li>
+        <li>Kritizira <strong>razkošje katoliških duhovnikov</strong> na račun vernikov</li>
+        <li>Bori se za racionalen, pristen krščanski nauk brez praznih obredov</li>
+      </ul>
+      <div class="highlight">Sporočilo: pridigar nasprotuje cerkveni razkošnosti, bori se proti praznoverju. Kritizira katoliške duhovnike, ki vernike izkoriščajo in se bogatijo.</div>
+    </div>
+
+    <div class="section">
+      <div class="label">Vsebina (zgradba pridigе)</div>
+      <p><strong>1. primer/eksampl:</strong> ženski naj bi se prikazovala sv. Rok in sv. Sebastjan ter zahtevala gradnjo nove cerkve. Zgradijo kapelo, darujejo živino. Trubar nasprotuje — farani ga hoteli pretepsti, pobegne. Kaplan razkrije lažno prikazovanje.</p>
+      <p><strong>2. primer/eksampl:</strong> Trubarjev stric in dve ženski trdita, da se jim prikazuje Marija. Sezidajo samostan, korist imajo le duhovniki in cehmojstri. Vsi, ki so trdili, da se jim je prikazalo, umrejo nesrečne smrti.</p>
+      <p><strong>Pridično sporočilo:</strong> boj proti praznoverju in zlorabam.</p>
+    </div>
+
+    <div class="section">
+      <div class="label">Trubarjev jezik</div>
+      <ul>
+        <li>Vknjižil <strong>dolenjsko narečje</strong></li>
+        <li>Popačenke iz nemščine (<em>farmošter, lebali</em>)</li>
+        <li>Nemški člen <em>en</em> (<em>en gospod, eno drivu</em>)</li>
+        <li>Nemški besedni red (glagol na koncu)</li>
+        <li>Kot knjižne je uporabljal nižje pogovorne besede (<em>baba, kurba</em>)</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======================= RAZSVETLJENSTVO ======================= -->
+<div class="epoch"><div class="epoch-line"></div><div class="epoch-title">Razsvetljenska književnost na Slovenskem</div><div class="epoch-line" style="background:linear-gradient(to left,var(--border),transparent)"></div></div>
+
+<div class="card" id="q8">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">8</div>
+    <div class="card-title">Anton Tomaž Linhart: Ta veseli dan ali Matiček se ženi — komedija, komičnost, razsvetljenska in prerodna miselnost</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Razsvetljenstvo na Slovenskem (1768–1809)</span>
+      <span class="tag tag-genre">Dramatika · Komedija z elementi satire</span>
+      <p><strong>Avtor:</strong> učitelj, poliglot, zgodovinar. Napisal po Županovi Micki; v knjižni obliki 1790, na odru šele 1848 (ker kritična do oblasti). <strong>Priredba</strong> Mozartovega/Da Ponteja Figara, prilagojena slovenskim razmeram.</p>
+    </div>
+
+    <div class="section">
+      <div class="label">Vrste komičnosti</div>
+      <ul>
+        <li><strong>Situacijska komika:</strong> Tonček osvaja gospo, misli pa da Nežko; baron poljubi Tončka, misleč, da je Nežka; baronica je oblečena v Nežkino obleko</li>
+        <li><strong>Besedna komika:</strong> pomenljiva imena — Bodalo, Žužek; baron se piše Naletel</li>
+        <li><strong>Karakterna komika:</strong> značaji ustrezajo imenom</li>
+        <li><strong>Srečen konec:</strong> Nežka in Matiček dobita trikratno doto (od staršev, barona, baronice)</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="label">Razsvetljenska in satirična miselnost</div>
+      <ul>
+        <li><strong>Matiček</strong> pooseblja razsvetljenske vrednote: pamet, iznajdljivost, pogum, samozavest, pravica do enostavne sreče</li>
+        <li><strong>Baron</strong> predstavlja višji sloj: nepošteni, nezvesti; ugled ima le po imetju</li>
+        <li>Satira na takratno sodstvo, rabo nemščine (Matiček se brani v slovenščini), šolstvo</li>
+        <li><strong>Ideja:</strong> Človeka je treba ceniti po tem, kar je, ne po tem, kar ima. Slovenščina naj se enakovredno uporablja z nemščino.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="label">Slog</div>
+      <ul>
+        <li>Preprost, a živ in bogat z rekli in pregovori</li>
+        <li>Izhaja iz gorenjščine; brez germanizmov</li>
+        <li>Vpliv rokokoja: lahkotnost, gracioznost, družabnost</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======================= ROMANTIKA ======================= -->
+<div class="epoch"><div class="epoch-line"></div><div class="epoch-title">Romantična književnost</div><div class="epoch-line" style="background:linear-gradient(to left,var(--border),transparent)"></div></div>
+
+<div class="card" id="q9">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">9</div>
+    <div class="card-title">Aleksander Sergejevič Puškin: Jevgenij Onjegin — pojem odvečnega človeka, roman v verzih</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Romantična književnost v Evropi (1. pol. 19. st.)</span>
+      <span class="tag tag-genre">Epika · Roman v verzih</span>
+    </div>
+
+    <div class="section">
+      <div class="label">Pojem odvečnega človeka</div>
+      <p><strong>Odvečni človek</strong> je literarni tip romantičnega junaka, ki:</p>
+      <ul>
+        <li>Ne najde smisla v življenju in ne more se vključiti v družbo</li>
+        <li>Je inteligenten in sposoben, a brez cilja</li>
+        <li>Je razočaran nad stvarnostjo, dolgočasen (»spleen«)</li>
+        <li>Ne zmore ljubiti in s tem povzroča nesrečo sebi in drugim</li>
+      </ul>
+      <p>Onjegin zavrne iskreno ljubezen Tatjane, ubije v dvoboju prijatelja Lenskega. Ko Tatjana postane ugledna dama, se vanjo zaljubi — a ona zdaj njega zavrne.</p>
+    </div>
+
+    <div class="section">
+      <div class="label">Roman v verzih</div>
+      <p>Posebna literarna vrsta: ima epski obseg in dogajanje romana, a je napisan v verzih (Onjeginova kitica — 14 verzov, jambski tetrameter). Mešanje epskih, lirskih in dramskih prvin.</p>
+    </div>
+
+    <div class="section">
+      <div class="label">Romantične značilnosti</div>
+      <ul>
+        <li>Izjemna osebnost, razočarana nad svetom</li>
+        <li>Tema neuslišane ljubezni</li>
+        <li>Pripovedovalec neposredno nagovarja bralca</li>
+        <li>Prisotnost avtobiografskih prvin</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="card" id="q10">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">10</div>
+    <div class="card-title">France Prešeren: Sonetni venec (1., 7., 8. in 15. sonet) — sonet, zgradba cikla, teme, motivi, romantične značilnosti</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Romantična književnost na Slovenskem (1. pol. 19. st.)</span>
+      <span class="tag tag-genre">Lirika · Sonetni venec</span>
+      <p>Napisan 1833, objavljen 1834 kot priloga Ilirskega lista.</p>
+    </div>
+
+    <div class="section">
+      <div class="label">Sonet — oblika</div>
+      <ul>
+        <li>Lirska pesniška oblika</li>
+        <li><strong>2 kvartin</strong> (štirivrstičnici) + <strong>2 tercini</strong> (trivrstičnici)</li>
+        <li>Verz: <strong>italijanski enajsterec</strong> (10/11-zložni jamb)</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="label">Zgradba sonetnega venca</div>
+      <ul>
+        <li><strong>14 sonetov + Magistrale</strong> (mojstrski sonet)</li>
+        <li>Najprej napisal Magistrale, ki vsebuje <strong>akrostih/posvetilo</strong> (prve črke verzov = PRIMICOVI JULJI)</li>
+        <li>Vsak verz Magistral razširil v sonet; verzi Magistral prepletejo sonete v <strong>venec</strong> (krožna zgradba)</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="label">Vsebina posameznih sonetov</div>
+      <table>
+        <tr><th>Sonet</th><th>Tema</th></tr>
+        <tr><td><strong>1. sonet</strong></td><td>Predstavi zgradbo; posvečen Juliji, časti njeno lepoto; ljubezen je neminljiva vrednota; hkrati ljubezen do poezije</td></tr>
+        <tr><td><strong>7. sonet</strong></td><td>Vrh — omeni Orfejev mit (grški pevec, ki je utiša spore); Prešeren si želi, da bi Slovenci imeli pesnika, ki bi kultiviral narod</td></tr>
+        <tr><td><strong>8. sonet</strong></td><td>Vrh — kritičen pogled na slovensko zgodovino (Samova plemenska zveza, Karantanija — kratki neuspeli poskusi državnosti, ki so zatrli slovensko pesem)</td></tr>
+        <tr><td><strong>15. Magistrale</strong></td><td>Pesnik želi odrešiti slovensko poezijo. Prošnja Juliji: če bi ga uslišala, bi pisal poezijo, ki bi povzdignila slovenstvo. Verzi se pojavijo 3-krat (venec).</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="label">Teme in romantične značilnosti</div>
+      <ul>
+        <li><strong>Teme:</strong> ljubezenska, domovinska, bivanjska, poetološka</li>
+        <li><strong>Romantično:</strong> neuslišana ljubezen, usoda pesnika, pesniku vloga narodnega buditelja, pesimizem glede narodove preteklosti, klasične romanske pesniške oblike</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="card" id="q11">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">11</div>
+    <div class="card-title">Krst pri Savici — zgradba pesnitve, teme, motivi, epske in lirske prvine, romantične značilnosti</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Romantična književnost na Slovenskem</span>
+      <span class="tag tag-genre">Lirika + Epika · Pesnitev (posvetilni sonet + ep + lirska pesem)</span>
+    </div>
+
+    <div class="section">
+      <div class="label">Zgradba — trije deli</div>
+      <table>
+        <tr><th>Del</th><th>Zvrst/vrsta</th><th>Vsebina</th></tr>
+        <tr><td><strong>Posvetilni sonet Matiji Čopu</strong></td><td>Lirika, sonet</td><td>Prešeren se poslavlja od prijatelja Čopa; upe ohrani v posmrtnem življenju kot Črtomir in Bogomila — ljubezenska, pesniška in bivanjska tema</td></tr>
+        <tr><td><strong>Uvod</strong></td><td>Epika (zato nekateri štejejo za edini slov. ep); 26 kitic (25 tercin + 1 štirivrstičnica); sintetična tehnika</td><td>8. st., pokristjanjevanje. Valjhun napada pogane. Črtomir brani zadnjo skupino poganov v Ajdovskem gradcu — 6 mesecev obkoljeni, 9× večja vojska. Nevihtno noč oba tabora napadeta, od poganov preživi samo Črtomir.</td></tr>
+        <tr><td><strong>Krst</strong></td><td>Lirika; oktava/stanca (8-vrstičnice); analitična tehnika</td><td>Črtomir pri Bohinjskem jezeru, misli na samomor. Reši ga misel na Bogomilo. Ona se je pokristjanila, verjame v posmrtno življenje z njim — prosi ga za krst. Duhovnik razloži, da je Valjhun pokristjanjevanje izvedel napačno. Črtomir se pokristjani, odide v Oglej.</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="label">Teme, motivi, ideje</div>
+      <ul>
+        <li><strong>Uvod:</strong> domovinska (osrednja), demokratičnost, svobodoljubje, pravičnost. <strong>Ideja:</strong> bolje umreti, kot biti nesvoboden.</li>
+        <li><strong>Krst:</strong> religijska, ljubezenska, bivanjska, Črtomirjev pogled na vero in vojsko. <strong>Ideja:</strong> brezpogojna ljubezen — zapostavljanje načel zanjo.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="label">Romantične značilnosti</div>
+      <ul>
+        <li>Silne strasti, izjemni junaki (Črtomir), skrivnostna preteklost</li>
+        <li>Zgodovinska snov (8. st.), beg v preteklost</li>
+        <li>Hrepenenje, izgubljena ljubezen, obup</li>
+        <li>Epske in lirske prvine so prepletene</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="card" id="q12">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">12</div>
+    <div class="card-title">Zdravljica — zgradba in oblikovanost pesmi; nacionalna in politična ideja</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Romantika na Slovenskem — pozno obdobje (do 1846)</span>
+      <span class="tag tag-genre">Lirika · Napitnica, prigodniška pesem, oda/hvalnica</span>
+      <p>Nastala 1844. Ob nastanku <strong>cenzurirana</strong>. Prvič objavljena šele 1848 po marčni revoluciji. <strong>Danes: 7. kitica = himna RS.</strong></p>
+    </div>
+
+    <div class="section">
+      <div class="label">Zgradba</div>
+      <p><strong>8 kitic</strong> v obliki čaše — <strong>likovna pesem</strong>. 1. in 8. kitica sta okvir, vmesnih 6 je miselno angažiranih.</p>
+      <table>
+        <tr><th>Kitica</th><th>Vsebina</th></tr>
+        <tr><td>1.</td><td>Intimni nagovor prijateljev; trti in vinu</td></tr>
+        <tr><td>2.</td><td>Namenja jo zemlji; ideja o poenoteni Sloveniji</td></tr>
+        <tr><td>3.</td><td>Zatiralci slovenskega ozemlja so sovražniki</td></tr>
+        <tr><td>4.</td><td>Poenotena, harmonična družba; poenotiti vse Slovane</td></tr>
+        <tr><td>5.</td><td>Slaví lepoto vseh Slovenk</td></tr>
+        <tr><td>6.</td><td>Slavi pogum slovenskih fantov</td></tr>
+        <tr><td>7. ⭐</td><td><strong>Vrh — himna, internacionalnost: bratsko življenje VSEH NARODOV</strong></td></tr>
+        <tr><td>8.</td><td>Spet intimen nagovor; posvečena vsem dobrim ljudem</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="label">Nacionalna in politična ideja</div>
+      <p>Teme: prijateljstvo, narodoljubje, svobodoljubje, miroljubje, sožitje, strpnost, človekoljubje.</p>
+      <div class="highlight">Sporočilo presega čas nastanka: govori o razumevanju, strpnosti in sožitju vseh narodov — edino vodilo za obstoj človeštva.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======================= REALIZEM ======================= -->
+<div class="epoch"><div class="epoch-line"></div><div class="epoch-title">Evropska realistična in naturalistična književnost</div><div class="epoch-line" style="background:linear-gradient(to left,var(--border),transparent)"></div></div>
+
+<div class="card" id="q13">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">13</div>
+    <div class="card-title">Gustave Flaubert: Gospa Bovary — realistični roman, književna oseba, vloga družbenih okoliščin</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Evropski realizem (1830–1880)</span>
+      <span class="tag tag-dir">Objektivni realizem</span>
+      <span class="tag tag-genre">Epika · Roman</span>
+      <p>Snov vzeta iz časopisnega poročila (vsakdanje življenje). <strong>Personalni pripovedovalec</strong> — dogajanje vidimo skozi oči Eme.</p>
+    </div>
+    <div class="section">
+      <div class="label">Vsebina</div>
+      <p>Ema je v mladosti brala ljubezenske romane — ni se mogla soočiti z realnostjo. Z Charlesom (zdravnik, jo iskreno ljubi) se poroči, a ji je dolgočasen. Ker postane rutina, zboli. Zaplete se z Leonom in Rodolphom, ko ju zapusti, zaide v bankrot in se zastrupi. Umira en teden — fotografski opis. Charles umre od žalosti, Berthica ostane brez staršev.</p>
+    </div>
+    <div class="section">
+      <div class="label">Književna oseba in motivacija</div>
+      <ul>
+        <li><strong>Ema:</strong> razklana med realnostjo in romantičnimi predstavami (egocentrična, uniči sebe, moža, hčer)</li>
+        <li><strong>Charles:</strong> ljubeč, a "podpovprečen" v Eminih očeh</li>
+        <li><strong>Rodolphe:</strong> ženskar, Ema mu je zgolj doživetje</li>
+        <li><strong>Leon:</strong> sprva romantičen, pa ga Ema prestraši s svojo strastjo</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Vloga družbenih okoliščin in ideje</div>
+      <ul>
+        <li>Malomeščansko podeželsko okolje — laž in sprenevedanje</li>
+        <li>V takšnem svetu uspevajo le materialisti</li>
+        <li>Oseba, ujeta v romantične ideale in nezmožna sprejeti realnost, je obsojena na nesrečo</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Slog</div>
+      <ul>
+        <li>Notranji monolog, subjektivni in objektivni opis, dialog, kontrasti</li>
+        <li>Tridelna zgradba (trije prostori/časi — vsak moški v Eminem življenju)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="q14">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">14</div>
+    <div class="card-title">Dostojevski: Zločin in kazen — psihološki realistični roman, miselnost glavne osebe, vloga družbenih okoliščin</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Evropski realizem</span>
+      <span class="tag tag-dir">Psihološki realizem</span>
+      <span class="tag tag-genre">Epika · Roman-tragedija</span>
+    </div>
+    <div class="section">
+      <div class="label">Vsebina</div>
+      <p><strong>Rodion Raskolnikov</strong> — reven, nadarjen, a živčno raztresan študent. Razvije teorijo o <strong>nadčloveku</strong> (Napoleon): redkim posameznikom je v imenu dobrega dovoljeno vse, celo umor. Da bi preveril, ali spada med nadljudi ali je "uš", ubije oderuško starko — po naključju mora ubiti tudi njeno slaboumno sestro Lizaveto. Vesti ne more pomiriti. Zaupa se Sonji (prostitutka, ki skrbi za družino). Sonja ga prepriča k predaji. Osemletno prisilno delo v Sibiriji, Sonja ga spremlja. Ljubezen do nje mu pomeni možnost novega življenja.</p>
+    </div>
+    <div class="section">
+      <div class="label">Miselnost in razvoj osebe</div>
+      <ul>
+        <li>1. del: priprava na umor, teorija o nadčloveku</li>
+        <li>2. del: duševne muke; sprva se oklepa, da je storil prav; spozna, da ni ubil nje, ampak <em>sebe</em>: obupan, prazen, osamljen</li>
+        <li>Vseskozi ga tarejo notranje protislovje, krivda in iskanje odrešitve</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Vloga družbenih okoliščin in ideja</div>
+      <ul>
+        <li>Revna, kruta, socialno nepravična Rusija (Petersburg) spodbudi nihilistično miselnost</li>
+        <li>Marmeladov — oče Sonje, pijanec, simbol propadanja v revščini</li>
+      </ul>
+      <div class="highlight">Ideja: V svetu brez boga je dovoljeno vse — celo umor. Toda svet brez boga je svet brez vrednot, te pa dajejo človeku trdnost.</div>
+    </div>
+    <div class="section">
+      <div class="label">Posebnosti romana</div>
+      <ul>
+        <li>Ni epske širine — malo prostorov, malo dni; dramska napetost</li>
+        <li>Prevladujejo monologi, dialogi, izpovedi</li>
+        <li>Vsevedni pripovedovalec, ki dogajanje pogosto prikazuje skozi Raskolnikovo perspektivo</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="q15">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">15</div>
+    <div class="card-title">Ibsen: Nora — naturalizem, teme, motivi, jezik in slog</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Evropski realizem / Naturalizem</span>
+      <span class="tag tag-genre">Dramatika · Tezna drama</span>
+      <p><strong>Henrik Ibsen</strong> — skandinavski dramatik (moderna, naturalizem).</p>
+    </div>
+    <div class="section">
+      <div class="label">Naturalizem</div>
+      <ul>
+        <li>Pojavi se po 1870 kot skrajna oblika realizma</li>
+        <li>Opisujejo svet s filozofsko natančnostjo; podroben opis</li>
+        <li>Menijo, da je človekovo življenje vnaprej določeno z <strong>dednostjo, okoljem in zgodovinskim obdobjem</strong></li>
+        <li>Razvije dramatiko — tezna in psihološka drama</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Teme in motivi Nore</div>
+      <ul>
+        <li><strong>Vloga ženske v meščanski družbi</strong> — Nora je "punčka" moža in očeta, nima lastnega glasu</li>
+        <li>Laž in pravo v zakonu; osebna svoboda nasproti družbenim normam</li>
+        <li>Na koncu Nora zapusti moža in otroke — eno prvih upodobitev ženskega osvobajanja</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Slog</div>
+      <ul>
+        <li>Realistični dialogi, psihološka poglobitev oseb</li>
+        <li>Analitična tehnika — skrivnost iz preteklosti se postopno razkrije</li>
+        <li>Tezna drama — obravnava družbeni problem in izpostavi tezo</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= MED ROMANTIKO IN REALIZMOM ======================= -->
+<div class="epoch"><div class="epoch-line"></div><div class="epoch-title">Med romantiko in realizmom na Slovenskem</div><div class="epoch-line" style="background:linear-gradient(to left,var(--border),transparent)"></div></div>
+
+<div class="card" id="q16">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">16</div>
+    <div class="card-title">Simon Jenko: Tilka ali Jurčič: Telečja pečenka — začetki slov. novele, značajevka, pripovedovalec, romantične in realistične prvine</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno (Tilka)</div>
+      <span class="tag tag-period">Med romantiko in realizmom na Slovenskem (2. pol. 19. st.)</span>
+      <span class="tag tag-genre">Epika · Novela (značajevka, psihološka novela)</span>
+      <p>Avtor <strong>Simon Jenko</strong> — pesnik in pisatelj iz Dolenjske. Tilka velja za začetek slovenske novele.</p>
+    </div>
+    <div class="section">
+      <div class="label">Vsebina</div>
+      <p>Tilka je 25-letni kmečki fant, umsko nerazvit, zelo navezan na starše. Starši mu najdejo nevesto pri Pahovcu. Tilka se s tesnim srcem odpravi na snubitev, ob pogledu na vas pobegne. Ko ga nesojena nevesta zagleda, se mu norčuje. Tilka osramočen zbeži — a je na koncu vesel, da se je izognil ženitvi.</p>
+    </div>
+    <div class="section">
+      <div class="label">Interpretacija — pripovedovalec in literarna vrsta</div>
+      <ul>
+        <li><strong>Novela značajevka:</strong> v ospredju je ena oseba (Tilka) in njen značaj</li>
+        <li><strong>Psihološka novela:</strong> poudari Tilkino notranjost, strahove, nesamostojnost</li>
+        <li><strong>Tragikomičen lik:</strong> pisatelj se mu posmehuje, a je hkrati prizanesljiv. Tragičen: nemoč, plahost; komičen: zunanjost in veselje ob ohranitvi samskosti</li>
+        <li><strong>Pripovedovalec:</strong> tretjeosebni, objektivno opiše psihologijo lika</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Romantične in realistične prvine</div>
+      <ul>
+        <li><strong>Romantično:</strong> čustvenost, značajske posebnosti, subjektivna doživljanja</li>
+        <li><strong>Realistično:</strong> tipičen vsakdanji lik, objektivni opis, kmečko okolje</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="q17">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">17</div>
+    <div class="card-title">Josip Jurčič: Deseti brat — začetek slovenskega romana, romantični in realistični elementi</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Med romantiko in realizmom na Slovenskem</span>
+      <span class="tag tag-genre">Epika · Prvi slovenski roman</span>
+      <p>Izhajal v nadaljevanjih s podnaslovom "izvirni roman". Jurčič — velja za prvega slovenskega pripovednika.</p>
+    </div>
+    <div class="section">
+      <div class="label">Vsebina</div>
+      <p><strong>Sintetična zgodba (časovnо zaporedje):</strong> Lovro Kvas (učitelj) pride na grad Orešček. Med potjo mu pot pokaže Deseti brat (Martinek Spak). Lovro se zaljubi v graščakovo hčer Manico, ki je namenjena Marjanu. Martinek razkuha Marjanove grožnje, v pretepu ga smrtno rani Marjan. Pred smrtjo Martinek razkrije svoje poreklo — pravi oče mu je dr. Kaves/Piškava. Lovro dobi grad, se poroči z Manico.</p>
+      <p><strong>Analitična zgodba (za nazaj):</strong> Peter Kaves zarad e denarja zapusti nosečo Majdaleno. Sin Martinek (Deseti brat) izsiljuje očeta s pismi mame. Spozna polbrata Marijana.</p>
+    </div>
+    <div class="section">
+      <div class="label">Romantični in realistični elementi</div>
+      <ul>
+        <li><strong>Romantično:</strong> Martinek Spak — čustven, maščevalen, izredno ljubeč do mame; skrivnostni dogodki; popisovanje čustev</li>
+        <li><strong>Realistično:</strong> Manica je realističen lik; realističen opis vaščanov; vaški humor (Krjavljeve zgodbe)</li>
+        <li><strong>Motiv desetega brata:</strong> ljudski — deseti otrok mora od doma, prinaša srečo</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Pripovedna tehnika</div>
+      <ul>
+        <li>Preplet ljubezenske zgodbe, skrivnosti in kriminalnih elementov z humorjem</li>
+        <li>Pripovedni kraj: vaško + grajsko okolje (razlika v jeziku)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="q18">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">18</div>
+    <div class="card-title">Ivan Tavčar: Visoška kronika — zgodovinski roman, književna oseba kot pripovedovalec, psihološka oznaka</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Med romantiko in realizmom na Slovenskem</span>
+      <span class="tag tag-genre">Epika · Zgodovinski roman / Psihološki roman</span>
+      <p>Objavil v <em>Ljubljanskem Zvonu</em> 1919. Dogajanje: 17. in 18. st. na Visokem nad Škofjo Loko — čas protireformacije, 30-letne vojne, vraževerja.</p>
+    </div>
+    <div class="section">
+      <div class="label">Književna oseba kot pripovedovalec</div>
+      <p><strong>Izidor Kalan (Khallan)</strong> — prvoosebni pripovedovalec, ki je hkrati <strong>vsevedni pripovedovalec</strong> (vse ve, vse obvlada). Ne smemo ga enačiti z avtorjem.</p>
+    </div>
+    <div class="section">
+      <div class="label">Psihološka oznaka glavnih oseb</div>
+      <ul>
+        <li><strong>Polikarp Khallan (oče):</strong> trd, brez milosti. Posestvo pridobil z zločinom: med 30-letno vojno ukradel vojaško blagajno, ubil komorada Schwarzkoblerja, Lukežа vzel za hlapca.</li>
+        <li><strong>Izidor:</strong> razklana duša — med ljubeznijo do Agate in "posvetno ošabnostjo" (ne verjame v čarovnice, pa Agato vseeno prepusti sodbi). Prizna napako, prepusti Agato in brata, gre v vojsko.</li>
+        <li><strong>Agata:</strong> ponosna, kljubovalna. Marks jo obtoži čarovništva; nedolžnost dokaže v preizkusu z vodo, Jurij jo reši.</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Dejavniki ravnanja oseb</div>
+      <ul>
+        <li>Vraževerje in religija (čarovniška sodba)</li>
+        <li>Zgodovinska protireformacija (spopad katolikov in protestantov)</li>
+        <li>Socialne razmere in posest</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Slog</div>
+      <ul>
+        <li>Kronikalni slog, arhaizmi, zamenjan besedni red</li>
+        <li>Svetopisemski in obredni citati, latinska lastna imena</li>
+        <li>Romantično: nenavadni junaki, silne strasti; realistično: vsakdanji značaji, politično-socialne razmere</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= MODERNA ======================= -->
+<div class="epoch"><div class="epoch-line"></div><div class="epoch-title">Evropska moderna in Slovenska moderna</div><div class="epoch-line" style="background:linear-gradient(to left,var(--border),transparent)"></div></div>
+
+<div class="card" id="q19">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">19</div>
+    <div class="card-title">Oscar Wilde: Saloma — avtorjeva obdelava biblijske snovi, dekadenčne in simbolistične prvine, poetična drama</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Evropska moderna (1850–1910)</span>
+      <span class="tag tag-dir">Dekadenca · Simbolizem · Nova romantika</span>
+      <span class="tag tag-genre">Dramatika · Poetična drama + Tragedija</span>
+      <p>Salomo napisal 1891. Snov je zgodovinska: Johanaan = Janez Krstnik; Herod, Saloma — resnične osebe. Snov skoraj povsem iz Biblije.</p>
+    </div>
+    <div class="section">
+      <div class="label">Vsebina</div>
+      <p>Herod je poročen z vdovo po svojem bratu. Na dvoru živijo pregrešno, to napada prerok Johanaan, zaprt v vodnjaku. Saloma se zaljubi vanj, a jo Johanaan odločno zavrne. Ko Herod prosi, da zapleše, ji obljubi izpolnitev vsake želje. Saloma pleše ples sedmih tančic in zahteva Johananovo glavo. Herod jo izroči. Saloma poljubi mrtvo glavo — Herod jo da ubiti (gnusoba tega prizora). Herod spozna, da se uresničujejo prerokbe o propadu njegove hiše.</p>
+    </div>
+    <div class="section">
+      <div class="label">Poetična drama</div>
+      <ul>
+        <li>Dramska besedila z <strong>pesniškim jezikom</strong> (ni v verzih, a zveni kot pesem — rimane besede)</li>
+        <li>Mistični, pravljični in zgodovinski motivi s <strong>simboličnim pomenom</strong></li>
+        <li>Od dramatike se približuje liriki</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Dekadenčne in simbolistične prvine</div>
+      <ul>
+        <li><strong>Dekadenca:</strong> patološka, morbidna doživetja (odsekana glava na srebrnem pladnju); čutna, nebrzdana strast; larpurlartizem</li>
+        <li><strong>Simbolizem:</strong> luna — vsaka oseba jo vidi drugačno (simbol za duhovno stanje oseb)</li>
+        <li><strong>Slog:</strong> paralelizmi, biblijske fraze, patetično ponavljanje, stopnjevanje, primerjave (<em>tvoji lasje so kot lok perzijskega kralja</em>)</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Ideje</div>
+      <ul>
+        <li>Boj med askezo in čutnostjo, svetništvom in grehom</li>
+        <li>Neobvladovanje strasti je pogubno (kot v Bibliji)</li>
+        <li>Lepota, ki osrečuje in hkrati pogublja</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="q20">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">20</div>
+    <div class="card-title">Dragotin Kette: Na trgu — podoknica, impresionistične prvine, personifikacija, oblikovanost, zvočni učinki</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Slovenska moderna (1899–1918)</span>
+      <span class="tag tag-dir">Impresionizem · Nova romantika</span>
+      <span class="tag tag-genre">Lirika · Podoknica (serenada)</span>
+    </div>
+    <div class="section">
+      <div class="label">Vsebina in tema</div>
+      <p>Lirski subjekt (pesnik, zaljubljen v Angelo Smole) pozno zvečer/ponoči stoji na mestnem trgu z vodnjakom. Izpoveduje ljubezen do Angele, ki brezskrbno spi. Hrepeni po njej.</p>
+    </div>
+    <div class="section">
+      <div class="label">Pesniške figure in slog</div>
+      <ul>
+        <li><strong>Zvočno slikanje (onomatopoija):</strong> <em>rosice prše in vodice šume</em> — šumniki in sičniki ponazorijo šumenje vodnjaka</li>
+        <li><strong>Primera:</strong> hrepenenje je brez konca kot kapljice vodnjaka, ki se dvigujejo in padajo</li>
+        <li><strong>Poosebitve/personifikacije:</strong> <em>želje zaman hitijo, noč molči, luna beži</em></li>
+        <li><strong>Impresionistično:</strong> v 1. kitici vidne impresije — vtis noči, pesnik opazuje naravo</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Oblikovanost</div>
+      <ul>
+        <li>4 enakovredne kitice po 10 verzov</li>
+        <li>Verz: trizložna stopica amfibrah; v enobesednih verzih nepopoln</li>
+      </ul>
+      <div class="highlight">Sporočilo: Kot kapljice vodnjaka ne morejo do zvezd, pesnik zaman zaljubljeno hrepeni — deklica brezskrbno spi.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="q21">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">21</div>
+    <div class="card-title">Josip Murn–Aleksandrov: Ko dobrave se mrače — razpoloženjska/miselna lirika, bivanjska tema, impresionistične in simbolistične prvine</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Slovenska moderna</span>
+      <span class="tag tag-dir">Impresionizem</span>
+      <span class="tag tag-genre">Lirika · Impresionistična pesem z bivanjsko temo</span>
+      <p>Murnove pesmi zaznamuje: brezdomstvo, tujstvo, hrepenenje, melanholija, revščina, slutnja smrti (umrl mlad, bil nezakonski otrok).</p>
+    </div>
+    <div class="section">
+      <div class="label">Tema in interpretacija</div>
+      <p>Osrednja tema: <strong>tujstvo</strong> (<em>trs samotni, glas vpijočega v puščavi</em>). Pesnik je skrajno osamljen, odtujen — njegov klic ne doseže drugega človeka. V 4. kitici si želi dejavnejšega življenja, a zadnji verzi kažejo <strong>vdanost v usodo</strong> — rešitve ni.</p>
+    </div>
+    <div class="section">
+      <div class="label">Pesniške figure in slog</div>
+      <ul>
+        <li><strong>Metafore:</strong> trs samotni, glas vpijočega v puščavi</li>
+        <li><strong>Vzkliki</strong> izražajo notranjo stisko</li>
+        <li><strong>Ponavljanja</strong> in <strong>poosebitve</strong> (<em>noč tiho sanja z bleščečimi očmi</em>)</li>
+        <li><strong>Nasprotje:</strong> mirna tiha noč nasproti razburkani pesnikovi notranjosti</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Zgradba</div>
+      <p>5 kitic po 4 verze; oklepajoča rima (a b b a); štiristopični trohej.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="q22">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">22</div>
+    <div class="card-title">Ivan Cankar: Kostanj posebne sorte — črtica, tema in motivi, zgodovinsko ozadje, simboli</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Slovenska moderna</span>
+      <span class="tag tag-dir">Simbolizem</span>
+      <span class="tag tag-genre">Epika · Črtica</span>
+      <p>Iz zbirke <em>Podobe iz sanj</em> (1917) — črtice o 1. svetovni vojni.</p>
+    </div>
+    <div class="section">
+      <div class="label">Vsebina</div>
+      <p>Kostanj je čudežen, ljudje hodijo k njemu po življenjsko energijo. Enooka Marjeta ga spodkoplje (sanjala moreče sanje o zlatem hrošču, ki žre liste). Pod koreninami — človeška okostja. Zadnja opazka: "Oj, prijatelji, to nam bodo še cveteli kostanji!"</p>
+    </div>
+    <div class="section">
+      <div class="label">Simboli</div>
+      <table>
+        <tr><th>Symbol</th><th>Pomen</th></tr>
+        <tr><td><strong>Kostanj</strong></td><td>Življenjska moč, vitalnost</td></tr>
+        <tr><td><strong>Spačen obraz enooke Marjete</strong></td><td>Popačenost vojnega stanja</td></tr>
+        <tr><td><strong>Zlati hrošči</strong></td><td>Višji sloj, bogastvo — zajedalci, žrejo zelene dele (zdravo življenje)</td></tr>
+        <tr><td><strong>Pokopališče pod kostanjem</strong></td><td>Žrtve 1. svetovne vojne</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <div class="label">Ideje</div>
+      <ul>
+        <li><strong>Optimistična:</strong> po vojni boljše življenje — iz smrti raste življenje</li>
+        <li><strong>Pesimistična:</strong> v prihodnje bo še več žrtev</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="q23">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">23</div>
+    <div class="card-title">Ivan Cankar: Hlapci — dramska zgradba, teme, motivi, satiričnost, aktualnost</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Slovenska moderna</span>
+      <span class="tag tag-genre">Dramatika · Drama z elementi satire</span>
+    </div>
+    <div class="section">
+      <div class="label">Dramska zgradba in motivi</div>
+      <ul>
+        <li>Dogajanje v šolskem okolju (učitelji, župnik, župan, šolski odbor)</li>
+        <li>Temeljna tema: <strong>hlapčevanje in intelektualna klečeplaznost</strong> — učitelji se sami odrekajo lastnim prepričanjem in služijo oblastem za lastno korist</li>
+        <li>Nasprotja: med tistimi, ki so ohranili moralno hrbtenico (Jerman), in tistimi, ki so hlapci (župnik, večina učiteljev)</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Satiričnost in aktualnost</div>
+      <ul>
+        <li>Satirično prikazuje lažno rodoljubje in politično oportunizem</li>
+        <li>Aktualnost: tema hlapčevanja je prisotna v vsaki dobi in vsakem okolju</li>
+      </ul>
+      <div class="highlight">Sporočilo: Intelektualci, ki bi morali biti moralni vodniki naroda, postanejo hlapci oblasti.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="q24">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">24</div>
+    <div class="card-title">Ivan Cankar: Martin Kačur — tema, ideja, položaj književnih oseb, zgradba</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Slovenska moderna</span>
+      <span class="tag tag-dir">Novoromantika · Realizem · Dekadenca</span>
+      <span class="tag tag-genre">Epika · Krajši roman/povest</span>
+      <p>Podnaslovljen: <strong>Življenje idealista</strong>. Po njem posnet film <em>Idealist</em>.</p>
+    </div>
+    <div class="section">
+      <div class="label">Vsebina</div>
+      <p>Učitelj Martin Kačur je premeščen iz Kotline v Zapolje, nato v Blatni Dol in Laze. Povsod si želi vzpostaviti izobraževalno društvo — povsod ga okolje zatre. V Blatnem Dolu se poroči s Tončko (krčmarjevo rejenka), ki je ne ljubi. Otroci, pijača, prepiri, izguba službe. V Lazah je že ubit duhom; Tončka ima druge moške, umre mu sin Lojze. Kačur zapije žalost.</p>
+    </div>
+    <div class="section">
+      <div class="label">Teme in ideja</div>
+      <ul>
+        <li>Tema: usoda idealista v krivični družbi</li>
+        <li><strong>Idealist vs. zguba vs. žrtev razmer:</strong> Kačur pod težo razočaranj odstopi od idealov → zguba; a če upoštevamo krivičnost razmer → žrtev</li>
+      </ul>
+      <div class="highlight">Ideja: V takšni krivični družbi uspevajo oportunisti. Kačur ji ni kos. Nekateri ljudje vedno ostanejo na dnu — tisti, ki hlapčujejo oblasti, se vzpnejo in razglašajo lažno rodoljubje.</div>
+    </div>
+    <div class="section">
+      <div class="label">Zgradba</div>
+      <ul>
+        <li><strong>Simetrična:</strong> 3 deli × 3 poglavja</li>
+        <li>Dogajalni kraji: Zapolje (pol leta), Blatni Dol (11 let), Laze (8 let)</li>
+        <li>Dva pripovedovalca: <strong>personalni</strong> (Kačurjev pogled) in <strong>vsevedni</strong> (v ostalih delih)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= EU KNJIŽEVNOST 1. POL. 20. ST. ======================= -->
+<div class="epoch"><div class="epoch-line"></div><div class="epoch-title">Evropska književnost v 1. polovici 20. stoletja</div><div class="epoch-line" style="background:linear-gradient(to left,var(--border),transparent)"></div></div>
+
+<div class="card" id="q25">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">25</div>
+    <div class="card-title">Franz Kafka: Preobrazba — motiv preobrazbe, novela / pripovedna groteska, modernistične prvine</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Evropska književnost 1. pol. 20. st.</span>
+      <span class="tag tag-dir">Modernizem · Simbolizem · Nadrealizem</span>
+      <span class="tag tag-genre">Epika · Novela (moderna pripovedna groteska)</span>
+    </div>
+    <div class="section">
+      <div class="label">Vsebina</div>
+      <p>Gregor Samsa, trgovski potnik, se nekoč prebudi kot hrošč. Svet se zoži na sobo. Pred tem preživljal celotno družino — zdaj si poiščejo zaposlitev. Sestra skrbi zanj, prinaša hrano. Gregor je v sramoto. Smrt mu postane rešitev, prevrne se na hrbet in pogine. Zjutraj ga najde služkinja — vesela novica za družino. Oče, mati in hči si splanirajo prihodnost, hči se bo poročila.</p>
+    </div>
+    <div class="section">
+      <div class="label">Osrednji motiv in simbolni pomen</div>
+      <ul>
+        <li>V pravljicah izvemo vzrok preobrazbe — pri Kafki ostane <strong>nepojasnjena</strong></li>
+        <li>Simbolni pomen: posameznikovo doživljanje sebe in medčloveških odnosov</li>
+        <li><strong>Gregor se ne sprašuje o preobrazbi — osrednje občutje je krivda</strong></li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Ostali motivi</div>
+      <ul>
+        <li><strong>Prehranjevanje:</strong> glasba violinе ga nasiti bolj kot hrana — še vedno je človek po duhu</li>
+        <li><strong>Slika dame v kožuhu:</strong> spleza na sliko — prikrita erotika</li>
+        <li><strong>Motiv ure:</strong> človek ujet v čas</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Modernistične prvine in ideje</div>
+      <ul>
+        <li>Odtujenost v medčloveških odnosih</li>
+        <li>Prezirljiv odnos do umetnika</li>
+        <li>Za lasten bivanjski položaj si je posameznik sam kriv</li>
+        <li><strong>Groteska:</strong> nenavadna, popačena podoba (hrošč), ki je smešna in grozljiva</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= SLO. KJIŽ. 1. POL. 20. ST. ======================= -->
+<div class="epoch"><div class="epoch-line"></div><div class="epoch-title">Slovenska književnost v 1. polovici 20. stoletja</div><div class="epoch-line" style="background:linear-gradient(to left,var(--border),transparent)"></div></div>
+
+<div class="card" id="q26">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">26</div>
+    <div class="card-title">Srečko Kosovel: Ekstaza smrti — pesniške podobe, ekspresionistične značilnosti, vizionarska pesem</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Slovenska književnost med obema vojnama (1918–1941)</span>
+      <span class="tag tag-dir">Ekspresionizem (socialni)</span>
+      <span class="tag tag-genre">Lirika · Vizionarska pesem</span>
+      <p>Kosovel — pesnik s Krasa, umrl star 22 let. Edini pri nas uvede <strong>konstruktivizem</strong> (zbirka Integrali).</p>
+    </div>
+    <div class="section">
+      <div class="label">Tema in pesniške podobe</div>
+      <p>Z grozljivimi podobami (<em>zlati stolpovi tonejo v rdečem morju, iz oblakov lije kri, človek gori v ognju</em>) pesnik kaže <strong>propad zahodne kapitalistične Evrope</strong>. Krivec: neetičen, nemoralen človek. Rešitev pride iz razvalin — ko se bo človek duhovno preobrazil v boljšega.</p>
+    </div>
+    <div class="section">
+      <div class="label">Ekspresionistični slog</div>
+      <ul>
+        <li>Čustven zvočno, stavčno in besedno</li>
+        <li>Nerealne, pretirane podobe</li>
+        <li>Kontrastne barve: rdeče–zeleno</li>
+        <li>Patetičen, vzvišen slog: retorična vprašanja, premori, ponavljanja, vzkliki</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="q27">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">27</div>
+    <div class="card-title">Ivan Pregelj: Matkova Tina — novela; položaj osebe v zgodovinskem trenutku; ekspresionistične, simbolistične, realistične in baročne prvine</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Slovenska književnost med obema vojnama</span>
+      <span class="tag tag-dir">Ekspresionizem · Simbolizem · Modernizem</span>
+      <span class="tag tag-genre">Epika · Novela</span>
+    </div>
+    <div class="section">
+      <div class="label">Vsebina</div>
+      <p>18. st., po zatrtem kmečkem uporu na Tolminskem. Množica romá v Gorico, kjer bodo usmrčeni vodje upora. Med njimi je noseča Tina — njen zaročenec Janez Gradnik bo obglavljen. Tina verjame, da če bo pred smrtjo objela Janeza, bo otrok našel mir. Prispe prepozno, stražnik ji onemogoči slovo. V hudih bolečinah doživi privid Marije, ki ji pomaga roditi, nato umre.</p>
+    </div>
+    <div class="section">
+      <div class="label">Dve zgodbi</div>
+      <ul>
+        <li><strong>Kolektivna in zgodovinska:</strong> romanje in obglavljanje upora</li>
+        <li><strong>Osebna Tinina:</strong> razklana duša (ljubezen do Janeza + strah pred Bogom zbog nezakonske nosečnosti)</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Literarne smeri v noveli</div>
+      <ul>
+        <li><strong>Ekspresionizem:</strong> svет vržen iz tira, patetičen slog, pridevnik "strašen", kontrasti</li>
+        <li><strong>Simbolizem:</strong> privid Marije, zvonovi = smrt, češnja = novo življenje</li>
+        <li><strong>Realizem:</strong> zgodovinsko ozadje, realistični opisi</li>
+        <li><strong>Modernizem:</strong> notranji monolog</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Dve ideji</div>
+      <ul>
+        <li><strong>Religiozna:</strong> odrešitev prihaja iz nebes (Marija pomaga)</li>
+        <li><strong>Socialna:</strong> novo rojeno bitje bo nadaljevalo uporniški duhu</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="q28">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">28</div>
+    <div class="card-title">Slavko Grum: Dogodek v mestu Gogi — simultano gledališče, dramska tehnika, ekspresionistične in simbolistične prvine, grotesknost</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Slovenska književnost med obema vojnama</span>
+      <span class="tag tag-dir">Ekspresionizem · Simbolizem · Elementi absurda</span>
+      <span class="tag tag-genre">Dramatika · Drama groteska</span>
+    </div>
+    <div class="section">
+      <div class="label">Vsebina</div>
+      <p>Goga — namišljeno mesto brez dogodkov, čudaški prebivalci (Gapid ima namesto ženske lutko). Hana se vrne, da bi se rešila travm (posiljevalec Prelih). V spopadu ga udari s svečnikom — misli, da ga je ubila. Kikot ji pomaga skriti truplo, a ga ona izkoristi, on stori samomor. Prelih preživi — le spomin izgubi. Goga brez pričakovanega "dogodka".</p>
+    </div>
+    <div class="section">
+      <div class="label">Simultano gledališče</div>
+      <ul>
+        <li>Dogajanje poteka <strong>sočasno</strong> v več sobah hkrati (scena členjena na odprte sobe)</li>
+        <li>Ni posameznih prizorov — gledalec sam sledi dogajanju</li>
+        <li>Obsežne <strong>didaskalije</strong> (scenske opombe)</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Dramska tehnika, slog, ideja</div>
+      <ul>
+        <li><strong>Groteska:</strong> spoj grdega in smešnega; osebe kot spačene lutke, bolne osebnosti brez karakterja; prostor je popačen</li>
+        <li><strong>Simbolizem:</strong> Goga = simbol popačene duševnosti, ujetosti</li>
+        <li><strong>Ideja:</strong> Človek se travme reši samo z neposrednim soočenjem (vpliv Freudove psihoanalize). Svet brez smisla — iščemo mir, ga ne najdemo, bežimo neubežljivemu.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="q29">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">29</div>
+    <div class="card-title">Prežihov Voranc: Samorastniki — socialnorealistična novela, mali ljudje, simbolični pomen, epske in dramatske prvine</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Slovenska književnost med obema vojnama</span>
+      <span class="tag tag-dir">Socialni realizem</span>
+      <span class="tag tag-genre">Epika · Novela</span>
+      <p>Lovro Kuhar – Prežihov Voranc, koroški pisatelj. Iz zbirke <em>Samorastniki</em>.</p>
+    </div>
+    <div class="section">
+      <div class="label">Vsebina</div>
+      <p><strong>Okvirna zgodba:</strong> starka pripoveduje zgodbo za 100 let nazaj. <strong>Vložena:</strong> Karničniki — bogati, ošabni kmet. Sin Ožbej se zaljubi v deklo Meto (Hudabivška Meta, lepa, a bajtarska). Ona zanosi — za Karničnike sramota. Očetu ne uspe ločiti para. Ožbej pijansko pade v jezero in utone. Meta rodi skupaj 9 otrok (<em>Gal, Gaber, Mohor, Ožbej, Vid, Burga, Primož, Til in Nana</em>), ki odrastejo kot samorastniki.</p>
+    </div>
+    <div class="section">
+      <div class="label">Socialni realizem in mali ljudje</div>
+      <ul>
+        <li>Osebe iz stvarnega sveta: mali človek nima možnosti za samouresničitev</li>
+        <li>Nepravična socialna hierarhija</li>
+        <li><strong>Simbolni pomen:</strong> prihodnost pripada delavstvu; Meta z vsakim otrokom postane močnejša</li>
+      </ul>
+      <div class="highlight">Ideja: Mali človek v krivičnem redu trpi in se ne sme podrediti — narod si bo združen priboril pravice.</div>
+    </div>
+    <div class="section">
+      <div class="label">Slog</div>
+      <ul>
+        <li>Objektiven, analitičen, narečne besede</li>
+        <li>Večironija, bogata metaforika</li>
+        <li>Epske prvine: obseg, opis okolja; dramatske prvine: napeti dialogi, dramatski konflikti</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= SODOBNA SLO. KNJIŽEVNOST ======================= -->
+<div class="epoch"><div class="epoch-line"></div><div class="epoch-title">Slovenska književnost v 2. polovici 20. stoletja</div><div class="epoch-line" style="background:linear-gradient(to left,var(--border),transparent)"></div></div>
+
+<div class="card" id="q30">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">30</div>
+    <div class="card-title">Janez Menart: Croquis — intimistična pesem, tema, motivi, pesniške podobe, jezik in slog</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Sodobna slovenska književnost</span>
+      <span class="tag tag-dir">Intimizem</span>
+      <span class="tag tag-genre">Lirika · Osebnoizpovedna pesem</span>
+      <p><em>Croquis</em> v francoščini pomeni <strong>skica, osnutek</strong>.</p>
+    </div>
+    <div class="section">
+      <div class="label">Interpretacija</div>
+      <p>Lirski subjekt sedi v kavarni, pije konjak in po razliti luži <strong>riše podobe</strong> (podzavestno riše svet, ki si ga je vedno želel): hišico v naravi, klopco, lepa žena med rožami.</p>
+      <ul>
+        <li><strong>Realistična plat:</strong> življenje je mrzlo in sivo, neprijetno kot marmor</li>
+        <li><strong>Idilični pomen:</strong> sanje in ustvarjanje sta način biti del stvarnosti ("Natakar, še en viski, prosim!")</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Slog</div>
+      <ul>
+        <li>Oblikovno tradicionalna pesem: 4 enakovredne kitice, rima a bb a</li>
+        <li>Modernistična: motiv odtujenega človeka</li>
+        <li>Pesnik poroča in niza dejstva — nestavčno, celo enobesedno</li>
+        <li>Pomanjševalnice za idiličnost</li>
+        <li>Edina glagola: <em>risati – brisati</em></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="q31">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">31</div>
+    <div class="card-title">Kajetan Kovič: Južni otok — pesem kot prispodoba; tema, motivi, pesniške podobe, metafore, zgradba</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Sodobna slovenska književnost</span>
+      <span class="tag tag-dir">Intimizem</span>
+      <span class="tag tag-genre">Lirika · Osebnoizpovedna pesem</span>
+      <p>Iz zbirke <em>Labrador</em> (mineral in polotok Kanade) — Koviču metafora za bivanje.</p>
+    </div>
+    <div class="section">
+      <div class="label">Interpretacija in metafore</div>
+      <table>
+        <tr><th>Simbol/podoba</th><th>Pomen</th></tr>
+        <tr><td><strong>Južni otok</strong></td><td>Metafora — pesnikova/tvoja ranljiva idealnost; možnost čistega bivanja</td></tr>
+        <tr><td><strong>Težko morje</strong></td><td>Težko življenje</td></tr>
+        <tr><td><strong>Rana in slutnja</strong></td><td>Bolečina dvoma, ali ideal sploh obstaja</td></tr>
+        <tr><td><strong>Školjke, oljčne veje, mah</strong></td><td>Dvom v obstoj otoka</td></tr>
+        <tr><td><strong>Zvezda, nova ladja</strong></td><td>Jasnost, zanesljivost, nova možnost — otok je spet viden</td></tr>
+      </table>
+      <div class="highlight">Beseda <em>JE</em> (v ležeči pisavi) ni trdo dejstvo, ampak zgolj možnost — stvar hrepenenja in vere v ideal.</div>
+    </div>
+    <div class="section">
+      <div class="label">Zgradba</div>
+      <ul>
+        <li>5 štirivrstičnic, urejen ritem in rima</li>
+        <li>Mnogovezje na začetku: <em>in neizmerno traja … in v hipu gre na dno</em> — sporočilo cele pesmi</li>
+        <li>Zadnja kitica v protivnem razmerju — kontrast</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="q32">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">32</div>
+    <div class="card-title">Gregor Strniša: Večerna pravljica — pravljičnost in resničnost, pesniške podobe, grotesknost</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Sodobna slovenska književnost</span>
+      <span class="tag tag-dir">Nadrealizem</span>
+      <span class="tag tag-genre">Lirika · Osebnoizpovedna pesem</span>
+    </div>
+    <div class="section">
+      <div class="label">Interpretacija</div>
+      <p>Naslov — <em>pravljica</em>: po navadi lepa in pomirjujoča, pri Strniši je <strong>grozna</strong>: realno poveže z nerealnim, sanjskim. Pesem ima dva dela:</p>
+      <ul>
+        <li><strong>1. del:</strong> čudežni svet ponoči — višji svet obstaja, a ga ljudje ne vidijo</li>
+        <li><strong>2. del:</strong> ujetniki groze in moreče sanje — ljudje se zaprejo v hiše iz strahu, ne vidijo višjega sveta</li>
+      </ul>
+      <div class="highlight">Sporočilo: Človek je nemočen in odtujen — niti pravljica ni več pribežališče.</div>
+    </div>
+    <div class="section">
+      <div class="label">Slog in grotesknost</div>
+      <ul>
+        <li>Tradicionalna oblika: 3 štirivrstičnice, rima, spremenjen ritem</li>
+        <li>Asonanca (ujemanje samoglasnikov na koncu)</li>
+        <li>Personifikacija: <em>kamni se dvignejo</em></li>
+        <li>Dolge povedi, priredja</li>
+        <li><strong>Groteskne prvine:</strong> popačeni liki, strah in stiska se skrivata za komičnim</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="q33">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">33</div>
+    <div class="card-title">Ciril Kosmač: Tantadruj — novela; pripovedovalčev odnos; eksistencialistične, realistične, simbolistične in fantastične prvine; barvni in zvočni učinki</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Sodobna slovenska književnost</span>
+      <span class="tag tag-dir">Eksistencializem</span>
+      <span class="tag tag-genre">Epika · Novela</span>
+    </div>
+    <div class="section">
+      <div class="label">Vsebina</div>
+      <p>Snov iz ljudske pripovedi (mama mu jo je pripovedovala). Zgodba o norčku Tantadruju (= "ta in ta in drug"), ki si želi umreti. Župnik mu vse poskuse prepreči. Norci ga na pokopališču živega zakopljejo. Matic gre zvonit, zbudi vas. Norce razpošljejo nazaj v kraje, od koder so prišli.</p>
+    </div>
+    <div class="section">
+      <div class="label">Zgradba in pripovedovalčev odnos</div>
+      <ul>
+        <li><strong>Okvirna zgodba:</strong> dogajanje v Piranu, pisatelj se spominja otroštva; prolog + epilog</li>
+        <li><strong>Vložena:</strong> zgodba o Tantadruju (tretja oseba), dogajanje na Tolminskem</li>
+        <li>Pripovedovalec je prizanesljiv, topel — razume "drugačne" in jih varuje pred obsodbo</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Literarne smeri in ideje</div>
+      <ul>
+        <li><strong>Eksistencialistično:</strong> Tantadrujeva želja po smrti, bivanjska stiska</li>
+        <li><strong>Realistično:</strong> upodobitev tolminskega okolja, dejansko socialno ozadje</li>
+        <li><strong>Simbolistično:</strong> Tantadrujeva pesem = pisateljev ustvarjalni klic do ljudi</li>
+        <li><strong>Fantastično:</strong> groteskno razmišljanje o smrti</li>
+      </ul>
+      <div class="highlight">Ideja: Svet ogrejejo le topli medčloveški odnosi. Drugačni ljudje so obsojeni na osamljenost.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="q34">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">34</div>
+    <div class="card-title">Vitomil Zupan: Menuet za kitaro — vojni in avtobiografski roman; književna oseba kot pripovedovalec; eksistencializem; zgradba, modernistične prvine</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Sodobna slovenska književnost</span>
+      <span class="tag tag-dir">Eksistencializem · Modernizem</span>
+      <span class="tag tag-genre">Epika · Avtobiografski in vojni roman</span>
+    </div>
+    <div class="section">
+      <div class="label">Vsebina</div>
+      <p>Vojna skozi oči nekdanjega partizana Berka. Dogajanje na robu med biti in nebiti — človek je nepomemben in beden. Vzporedno: potovanje po Španiji (po vojni) — ugotavlja, da so si ljudje bolj tuji kot med vojno.</p>
+    </div>
+    <div class="section">
+      <div class="label">Zgradba</div>
+      <ul>
+        <li>8 poglavij (prva tri dolga, vedno krajša)</li>
+        <li><strong>Okvirna:</strong> špansko potepanje (sreča zakonca Bitter)</li>
+        <li><strong>Vložena:</strong> vojna, v kateri je Berk sodeloval od 1943</li>
+        <li>Dvojni čas: preteklost (vojna) + sodobnost</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Berk kot pripovedovalec in eksistencialistični položaj</div>
+      <ul>
+        <li>Prvoosebni, intelektualec, netipičen partizan</li>
+        <li>Svoboda (osebna in družbena) mu je ideal</li>
+        <li>Neprilagojen posebnež, privlačen za dekleta</li>
+        <li>Tovarištvo spozna kot vrednoto (zlasti do Antona)</li>
+        <li>Cilj: popolna nacionalna in idejna svoboda</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Modernistične prvine in ideje</div>
+      <ul>
+        <li>Dialog, notranji monolog, subjektivni opis narave; partizanske pesmi, časopisne novice, grafiti</li>
+        <li><strong>Ideja:</strong> Vojna je grozna, a odnosi v njej so pristni. Człowek ne izbira svojega položaja, a odgovornost zanj nosi sam.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="q35">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">35</div>
+    <div class="card-title">Drago Jančar: Veliki briljantni valček — bivanjski položaj; moderna groteskna drama z absurdom; tragičnost in ironija; metaforičnost</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Sodobna slovenska književnost</span>
+      <span class="tag tag-dir">Eksistencializem · Absurd · Postmodernizem</span>
+      <span class="tag tag-genre">Dramatika · Drama (groteska)</span>
+    </div>
+    <div class="section">
+      <div class="label">Vsebina</div>
+      <p>Simon Veber je prisilno hospitaliziran v zavodu Svoboda osvobaja. Hočejo ga razosebiti in pohabiti. Ko mu amputirajo zdravo nogo, spregovori po poljsko — postane Drohojowski (vstajnik). Volodja prevzame oblast, priredi ples. Novinec (trdi, da je Chopin) zaigra valček.</p>
+    </div>
+    <div class="section">
+      <div class="label">Bivanjski položaj in absurd</div>
+      <ul>
+        <li>Malo dogajanja; položaj oseb določen od začetka — brez razvoja</li>
+        <li>Vse meji na <strong>nesmisel in grotesknost</strong></li>
+        <li><strong>"V" stanje:</strong> sodobni človek ujet v usodo 20. st. — eksistenca brezizhodna</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Metaforičnost</div>
+      <div class="highlight">Veliki briljantni valček = metafora za sistem: tisti, ki ga vzdržujejo, in tisti, ki so žrtve sistema. Človek mora ostati ujetnik želje — ker če bi se uresničila, bi to pomenilo konec svobode.</div>
+    </div>
+    <div class="section">
+      <div class="label">Prepletanje tragičnosti in ironije</div>
+      <ul>
+        <li>Tragično: razosebitev, amputacija, ujetost</li>
+        <li>Ironično: zavod se imenuje "Svoboda osvobaja"; novinec je "Chopin"</li>
+        <li>Klasična zgradba (trikotnik) + prevladuje moderna drama</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="q36">
+  <div class="card-header" onclick="toggle(this)">
+    <div class="num">36</div>
+    <div class="card-title">Matjaž Zupančič: Vladimir — sodobna drama; bivanjski položaj dramskih oseb; jezik in slog</div>
+    <div class="toggle">▾</div>
+  </div>
+  <div class="card-body">
+    <div class="section">
+      <div class="label">Osnovno</div>
+      <span class="tag tag-period">Sodobna slovenska književnost</span>
+      <span class="tag tag-genre">Dramatika · Sodobna drama</span>
+      <p>Gradivo v dokumentu o Vladimirju neposredno ne vsebuje obsežnih zapiskov — za to vprašanje so izhodišče splošne značilnosti sodobne dramatike in sorodna dela (Jančarjev Veliki briljantni valček) iz gradiva.</p>
+    </div>
+    <div class="section">
+      <div class="label">Sodobna drama — splošne značilnosti (iz gradiva)</div>
+      <ul>
+        <li>Malo dogajanja, položaj oseb določen od začetka</li>
+        <li>Bivanjski položaj: eksistencialna stiska, iskanje smisla, absurd</li>
+        <li>Ironija in grotesknost; tragičnost in komičnost se prepletata</li>
+        <li>Metaforičen jezik, simboli</li>
+        <li>Vpliv Freudove psihoanalize (soočanje s travmo)</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="label">Pripomba</div>
+      <p>Vprašanje 36 bo najverjetneje zahtevalo, da povežeš splošne značilnosti sodobne drame z besedilom, ki ga boš dobil na ustnem izpitu. Poznaj torej pojme: <strong>bivanjski položaj, eksistencializem, absurd, grotesknost, metaforičnost, ironija</strong> — in jih znaš razložiti.</p>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+function toggle(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+}
+
+// Keyboard shortcut: press number keys to jump
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const openCards = document.querySelectorAll('.card.open');
+    openCards.forEach(c => c.classList.remove('open'));
+  }
+});
+</script>
+</body>
+</html>
