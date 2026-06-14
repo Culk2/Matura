@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Učne situacije — teorija (matematika)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>
+MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+};
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<style>
+:root{
+  --paper:#f4f2ea;
+  --paper-2:#fbfaf5;
+  --grid:#d9e2dc;
+  --grid-strong:#c5d2ca;
+  --ink:#1f2a2e;
+  --ink-soft:#4a585c;
+  --teal:#176b66;
+  --teal-deep:#0e4f4b;
+  --teal-tint:#e3efec;
+  --hl:#ffe89a;
+  --rule:#d8d4c6;
+  --shadow:0 1px 0 #fff, 0 14px 30px -22px rgba(20,40,40,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;color:var(--ink);
+  font-family:"Inter",system-ui,sans-serif;
+  font-size:16px;line-height:1.6;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:26px 26px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ---- Top bar ---- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(244,242,234,.86);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.topbar .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{font-family:"Fraunces",serif;font-weight:600;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+.brand b{color:var(--teal)}
+.search{flex:1;position:relative;max-width:420px}
+.search input{
+  width:100%;padding:9px 14px 9px 38px;border:1px solid var(--rule);border-radius:999px;
+  background:var(--paper-2);font:inherit;font-size:14px;color:var(--ink);
+}
+.search input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:transparent}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.5}
+.toolbtn{
+  border:1px solid var(--rule);background:var(--paper-2);color:var(--ink-soft);
+  font:inherit;font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;
+}
+.toolbtn:hover{border-color:var(--teal);color:var(--teal)}
+
+/* ---- Hero ---- */
+.hero{padding:54px 0 30px;border-bottom:1px solid var(--rule);position:relative}
+.hero .eyebrow{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.hero h1{
+  font-family:"Fraunces",serif;font-weight:600;font-size:clamp(32px,6vw,58px);line-height:1.02;
+  letter-spacing:-.02em;margin:0 0 16px;max-width:14ch;
+}
+.hero h1 .mk{
+  background:linear-gradient(transparent 62%, var(--hl) 62%);padding:0 .08em;
+}
+.hero p{max-width:60ch;color:var(--ink-soft);margin:0;font-size:17px}
+.statbar{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column}
+.stat b{font-family:"Fraunces",serif;font-size:28px;color:var(--teal-deep);line-height:1}
+.stat span{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px}
+
+/* ---- Layout ---- */
+.layout{display:grid;grid-template-columns:248px 1fr;gap:42px;padding:34px 0 90px;align-items:start}
+.side{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow:auto;padding-right:6px}
+.side h3{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 12px}
+.navlink{display:flex;gap:10px;align-items:baseline;padding:7px 9px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:13px;line-height:1.35}
+.navlink:hover{background:var(--teal-tint)}
+.navlink.active{background:var(--teal);color:#fff}
+.navlink.active .navnum{color:#bfe6e0}
+.navnum{font-family:"Space Mono",monospace;font-size:12px;color:var(--teal);flex:none}
+.navtitle{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ---- Filters ---- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filter{
+  font-family:"Space Mono",monospace;font-size:12px;border:1px solid var(--rule);background:var(--paper-2);
+  color:var(--ink-soft);padding:6px 12px;border-radius:999px;cursor:pointer
+}
+.filter:hover{border-color:var(--teal)}
+.filter.active{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* ---- Situacija card ---- */
+.situacija{background:var(--paper-2);border:1px solid var(--rule);border-radius:14px;margin-bottom:16px;overflow:hidden;box-shadow:var(--shadow)}
+.situacija.hidden{display:none}
+.head{
+  width:100%;display:flex;gap:18px;align-items:flex-start;text-align:left;
+  background:none;border:0;cursor:pointer;padding:20px 22px;font:inherit;color:inherit;
+}
+.head:hover{background:var(--teal-tint)}
+.num{
+  font-family:"Fraunces",serif;font-weight:600;font-size:30px;color:var(--teal);flex:none;
+  width:50px;line-height:1;padding-top:2px;border-right:2px solid var(--grid-strong);margin-right:4px;
+}
+.head-body{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.eyebrow{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.head .title{font-family:"Fraunces",serif;font-size:19px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.tag{font-family:"Space Mono",monospace;font-size:11px;color:var(--teal-deep);background:var(--teal-tint);border:1px solid #cfe3de;padding:2px 9px;border-radius:999px}
+.chev{flex:none;width:22px;height:22px;margin-top:4px;border-right:2px solid var(--ink-soft);border-bottom:2px solid var(--ink-soft);transform:rotate(45deg);transition:transform .25s;opacity:.55}
+.situacija.open .chev{transform:rotate(-135deg)}
+
+.body{display:none;padding:0 22px 8px}
+.situacija.open .body{display:block}
+
+.qa{border-top:1px dashed var(--grid-strong);padding:20px 0}
+.qa:first-child{border-top:0}
+.q{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.qnum{
+  font-family:"Space Mono",monospace;font-weight:700;font-size:13px;color:#fff;background:var(--teal);
+  width:24px;height:24px;border-radius:6px;display:grid;place-items:center;flex:none;margin-top:1px
+}
+.qtext{font-weight:600;color:var(--ink);font-size:15.5px;line-height:1.45}
+.a{
+  background:var(--paper);border:1px solid var(--rule);border-left:3px solid var(--teal);
+  border-radius:8px;padding:14px 18px;margin-left:36px;
+}
+.a p{margin:.2em 0 .7em}
+.a p:last-child{margin-bottom:.2em}
+.a ul{margin:.3em 0 .6em;padding-left:1.25em}
+.a li{margin:.28em 0}
+.a b{color:var(--teal-deep)}
+.hl{background:linear-gradient(transparent 58%, var(--hl) 58%);padding:0 .06em;font-weight:600}
+.key{font-weight:600;color:var(--teal-deep)}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.a table.vals{border-collapse:collapse;margin:.5em 0;font-size:14px}
+.a table.vals th,.a table.vals td{border:1px solid var(--grid-strong);padding:6px 14px;text-align:center}
+.a table.vals thead th{background:var(--teal-tint);color:var(--teal-deep)}
+.a table.vals td:first-child,.a table.vals th:first-child{font-weight:700;background:var(--paper-2)}
+
+.noresult{display:none;text-align:center;padding:60px 20px;color:var(--ink-soft);font-style:italic}
+.noresult.show{display:block}
+
+footer{border-top:1px solid var(--rule);padding:26px 0 60px;color:var(--ink-soft);font-size:13px;text-align:center}
+footer b{color:var(--teal)}
+
+.totop{position:fixed;right:22px;bottom:22px;z-index:30;width:46px;height:46px;border-radius:50%;
+  background:var(--teal);color:#fff;border:0;cursor:pointer;font-size:20px;box-shadow:0 8px 22px -8px rgba(14,79,75,.7);
+  opacity:0;pointer-events:none;transition:opacity .25s}
+.totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:880px){
+  .layout{grid-template-columns:1fr;gap:0}
+  .side{position:static;max-height:none;overflow:visible;margin-bottom:8px}
+  .nav-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+  .navlink{flex:none;width:200px;border:1px solid var(--rule);background:var(--paper-2)}
+  .navtitle{-webkit-line-clamp:1}
+  .brand span.full{display:none}
+  .topbar .wrap{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">∑ <b>Učne situacije</b> <span class="full">· teorija</span></div>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" type="search" placeholder="Išči temo, pojem, situacijo…" autocomplete="off">
+    </label>
+    <button class="toolbtn" id="toggleAll">Razširi vse</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Matematika · 2025 / 2026 · 29 situacij</div>
+    <h1>Teorija za <span class="mk">učne situacije</span>, zbrana za učenje.</h1>
+    <p>Tukaj so rešena vsa teoretična vprašanja iz vseh 29 učnih situacij — definicije, lastnosti, formule in izpeljave. Računski primeri (»Primer:«) so izpuščeni. Klikni situacijo, da jo odpreš; uporabi iskalnik ali filtre po temah.</p>
+    <div class="statbar">
+      <div class="stat"><b>29</b><span>situacij</span></div>
+      <div class="stat"><b>80+</b><span>odgovorov</span></div>
+      <div class="stat"><b>35</b><span>tem</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <aside class="side">
+    <h3>Kazalo</h3>
+    <div class="nav-scroll">
+<a href="#s1" class="navlink"><span class="navnum">01</span><span class="navtitle">Jure je izkopal vodnjak v obliki valja z globino 12 m.</span></a>
+<a href="#s2" class="navlink"><span class="navnum">02</span><span class="navtitle">Nočitve na turistični kmetiji v 2- in 4-posteljnih apartmajih.</span></a>
+<a href="#s3" class="navlink"><span class="navnum">03</span><span class="navtitle">V trgovini kupimo jabolka in mandarine.</span></a>
+<a href="#s4" class="navlink"><span class="navnum">04</span><span class="navtitle">Kristalne strukture snovi — geometrijska telesa.</span></a>
+<a href="#s5" class="navlink"><span class="navnum">05</span><span class="navtitle">Jambor, visok 10 m, se prelomi na višini 4 m.</span></a>
+<a href="#s6" class="navlink"><span class="navnum">06</span><span class="navtitle">Drevo raste na neravni podlagi (kot s tlemi je manjši od \(90^\circ\)).</span></a>
+<a href="#s7" class="navlink"><span class="navnum">07</span><span class="navtitle">Zvočnik 200 W v ohišju 20×30×15 cm.</span></a>
+<a href="#s8" class="navlink"><span class="navnum">08</span><span class="navtitle">V drevoredu je nasajenih 80 dreves.</span></a>
+<a href="#s9" class="navlink"><span class="navnum">09</span><span class="navtitle">Vrt v obliki pravokotnika 26 m × 20 m.</span></a>
+<a href="#s10" class="navlink"><span class="navnum">10</span><span class="navtitle">Čokolada v škatli v obliki pravilne tristrane prizme (Toblerone).</span></a>
+<a href="#s11" class="navlink"><span class="navnum">11</span><span class="navtitle">Vnuka kupita šopka tulipanov in narcis.</span></a>
+<a href="#s12" class="navlink"><span class="navnum">12</span><span class="navtitle">Primož teden dni vsak dan teče.</span></a>
+<a href="#s13" class="navlink"><span class="navnum">13</span><span class="navtitle">Jure začne redno kolesariti.</span></a>
+<a href="#s14" class="navlink"><span class="navnum">14</span><span class="navtitle">Kanal s prečnim profilom enakokrakega trapeza (dolžina 50 m).</span></a>
+<a href="#s15" class="navlink"><span class="navnum">15</span><span class="navtitle">Zasaditev parcele 15 m × 20 m s sadikami.</span></a>
+<a href="#s16" class="navlink"><span class="navnum">16</span><span class="navtitle">Kolesar (15 km/h) in šofer (90 km/h).</span></a>
+<a href="#s17" class="navlink"><span class="navnum">17</span><span class="navtitle">Zemljišče v obliki trapeza ABCD (osnovnici 60 m in 40 m, razdalja 50 m).</span></a>
+<a href="#s18" class="navlink"><span class="navnum">18</span><span class="navtitle">Miha veže 5000 € na banki (4 % letno, obrestno obrestovanje).</span></a>
+<a href="#s19" class="navlink"><span class="navnum">19</span><span class="navtitle">Nadomestni upor vezja: \(	frac1{R_n}=	frac1{R_1}+	frac1{R_2}\).</span></a>
+<a href="#s20" class="navlink"><span class="navnum">20</span><span class="navtitle">Prometni znak v obliki enakostraničnega trikotnika.</span></a>
+<a href="#s21" class="navlink"><span class="navnum">21</span><span class="navtitle">Na motoristični dirki je tekmovalo 25 dirkačev.</span></a>
+<a href="#s22" class="navlink"><span class="navnum">22</span><span class="navtitle">Silos v obliki valja (2r = 15,6 m, v = 27,4 m).</span></a>
+<a href="#s23" class="navlink"><span class="navnum">23</span><span class="navtitle">Gasilec naredi curek vode: \(f(x)=-	frac32 x^2+5x+1\).</span></a>
+<a href="#s24" class="navlink"><span class="navnum">24</span><span class="navtitle">Geometer izmeri parcelo (trikotnik: 200 m, 70 m, kot 138°).</span></a>
+<a href="#s25" class="navlink"><span class="navnum">25</span><span class="navtitle">Cena storitve v servisu: 2 € sprejem + 6 €/uro popravilo.</span></a>
+<a href="#s26" class="navlink"><span class="navnum">26</span><span class="navtitle">Dve ponudbi za rojstnodnevno zabavo (fiksni + variabilni stroški).</span></a>
+<a href="#s27" class="navlink"><span class="navnum">27</span><span class="navtitle">Viličar: 62 l goriva, poraba 15 l/uro.</span></a>
+<a href="#s28" class="navlink"><span class="navnum">28</span><span class="navtitle">Družina na taborjenju — šotori različnih oblik.</span></a>
+<a href="#s29" class="navlink"><span class="navnum">29</span><span class="navtitle">Stadion Barcelone (98 700 gledalcev), igrišče 105 × 68 m.</span></a>
+    </div>
+  </aside>
+
+  <main>
+    <div class="filters">
+<button class="filter active" data-filter="all">Vse</button>
+<button class="filter" data-filter="Valj">Valj</button>
+<button class="filter" data-filter="Aritmetično zaporedje">Aritmetično zaporedje</button>
+<button class="filter" data-filter="Koordinatni sistem">Koordinatni sistem</button>
+<button class="filter" data-filter="Statistika">Statistika</button>
+<button class="filter" data-filter="Sistem enačb">Sistem enačb</button>
+<button class="filter" data-filter="Kombinatorika">Kombinatorika</button>
+<button class="filter" data-filter="Piramida">Piramida</button>
+<button class="filter" data-filter="Kvadratna funkcija">Kvadratna funkcija</button>
+<button class="filter" data-filter="Konstrukcije">Konstrukcije</button>
+<button class="filter" data-filter="Pravokotni trikotnik">Pravokotni trikotnik</button>
+<button class="filter" data-filter="Kotne funkcije">Kotne funkcije</button>
+<button class="filter" data-filter="Ulomki">Ulomki</button>
+<button class="filter" data-filter="Podobnost">Podobnost</button>
+<button class="filter" data-filter="Kosinusni izrek">Kosinusni izrek</button>
+<button class="filter" data-filter="Radian">Radian</button>
+<button class="filter" data-filter="Prizma">Prizma</button>
+<button class="filter" data-filter="Krog in krožnica">Krog in krožnica</button>
+<button class="filter" data-filter="Linearna funkcija">Linearna funkcija</button>
+<button class="filter" data-filter="Teorija števil">Teorija števil</button>
+<button class="filter" data-filter="Neenačbe">Neenačbe</button>
+<button class="filter" data-filter="Paralelogram">Paralelogram</button>
+<button class="filter" data-filter="Odstotki">Odstotki</button>
+<button class="filter" data-filter="Trapez">Trapez</button>
+<button class="filter" data-filter="Logaritem">Logaritem</button>
+<button class="filter" data-filter="Odvod">Odvod</button>
+<button class="filter" data-filter="Obrestni račun">Obrestni račun</button>
+<button class="filter" data-filter="Eksponentna funkcija">Eksponentna funkcija</button>
+<button class="filter" data-filter="Linearna enačba">Linearna enačba</button>
+<button class="filter" data-filter="Racionalna funkcija">Racionalna funkcija</button>
+<button class="filter" data-filter="Kvadratna enačba">Kvadratna enačba</button>
+<button class="filter" data-filter="Trikotnik">Trikotnik</button>
+<button class="filter" data-filter="Sorazmerje">Sorazmerje</button>
+<button class="filter" data-filter="Enotska krožnica">Enotska krožnica</button>
+<button class="filter" data-filter="Stožec">Stožec</button>
+<button class="filter" data-filter="Potence">Potence</button>
+    </div>
+
+    <article class="situacija" id="s1" data-search="jure je izkopal vodnjak v obliki valja z globino 12 m. valj aritmetično zaporedje koordinatni sistem narišite skico in mrežo pokončnega valja ter ga opišite. razlika med pokončnim in poševnim valjem? kaj je osni presek valja? kateri valj je enakostraničen? katero zaporedje je aritmetično? zapišite prvih 5 členov in 21. člen v splošnem zapisu. kaj je aritmetična sredina dveh števil? opišite pravokotni koordinatni sistem v ravnini. kaj velja za točke v prvem kvadrantu? izpeljite formulo za razdaljo med dvema točkama." data-tags="Valj|Aritmetično zaporedje|Koordinatni sistem">
+      <button class="head" aria-expanded="false">
+        <span class="num">01</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Jure je izkopal vodnjak v obliki valja z globino 12 m.</span>
+          <span class="tags"><span class="tag" data-tag="Valj">Valj</span><span class="tag" data-tag="Aritmetično zaporedje">Aritmetično zaporedje</span><span class="tag" data-tag="Koordinatni sistem">Koordinatni sistem</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Narišite skico in mrežo pokončnega valja ter ga opišite. Razlika med pokončnim in poševnim valjem? Kaj je osni presek valja? Kateri valj je enakostraničen?</span></div>
+          <div class="a"><p><b>Pokončni valj</b> je telo, ki ga omejujeta dva skladna kroga (osnovni ploskvi) v vzporednih ravninah in plašč. <b>Mrežo</b> sestavljata dva skladna kroga (osnovni ploskvi) in pravokotnik (plašč), katerega ena stranica je enaka obsegu osnovnega kroga \(2\pi r\), druga pa višini \(v\).</p>
+<ul>
+<li><b>Pokončni vs. poševni valj:</b> pri pokončnem valju je osnica (povezuje središči osnovnih ploskev) pravokotna na osnovni ploskvi (oklepa kot \(90^\circ\)), pri poševnem pa oklepa z njima kot, ki ni \(90^\circ\).</li>
+<li><b>Osni presek</b> je presek valja z ravnino skozi os. To je <span class="hl">pravokotnik s stranicama \(2r\) in \(v\)</span>, njegova ploščina je \(P_{os}=2r\cdot v\).</li>
+<li><b>Enakostranični valj</b> je valj, pri katerem je <span class="hl">višina enaka premeru osnovne ploskve</span>: \(v=2r\). Osni presek je tedaj kvadrat.</li>
+</ul></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Katero zaporedje je aritmetično? Zapišite prvih 5 členov in 21. člen v splošnem zapisu. Kaj je aritmetična sredina dveh števil?</span></div>
+          <div class="a"><p><b>Aritmetično zaporedje</b> je zaporedje, v katerem je razlika med vsakim členom in njegovim predhodnikom konstantna. To razliko \(d\) imenujemo <b>diferenca</b>: \(a_{n+1}-a_n=d\).</p>
+<p>Prvih pet členov: \(a_1,\; a_1+d,\; a_1+2d,\; a_1+3d,\; a_1+4d\).</p>
+<p>Splošni člen: <span class="hl">\(a_n=a_1+(n-1)\,d\)</span>, zato je 21. člen \(a_{21}=a_1+20d\).</p>
+<p><b>Aritmetična sredina</b> dveh števil \(a\) in \(b\) je njuno povprečje: \(A=\dfrac{a+b}{2}\).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Opišite pravokotni koordinatni sistem v ravnini. Kaj velja za točke v prvem kvadrantu? Izpeljite formulo za razdaljo med dvema točkama.</span></div>
+          <div class="a"><p><b>Pravokotni (kartezični) koordinatni sistem</b> v ravnini sestavljata dve pravokotni številski osi — vodoravna os \(x\) (abscisna) in navpična os \(y\) (ordinatna) — ki se sekata v izhodišču \(O\). Osi delita ravnino na štiri kvadrante. Vsaki točki priredimo urejen par koordinat \(T(x,y)\).</p>
+<p>Za točke v <b>prvem kvadrantu</b> velja: <span class="hl">obe koordinati sta pozitivni</span> (\(x>0\) in \(y>0\)).</p>
+<p><b>Izpeljava razdalje</b> med \(A(x_1,y_1)\) in \(B(x_2,y_2)\): če narišemo pravokotni trikotnik s katetama \(|x_2-x_1|\) in \(|y_2-y_1|\), je daljica \(AB\) njegova hipotenuza. Po Pitagorovem izreku:</p>
+\[ d(A,B)^2=(x_2-x_1)^2+(y_2-y_1)^2 \]
+\[ \boxed{\,d(A,B)=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\,} \]</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s2" data-search="nočitve na turistični kmetiji v 2- in 4-posteljnih apartmajih. statistika valj sistem enačb kako narišemo histogram, frekvenčni poligon in frekvenčni kolač? katere grafične prikaze še poznamo? narišite skico in mrežo pokončnega valja ter ga opišite. kaj je osni presek valja? kateri valj je enakostraničen? naštejte in opišite načine reševanja sistema dveh linearnih enačb z dvema neznankama. kaj je rešitev tega sistema?" data-tags="Statistika|Valj|Sistem enačb">
+      <button class="head" aria-expanded="false">
+        <span class="num">02</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Nočitve na turistični kmetiji v 2- in 4-posteljnih apartmajih.</span>
+          <span class="tags"><span class="tag" data-tag="Statistika">Statistika</span><span class="tag" data-tag="Valj">Valj</span><span class="tag" data-tag="Sistem enačb">Sistem enačb</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Kako narišemo histogram, frekvenčni poligon in frekvenčni kolač? Katere grafične prikaze še poznamo?</span></div>
+          <div class="a"><ul>
+<li><b>Histogram:</b> stolpčni graf, kjer širina stolpca predstavlja razred, višina pa frekvenco. Stolpci se med seboj <b>stikajo</b>.</li>
+<li><b>Frekvenčni poligon:</b> črtni graf, ki ga dobimo tako, da povežemo sredine zgornjih stranic stolpcev histograma.</li>
+<li><b>Frekvenčni kolač (strukturni krog):</b> prikaz deležev v krogu. Kot posameznega izseka izračunamo po formuli <span class="hl">\(\alpha=\dfrac{f}{N}\cdot 360^\circ\)</span>, kjer je \(f\) frekvenca in \(N\) skupno število podatkov.</li>
+<li><b>Drugi prikazi:</b> stolpčni diagram (z ločenimi stolpci), linijski diagram, piktogram (s slikami).</li>
+</ul></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Narišite skico in mrežo pokončnega valja ter ga opišite. Kaj je osni presek valja? Kateri valj je enakostraničen?</span></div>
+          <div class="a"><p>Valj omejujeta dva skladna kroga (osnovni ploskvi) in plašč; mreža = dva kroga \(+\) pravokotnik s stranicama \(2\pi r\) in \(v\).</p>
+<p><b>Osni presek</b> je <span class="hl">pravokotnik s stranicama \(2r\) in \(v\)</span>.</p>
+<p><b>Enakostranični valj:</b> valj, pri katerem je <span class="hl">višina enaka premeru</span> (\(v=2r\)) — osni presek je kvadrat.</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Naštejte in opišite načine reševanja sistema dveh linearnih enačb z dvema neznankama. Kaj je rešitev tega sistema?</span></div>
+          <div class="a"><ul>
+<li><b>Zamenjalni (substitucijski) način:</b> iz ene enačbe izrazimo neznanko in jo vstavimo v drugo.</li>
+<li><b>Način nasprotnih koeficientov (eliminacija):</b> enačbi pomnožimo tako, da se ob seštevanju ena neznanka izniči.</li>
+<li><b>Grafični način:</b> obe enačbi narišemo kot premici; presečišče je rešitev.</li>
+</ul>
+<p><b>Rešitev sistema</b> je <span class="hl">urejen par \((x,y)\)</span>, ki hkrati ustreza obema enačbama.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s3" data-search="v trgovini kupimo jabolka in mandarine. kombinatorika sistem enačb statistika s čim se ukvarja kombinatorika? razlika med permutacijami, variacijami in kombinacijami brez ponavljanja? pojasnite zapis \(n!\). naštejte in opišite načine reševanja sistema dveh linearnih enačb z dvema neznankama. kaj je rešitev tega sistema? kako izračunamo aritmetično sredino več števil? kaj nam pove? kako pri podatkih v frekvenčnih razredih?" data-tags="Kombinatorika|Sistem enačb|Statistika">
+      <button class="head" aria-expanded="false">
+        <span class="num">03</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">V trgovini kupimo jabolka in mandarine.</span>
+          <span class="tags"><span class="tag" data-tag="Kombinatorika">Kombinatorika</span><span class="tag" data-tag="Sistem enačb">Sistem enačb</span><span class="tag" data-tag="Statistika">Statistika</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">S čim se ukvarja kombinatorika? Razlika med permutacijami, variacijami in kombinacijami brez ponavljanja? Pojasnite zapis \(n!\).</span></div>
+          <div class="a"><p><b>Kombinatorika</b> se ukvarja s preštevanjem množic — koliko je možnih razporeditev ali izborov elementov.</p>
+<ul>
+<li><b>Permutacije</b> brez ponavljanja: razvrstitve <i>vseh</i> \(n\) elementov v vrsto. Število: \(P_n=n!\). (Pomemben je vrstni red.)</li>
+<li><b>Variacije</b> brez ponavljanja: izberemo \(r\) elementov izmed \(n\) in jih razvrstimo — <span class="key">vrstni red je pomemben</span>: \(V_n^r=\dfrac{n!}{(n-r)!}\).</li>
+<li><b>Kombinacije</b> brez ponavljanja: izberemo \(r\) elementov izmed \(n\), <span class="key">vrstni red ni pomemben</span>: \(C_n^r=\dbinom{n}{r}=\dfrac{n!}{r!\,(n-r)!}\).</li>
+</ul>
+<p><b>\(n\) fakulteta</b> je produkt vseh naravnih števil od 1 do \(n\): <span class="hl">\(n!=1\cdot 2\cdot 3\cdots n\)</span>, pri čemer je dogovorno \(0!=1\).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Naštejte in opišite načine reševanja sistema dveh linearnih enačb z dvema neznankama. Kaj je rešitev tega sistema?</span></div>
+          <div class="a"><p>Načini: <b>zamenjalni (substitucijski)</b>, <b>nasprotnih koeficientov (eliminacija)</b> in <b>grafični</b>. Rešitev sistema je <span class="hl">urejen par \((x,y)\)</span>, ki ustreza obema enačbama hkrati (presečišče premic).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Kako izračunamo aritmetično sredino več števil? Kaj nam pove? Kako pri podatkih v frekvenčnih razredih?</span></div>
+          <div class="a"><p><b>Aritmetična sredina</b> (povprečje) je vsota vseh podatkov, deljena z njihovim številom:</p>
+\[ \bar{x}=\frac{x_1+x_2+\cdots+x_n}{n} \]
+<p>Pove nam <b>tipično, povprečno vrednost</b> podatkov.</p>
+<p>Pri podatkih, urejenih v <b>frekvenčnih razredih</b>, vsako vrednost (oz. sredino razreda \(x_i\)) pomnožimo z njeno frekvenco \(f_i\):</p>
+\[ \bar{x}=\frac{\sum x_i f_i}{\sum f_i} \]</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s4" data-search="kristalne strukture snovi — geometrijska telesa. piramida kvadratna funkcija konstrukcije narišite skico in mrežo pokončne piramide in jo opišite. katera piramida je pokončna, pravilna, enakoroba? iz česa je sestavljen plašč? formuli za \(p\) in \(v\) pravilne 4-strane piramide. kako imenujemo graf kvadratne funkcije? pomen vodilnega koeficienta, konstantnega člena in diskriminante. katere oblike enačbe kvadratne funkcije poznamo? opišite pojme daljica, kot, simetrala daljice in simetrala kota. kako konstruiramo središče trikotniku očrtane krožnice?" data-tags="Piramida|Kvadratna funkcija|Konstrukcije">
+      <button class="head" aria-expanded="false">
+        <span class="num">04</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Kristalne strukture snovi — geometrijska telesa.</span>
+          <span class="tags"><span class="tag" data-tag="Piramida">Piramida</span><span class="tag" data-tag="Kvadratna funkcija">Kvadratna funkcija</span><span class="tag" data-tag="Konstrukcije">Konstrukcije</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Narišite skico in mrežo pokončne piramide in jo opišite. Katera piramida je pokončna, pravilna, enakoroba? Iz česa je sestavljen plašč? Formuli za \(P\) in \(V\) pravilne 4-strane piramide.</span></div>
+          <div class="a"><p><b>Piramido</b> omejujeta osnovna ploskev (večkotnik) in plašč iz stranskih ploskev, ki se stikajo v vrhu.</p>
+<ul>
+<li><b>Pokončna piramida:</b> vrh leži natanko nad središčem (težiščem) osnovne ploskve.</li>
+<li><b>Pravilna piramida:</b> pokončna piramida, katere osnovna ploskev je <b>pravilni večkotnik</b>.</li>
+<li><b>Enakoroba piramida:</b> stranski rob je enak osnovnemu robu (\(s=a\)).</li>
+</ul>
+<p><b>Plašč</b> pravilne piramide sestavljajo skladni <span class="hl">enakokraki trikotniki</span> (toliko, kolikor stranic ima osnovna ploskev).</p>
+<p>Pravilna 4-strana piramida (osnovni rob \(a\), višina \(v\), višina stranske ploskve \(v_s\)):</p>
+\[ P=a^2+2a\,v_s \qquad V=\frac{1}{3}\,a^2\,v \]</div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Kako imenujemo graf kvadratne funkcije? Pomen vodilnega koeficienta, konstantnega člena in diskriminante. Katere oblike enačbe kvadratne funkcije poznamo?</span></div>
+          <div class="a"><p>Graf kvadratne funkcije \(f(x)=ax^2+bx+c\) je <span class="hl">parabola</span>.</p>
+<ul>
+<li><b>Vodilni koeficient \(a\):</b> če je \(a>0\), je parabola odprta navzgor (teme = minimum); če \(a<0\), navzdol (teme = maksimum). Večji \(|a|\) pomeni ožjo parabolo.</li>
+<li><b>Konstantni člen \(c\):</b> vrednost funkcije pri \(x=0\) — <b>presečišče z osjo \(y\)</b>: točka \((0,c)\).</li>
+<li><b>Diskriminanta \(D=b^2-4ac\):</b> \(D>0\) → dve ničli (dve presečišči z osjo \(x\)); \(D=0\) → ena (dvojna) ničla (parabola se dotakne osi \(x\)); \(D<0\) → ni realnih ničel.</li>
+</ul>
+<p>Oblike: <b>splošna</b> \(y=ax^2+bx+c\), <b>temenska</b> \(y=a(x-p)^2+q\) (teme \((p,q)\)), <b>ničelna</b> \(y=a(x-x_1)(x-x_2)\).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Opišite pojme daljica, kot, simetrala daljice in simetrala kota. Kako konstruiramo središče trikotniku očrtane krožnice?</span></div>
+          <div class="a"><ul>
+<li><b>Daljica</b> je del premice med dvema krajiščema.</li>
+<li><b>Kot</b> je geometrijski lik, ki ga tvorita dva poltraka (kraka) s skupnim izhodiščem (vrhom).</li>
+<li><b>Simetrala daljice</b> je premica, ki je pravokotna na daljico in poteka skozi njeno razpolovišče; vse njene točke so enako oddaljene od obeh krajišč.</li>
+<li><b>Simetrala kota</b> je poltrak iz vrha kota, ki kot razpolovi; njene točke so enako oddaljene od obeh krakov.</li>
+</ul>
+<p><b>Središče očrtane krožnice</b> dobimo kot <span class="hl">presečišče simetral stranic trikotnika</span> — je enako oddaljeno od vseh treh oglišč.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s5" data-search="jambor, visok 10 m, se prelomi na višini 4 m. pravokotni trikotnik kotne funkcije ulomki narišite skico in poimenujte geometrijski lik. zapišite pitagorov, višinski in evklidov izrek. kako izračunamo ploščino trikotnika? definirajte kotne funkcije v pravokotnem trikotniku (kateti \(a,b\), hipotenuza \(c\)). opišite enotsko krožnico in definirajte kotne funkcije v njej. kaj je ulomek? kdaj sta dva ulomka enaka? pri kakšnem imenovalcu ulomek ni definiran? opišite računske operacije z ulomki." data-tags="Pravokotni trikotnik|Kotne funkcije|Ulomki">
+      <button class="head" aria-expanded="false">
+        <span class="num">05</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Jambor, visok 10 m, se prelomi na višini 4 m.</span>
+          <span class="tags"><span class="tag" data-tag="Pravokotni trikotnik">Pravokotni trikotnik</span><span class="tag" data-tag="Kotne funkcije">Kotne funkcije</span><span class="tag" data-tag="Ulomki">Ulomki</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Narišite skico in poimenujte geometrijski lik. Zapišite Pitagorov, višinski in Evklidov izrek. Kako izračunamo ploščino trikotnika?</span></div>
+          <div class="a"><p>Nastane <b>pravokotni trikotnik</b> (tla, pokončni del jambora in odlomljeni del kot hipotenuza).</p>
+<ul>
+<li><b>Pitagorov izrek:</b> v pravokotnem trikotniku je vsota kvadratov katet enaka kvadratu hipotenuze: \(a^2+b^2=c^2\).</li>
+<li><b>Višinski izrek:</b> kvadrat višine na hipotenuzo je enak produktu obeh projekcij katet: \(v_c^{\,2}=p\cdot q\).</li>
+<li><b>Evklidov izrek:</b> kvadrat katete je enak produktu hipotenuze in projekcije te katete: \(a^2=c\cdot p,\quad b^2=c\cdot q\).</li>
+</ul>
+<p><b>Ploščina:</b> \(S=\dfrac{a\cdot v_a}{2}\); pri pravokotnem trikotniku sta kateti hkrati osnovnica in višina, zato \(S=\dfrac{a\cdot b}{2}\).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Definirajte kotne funkcije v pravokotnem trikotniku (kateti \(a,b\), hipotenuza \(c\)). Opišite enotsko krožnico in definirajte kotne funkcije v njej.</span></div>
+          <div class="a"><p>Za ostri kot \(\alpha\) v pravokotnem trikotniku:</p>
+\[ \sin\alpha=\frac{\text{nasprotna kateta}}{\text{hipotenuza}},\quad \cos\alpha=\frac{\text{priležna kateta}}{\text{hipotenuza}},\quad \tan\alpha=\frac{\text{nasprotna}}{\text{priležna}},\quad \cot\alpha=\frac{\text{priležna}}{\text{nasprotna}} \]
+<p><b>Enotska krožnica</b> je krožnica s središčem v izhodišču in polmerom \(r=1\). Če je \(T\) presečišče krožnice s krakom kota \(\alpha\), je <span class="hl">\(T(\cos\alpha,\ \sin\alpha)\)</span> — abscisa točke je \(\cos\alpha\), ordinata pa \(\sin\alpha\); \(\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}\).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Kaj je ulomek? Kdaj sta dva ulomka enaka? Pri kakšnem imenovalcu ulomek ni definiran? Opišite računske operacije z ulomki.</span></div>
+          <div class="a"><p><b>Ulomek</b> \(\dfrac{a}{b}\) je zapis za deljenje: \(a\) je števec, \(b\) imenovalec. Ulomek <span class="hl">ni definiran, če je imenovalec \(b=0\)</span>.</p>
+<p>Dva ulomka sta <b>enaka</b>, če velja \(\dfrac{a}{b}=\dfrac{c}{d}\iff a\cdot d=b\cdot c\) (ali ko ju okrajšamo na isti ulomek).</p>
+<ul>
+<li><b>Seštevanje/odštevanje:</b> ulomka razširimo na skupni imenovalec, nato seštejemo/odštejemo števca.</li>
+<li><b>Množenje:</b> \(\dfrac{a}{b}\cdot\dfrac{c}{d}=\dfrac{ac}{bd}\).</li>
+<li><b>Deljenje:</b> množimo z obratno vrednostjo: \(\dfrac{a}{b}:\dfrac{c}{d}=\dfrac{a}{b}\cdot\dfrac{d}{c}\).</li>
+</ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s6" data-search="drevo raste na neravni podlagi (kot s tlemi je manjši od \(90^\circ\)). podobnost kosinusni izrek radian katera trikotnika sta podobna? kaj velja za stranice in obsege podobnih trikotnikov in kaj za njihove ploščine? v katerem liku je definiran kosinusni izrek? kaj lahko izračunamo in kateri podatki so potrebni? definirajte radian. zapišite zvezo med radiani in kotnimi stopinjami." data-tags="Podobnost|Kosinusni izrek|Radian">
+      <button class="head" aria-expanded="false">
+        <span class="num">06</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Drevo raste na neravni podlagi (kot s tlemi je manjši od \(90^\circ\)).</span>
+          <span class="tags"><span class="tag" data-tag="Podobnost">Podobnost</span><span class="tag" data-tag="Kosinusni izrek">Kosinusni izrek</span><span class="tag" data-tag="Radian">Radian</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Katera trikotnika sta podobna? Kaj velja za stranice in obsege podobnih trikotnikov in kaj za njihove ploščine?</span></div>
+          <div class="a"><p>Trikotnika sta <b>podobna</b>, če se ujemata v vseh treh kotih (oz. po enem od izrekov o podobnosti). Tedaj so si ustrezne stranice v stalnem razmerju — <b>koeficientu podobnosti \(k\)</b>.</p>
+<ul>
+<li><b>Stranice:</b> ustrezne stranice so v razmerju \(k\): \(\dfrac{a'}{a}=\dfrac{b'}{b}=\dfrac{c'}{c}=k\).</li>
+<li><b>Obsega:</b> sta v razmerju \(k\) (kot stranice).</li>
+<li><b>Ploščini:</b> sta v razmerju <span class="hl">\(k^2\)</span>.</li>
+</ul></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">V katerem liku je definiran kosinusni izrek? Kaj lahko izračunamo in kateri podatki so potrebni?</span></div>
+          <div class="a"><p>Kosinusni izrek velja v <b>poljubnem trikotniku</b>:</p>
+\[ c^2=a^2+b^2-2ab\cos\gamma \]
+<p>Uporabljamo ga, ko poznamo:</p>
+<ul>
+<li><b>dve stranici in vmesni kot</b> → izračunamo tretjo stranico;</li>
+<li><b>vse tri stranice</b> → izračunamo poljuben kot.</li>
+</ul></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Definirajte radian. Zapišite zvezo med radiani in kotnimi stopinjami.</span></div>
+          <div class="a"><p><b>Radian</b> je središčni kot, ki mu na krožnici pripada krožni lok, dolg kot polmer (\(l=r\)).</p>
+<p>Polni kot je \(2\pi\) rad \(=360^\circ\), iztegnjeni kot \(\pi\) rad \(=180^\circ\). Zveza:</p>
+\[ \alpha_{\text{rad}}=\alpha_{\circ}\cdot\frac{\pi}{180^\circ},\qquad \alpha_{\circ}=\alpha_{\text{rad}}\cdot\frac{180^\circ}{\pi} \]
+<p><b>Pretvorbe (tabela):</b> \(60^\circ=\dfrac{\pi}{3}\), \(45^\circ=\dfrac{\pi}{4}\), \(180^\circ=\pi\), \(30^\circ=\dfrac{\pi}{6}\), \(75^\circ=\dfrac{5\pi}{12}\).</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s7" data-search="zvočnik 200 w v ohišju 20×30×15 cm. prizma krog in krožnica linearna funkcija narišite skico in mrežo pokončne prizme in jo opišite. katera prizma je pravilna? katera je enakoroba in kako jo imenujemo? formuli za \(p\) in \(v\) pravilne 4-strane prizme. geometrijski definiciji kroga in krožnice. v katero številsko množico uvrščamo \(\pi\)? razložite: polmer, premer, tetiva, tangenta, krožni lok, središčni in obodni kot. kako imenujemo graf linearne funkcije? pomen konstant \(k\) in \(n\). katere oblike enačbe premice poznamo?" data-tags="Prizma|Krog in krožnica|Linearna funkcija">
+      <button class="head" aria-expanded="false">
+        <span class="num">07</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Zvočnik 200 W v ohišju 20×30×15 cm.</span>
+          <span class="tags"><span class="tag" data-tag="Prizma">Prizma</span><span class="tag" data-tag="Krog in krožnica">Krog in krožnica</span><span class="tag" data-tag="Linearna funkcija">Linearna funkcija</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Narišite skico in mrežo pokončne prizme in jo opišite. Katera prizma je pravilna? Katera je enakoroba in kako jo imenujemo? Formuli za \(P\) in \(V\) pravilne 4-strane prizme.</span></div>
+          <div class="a"><p><b>Prizmo</b> omejujeta dve skladni in vzporedni osnovni ploskvi (večkotnika) ter plašč iz paralelogramov. Pri <b>pokončni prizmi</b> so stranske ploskve pravokotniki, stranski robovi pa pravokotni na osnovni ploskvi. Mreža = dve osnovni ploskvi \(+\) plašč iz pravokotnikov.</p>
+<ul>
+<li><b>Pravilna prizma:</b> pokončna prizma, katere osnovna ploskev je pravilni večkotnik.</li>
+<li><b>Enakoroba prizma:</b> osnovni rob je enak višini (\(a=v\)). Enakoroba 4-strana prizma je <span class="hl">kocka</span>.</li>
+</ul>
+<p>Pravilna 4-strana prizma (osnovni rob \(a\), višina \(v\)):</p>
+\[ P=2a^2+4a v \qquad V=a^2 v \]</div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Geometrijski definiciji kroga in krožnice. V katero številsko množico uvrščamo \(\pi\)? Razložite: polmer, premer, tetiva, tangenta, krožni lok, središčni in obodni kot.</span></div>
+          <div class="a"><ul>
+<li><b>Krožnica</b> je množica vseh točk v ravnini, ki so enako oddaljene (za polmer \(r\)) od dane točke — središča.</li>
+<li><b>Krog</b> je krožnica skupaj z notranjostjo (vse točke z razdaljo \(\le r\)).</li>
+<li><b>\(\pi\)</b> je <span class="hl">iracionalno (in s tem realno) število</span> \(\pi\approx 3{,}14159\).</li>
+<li><b>Polmer (radij):</b> daljica od središča do krožnice. <b>Premer:</b> tetiva skozi središče, \(d=2r\). <b>Tetiva:</b> daljica med dvema točkama krožnice. <b>Tangenta:</b> premica, ki se krožnice dotika v eni točki. <b>Krožni lok:</b> del krožnice. <b>Središčni kot:</b> kot z vrhom v središču. <b>Obodni kot:</b> kot z vrhom na krožnici; nad istim lokom je obodni kot pol središčnega.</li>
+</ul></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Kako imenujemo graf linearne funkcije? Pomen konstant \(k\) in \(n\). Katere oblike enačbe premice poznamo?</span></div>
+          <div class="a"><p>Graf linearne funkcije \(f(x)=kx+n\) je <span class="hl">premica</span>.</p>
+<ul>
+<li><b>\(k\) (smerni/naklonski koeficient):</b> določa naklon premice (\(k>0\) narašča, \(k<0\) pada, \(k=0\) vodoravna); \(k=\tan\varphi\).</li>
+<li><b>\(n\) (začetna vrednost):</b> ordinata presečišča z osjo \(y\) — točka \((0,n)\).</li>
+</ul>
+<p>Oblike enačbe premice: <b>eksplicitna</b> \(y=kx+n\), <b>implicitna</b> \(ax+by+c=0\), <b>odsekovna</b> \(\dfrac{x}{m}+\dfrac{y}{n}=1\).</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s8" data-search="v drevoredu je nasajenih 80 dreves. teorija števil neenačbe statistika definirajte največji skupni delitelj in najmanjši skupni večkratnik. kako ju izračunamo? kateri števili sta si tuji? katera so praštevila in katera sestavljena? na primerih razložite, kako rešujemo linearno neenačbo z eno neznanko. razložite, kako narišemo histogram, frekvenčni poligon in frekvenčni kolač." data-tags="Teorija števil|Neenačbe|Statistika">
+      <button class="head" aria-expanded="false">
+        <span class="num">08</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">V drevoredu je nasajenih 80 dreves.</span>
+          <span class="tags"><span class="tag" data-tag="Teorija števil">Teorija števil</span><span class="tag" data-tag="Neenačbe">Neenačbe</span><span class="tag" data-tag="Statistika">Statistika</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Definirajte največji skupni delitelj in najmanjši skupni večkratnik. Kako ju izračunamo? Kateri števili sta si tuji? Katera so praštevila in katera sestavljena?</span></div>
+          <div class="a"><ul>
+<li><b>Največji skupni delitelj \(D(a,b)\):</b> največje naravno število, ki deli tako \(a\) kot \(b\).</li>
+<li><b>Najmanjši skupni večkratnik \(v(a,b)\):</b> najmanjše naravno število, ki je večkratnik tako \(a\) kot \(b\).</li>
+</ul>
+<p>Izračunamo ju z <b>razcepom na prafaktorje</b>: NSD = produkt skupnih faktorjev z najmanjšimi eksponenti; nsv = produkt vseh faktorjev z največjimi eksponenti. Velja \(D(a,b)\cdot v(a,b)=a\cdot b\).</p>
+<p><b>Tuji števili</b> sta tisti, katerih NSD je 1 (\(D(a,b)=1\)). <b>Praštevilo</b> ima natanko dva delitelja (1 in samega sebe), npr. 2, 3, 5, 7. <b>Sestavljeno število</b> ima več kot dva delitelja.</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Na primerih razložite, kako rešujemo linearno neenačbo z eno neznanko.</span></div>
+          <div class="a"><p>Linearno neenačbo rešujemo podobno kot enačbo — z ekvivalentnimi pretvorbami (prištevanje/odštevanje istega člena, množenje/deljenje z neničelnim številom). <b>Ključno pravilo:</b> ob <span class="hl">množenju ali deljenju z negativnim številom se neenačaj obrne</span>.</p>
+<p>Rešitev je interval (množica vseh \(x\), ki ustrezajo). Primer: \(-2x>6 \Rightarrow x<-3\) (znak se obrne).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Razložite, kako narišemo histogram, frekvenčni poligon in frekvenčni kolač.</span></div>
+          <div class="a"><p><b>Histogram</b> — stikajoči stolpci (širina = razred, višina = frekvenca). <b>Frekvenčni poligon</b> — povežemo sredine zgornjih stranic stolpcev. <b>Frekvenčni kolač</b> — deleži v krogu, kot izseka \(\alpha=\dfrac{f}{N}\cdot 360^\circ\).</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s9" data-search="vrt v obliki pravokotnika 26 m × 20 m. paralelogram aritmetično zaporedje koordinatni sistem definirajte paralelogram in opišite njegove lastnosti (notranji koti, višina, diagonala). naštejte posebne primere in opišite enega. katero zaporedje je aritmetično? čemu je enak vsak člen (razen prvega) glede na sosednja? skicirajte grafe pri \(d=0,\ d>0,\ d<0\). opišite pravokotni koordinatni sistem. kaj velja za točke v prvem kvadrantu? izpeljite formulo za razdaljo med točkama." data-tags="Paralelogram|Aritmetično zaporedje|Koordinatni sistem">
+      <button class="head" aria-expanded="false">
+        <span class="num">09</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Vrt v obliki pravokotnika 26 m × 20 m.</span>
+          <span class="tags"><span class="tag" data-tag="Paralelogram">Paralelogram</span><span class="tag" data-tag="Aritmetično zaporedje">Aritmetično zaporedje</span><span class="tag" data-tag="Koordinatni sistem">Koordinatni sistem</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Definirajte paralelogram in opišite njegove lastnosti (notranji koti, višina, diagonala). Naštejte posebne primere in opišite enega.</span></div>
+          <div class="a"><p><b>Paralelogram</b> je štirikotnik z dvema paroma vzporednih stranic.</p>
+<ul>
+<li>Nasprotni stranici sta enako dolgi in vzporedni; nasprotna kota sta enaka.</li>
+<li>Sosednja kota sta suplementarna (vsota \(180^\circ\)); vsota vseh notranjih kotov je \(360^\circ\).</li>
+<li><b>Diagonali</b> se razpolavljata (sekata v razpolovišču).</li>
+<li><b>Višina</b> je razdalja med nosilkama nasprotnih stranic.</li>
+</ul>
+<p>Posebni primeri: <b>pravokotnik</b>, <b>kvadrat</b>, <b>romb</b>. <i>Romb</i> je paralelogram z vsemi stranicami enako dolgimi; njegovi diagonali sta pravokotni in razpolavljata kote.</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Katero zaporedje je aritmetično? Čemu je enak vsak člen (razen prvega) glede na sosednja? Skicirajte grafe pri \(d=0,\ d>0,\ d<0\).</span></div>
+          <div class="a"><p>Aritmetično zaporedje ima konstantno diferenco \(d=a_{n+1}-a_n\). Vsak člen (razen prvega) je <span class="hl">aritmetična sredina svojih sosedov</span>:</p>
+\[ a_n=\frac{a_{n-1}+a_{n+1}}{2} \]
+<p>Graf so <b>točke na premici</b>: pri \(d>0\) naraščajo, pri \(d<0\) padajo, pri \(d=0\) ležijo vodoravno (zaporedje je konstantno).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Opišite pravokotni koordinatni sistem. Kaj velja za točke v prvem kvadrantu? Izpeljite formulo za razdaljo med točkama.</span></div>
+          <div class="a"><p>Dve pravokotni osi (\(x\), \(y\)) s presečiščem v izhodišču. V <b>prvem kvadrantu</b> sta obe koordinati pozitivni (\(x>0,\ y>0\)). Razdalja (po Pitagori):</p>
+\[ d(A,B)=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2} \]</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s10" data-search="čokolada v škatli v obliki pravilne tristrane prizme (toblerone). sistem enačb prizma aritmetično zaporedje zapišite sistem dveh linearnih enačb z dvema neznankama. kako ga rešujemo? kaj je rešitev? opišite pokončno tristrano prizmo. formuli za \(p\) in \(v\) (osnovna ploskev pravokotni trikotnik). katera prizma je pravilna? katera enakoroba? posebni primeri. katero zaporedje je aritmetično? čemu je enak vsak člen glede na sosednja? skicirajte grafe pri različnih \(d\)." data-tags="Sistem enačb|Prizma|Aritmetično zaporedje">
+      <button class="head" aria-expanded="false">
+        <span class="num">10</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Čokolada v škatli v obliki pravilne tristrane prizme (Toblerone).</span>
+          <span class="tags"><span class="tag" data-tag="Sistem enačb">Sistem enačb</span><span class="tag" data-tag="Prizma">Prizma</span><span class="tag" data-tag="Aritmetično zaporedje">Aritmetično zaporedje</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Zapišite sistem dveh linearnih enačb z dvema neznankama. Kako ga rešujemo? Kaj je rešitev?</span></div>
+          <div class="a"><p>Splošna oblika: \(\begin{cases}a_1x+b_1y=c_1\\ a_2x+b_2y=c_2\end{cases}\)</p>
+<p>Rešujemo z <b>zamenjalnim</b>, <b>nasprotnih koeficientov</b> ali <b>grafičnim</b> načinom. Rešitev je <span class="hl">urejen par \((x,y)\)</span>, ki ustreza obema enačbama.</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Opišite pokončno tristrano prizmo. Formuli za \(P\) in \(V\) (osnovna ploskev pravokotni trikotnik). Katera prizma je pravilna? Katera enakoroba? Posebni primeri.</span></div>
+          <div class="a"><p>Pokončna tristrana prizma ima dve skladni trikotni osnovni ploskvi in tri pravokotne stranske ploskve.</p>
+\[ P=2S_{\text{osn}}+O_{\text{osn}}\cdot v \qquad V=S_{\text{osn}}\cdot v \]
+<p>Za pravokotni trikotnik s katetama \(a,b\): \(S_{\text{osn}}=\dfrac{ab}{2}\), obseg \(O=a+b+c\) (kjer \(c=\sqrt{a^2+b^2}\)).</p>
+<p><b>Pravilna prizma</b> ima za osnovno ploskev pravilni večkotnik (pri tristrani: enakostranični trikotnik). <b>Enakoroba</b>: osnovni rob \(=\) višina. Posebni primeri prizem: kvader, kocka.</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Katero zaporedje je aritmetično? Čemu je enak vsak člen glede na sosednja? Skicirajte grafe pri različnih \(d\).</span></div>
+          <div class="a"><p>Konstantna diferenca \(d=a_{n+1}-a_n\); vsak člen (razen prvega) je aritmetična sredina sosedov \(a_n=\dfrac{a_{n-1}+a_{n+1}}{2}\). Graf: točke na premici — narašča (\(d>0\)), pada (\(d<0\)), vodoravno (\(d=0\)).</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s11" data-search="vnuka kupita šopka tulipanov in narcis. sistem enačb odstotki prizma opišite sistem dveh linearnih enačb z dvema neznankama. razložite geometrijski pomen. kako ga rešujemo? kaj je procent? zveza med procentom, deležem in celoto? kako desetiški ulomek zapišemo z decimalnim številom? kako zaokrožujemo decimalna števila? opišite pokončno tristrano prizmo. formuli za \(p\) in \(v\). katera je pravilna? katera enakoroba? posebni primeri." data-tags="Sistem enačb|Odstotki|Prizma">
+      <button class="head" aria-expanded="false">
+        <span class="num">11</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Vnuka kupita šopka tulipanov in narcis.</span>
+          <span class="tags"><span class="tag" data-tag="Sistem enačb">Sistem enačb</span><span class="tag" data-tag="Odstotki">Odstotki</span><span class="tag" data-tag="Prizma">Prizma</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Opišite sistem dveh linearnih enačb z dvema neznankama. Razložite geometrijski pomen. Kako ga rešujemo?</span></div>
+          <div class="a"><p>Sistem sta dve linearni enačbi z neznankama \(x,y\). <b>Geometrijsko</b> vsaka enačba predstavlja <span class="hl">premico</span>; rešitev sistema je njuno <b>presečišče</b>. Možnosti: ena rešitev (premici se sekata), nobena (vzporedni), neskončno (sovpadata). Rešujemo z zamenjalnim, eliminacijskim ali grafičnim načinom.</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Kaj je procent? Zveza med procentom, deležem in celoto? Kako desetiški ulomek zapišemo z decimalnim številom? Kako zaokrožujemo decimalna števila?</span></div>
+          <div class="a"><p><b>Procent (odstotek)</b> je stotinka celote: \(1\%=\dfrac{1}{100}=0{,}01\).</p>
+<p>Zveza: <span class="hl">delež \(=\dfrac{\text{del}}{\text{celota}}\)</span>, procent \(=\) delež \(\cdot 100\%\). Torej: \(\text{del}=\text{celota}\cdot\dfrac{p}{100}\).</p>
+<p><b>Desetiški ulomek</b> (imenovalec 10, 100, …) zapišemo z decimalno vejico glede na število ničel v imenovalcu, npr. \(\dfrac{37}{100}=0{,}37\).</p>
+<p><b>Zaokroževanje:</b> če je prva odvržena števka \(\ge 5\), zadnjo ohranjeno povečamo za 1, sicer jo pustimo.</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Opišite pokončno tristrano prizmo. Formuli za \(P\) in \(V\). Katera je pravilna? Katera enakoroba? Posebni primeri.</span></div>
+          <div class="a"><p>Glej tudi 10. situacijo. \(P=2S_{\text{osn}}+O_{\text{osn}}\cdot v\), \(V=S_{\text{osn}}\cdot v\). Pravilna tristrana prizma ima za osnovno ploskev enakostranični trikotnik (\(S=\dfrac{a^2\sqrt3}{4}\)); enakoroba ima \(a=v\). Posebni primeri prizem: kvader, kocka.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s12" data-search="primož teden dni vsak dan teče. aritmetično zaporedje statistika odstotki katero zaporedje je aritmetično? čemu je enak vsak člen glede na sosednja? skicirajte grafe pri različnih \(d\). definirajte aritmetično sredino (povprečje). na katere načine lahko grafično prikažemo podatke (izberite tri)? kaj je odstotek? kaj je promil? zveza med procentom, deležem in celoto? razložite povečanje/zmanjšanje za \(p\%\)." data-tags="Aritmetično zaporedje|Statistika|Odstotki">
+      <button class="head" aria-expanded="false">
+        <span class="num">12</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Primož teden dni vsak dan teče.</span>
+          <span class="tags"><span class="tag" data-tag="Aritmetično zaporedje">Aritmetično zaporedje</span><span class="tag" data-tag="Statistika">Statistika</span><span class="tag" data-tag="Odstotki">Odstotki</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Katero zaporedje je aritmetično? Čemu je enak vsak člen glede na sosednja? Skicirajte grafe pri različnih \(d\).</span></div>
+          <div class="a"><p>Aritmetično zaporedje ima konstantno diferenco \(d\); vsak člen (razen prvega) je aritmetična sredina sosedov: \(a_n=\dfrac{a_{n-1}+a_{n+1}}{2}\). Graf: točke na premici (narašča pri \(d>0\), pada pri \(d<0\), konstanten pri \(d=0\)).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Definirajte aritmetično sredino (povprečje). Na katere načine lahko grafično prikažemo podatke (izberite tri)?</span></div>
+          <div class="a"><p><b>Aritmetična sredina</b> je vsota podatkov, deljena z njihovim številom: \(\bar{x}=\dfrac{x_1+\cdots+x_n}{n}\).</p>
+<p>Trije načini grafičnega prikaza: <span class="hl">histogram, stolpčni diagram in frekvenčni (strukturni) kolač</span> (možni tudi: frekvenčni poligon, linijski diagram, piktogram).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Kaj je odstotek? Kaj je promil? Zveza med procentom, deležem in celoto? Razložite povečanje/zmanjšanje za \(p\%\).</span></div>
+          <div class="a"><p><b>Odstotek</b> \(=\dfrac{1}{100}\), <b>promil</b> \(\permil=\dfrac{1}{1000}\). Delež \(=\dfrac{\text{del}}{\text{celota}}\), procent \(=\) delež \(\cdot100\%\).</p>
+<p><b>Povečanje za \(p\%\):</b> nova vrednost \(=\) stara \(\cdot\left(1+\dfrac{p}{100}\right)\). <b>Zmanjšanje za \(p\%\):</b> stara \(\cdot\left(1-\dfrac{p}{100}\right)\).</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s13" data-search="jure začne redno kolesariti. odstotki kotne funkcije aritmetično zaporedje kaj je odstotek? kaj je promil? zveza procent–delež–celota? razložite povečanje/zmanjšanje za \(p\%\). definirajte kotne funkcije v pravokotnem trikotniku. dopolnite tabelo natančnih vrednosti za \(30^\circ, 45^\circ, 180^\circ, 210^\circ\) (\(\sin\) in \(	an\)). katero zaporedje je aritmetično? čemu je enak vsak člen glede na sosednja? skicirajte grafe pri različnih \(d\)." data-tags="Odstotki|Kotne funkcije|Aritmetično zaporedje">
+      <button class="head" aria-expanded="false">
+        <span class="num">13</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Jure začne redno kolesariti.</span>
+          <span class="tags"><span class="tag" data-tag="Odstotki">Odstotki</span><span class="tag" data-tag="Kotne funkcije">Kotne funkcije</span><span class="tag" data-tag="Aritmetično zaporedje">Aritmetično zaporedje</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Kaj je odstotek? Kaj je promil? Zveza procent–delež–celota? Razložite povečanje/zmanjšanje za \(p\%\).</span></div>
+          <div class="a"><p>Odstotek \(=\dfrac{1}{100}\), promil \(\permil=\dfrac{1}{1000}\). Delež \(=\dfrac{\text{del}}{\text{celota}}\). Povečanje: \(\cdot(1+\tfrac{p}{100})\); zmanjšanje: \(\cdot(1-\tfrac{p}{100})\).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Definirajte kotne funkcije v pravokotnem trikotniku. Dopolnite tabelo natančnih vrednosti za \(30^\circ, 45^\circ, 180^\circ, 210^\circ\) (\(\sin\) in \(	an\)).</span></div>
+          <div class="a"><p>\(\sin\alpha=\dfrac{\text{nasprotna kateta}}{\text{hipotenuza}},\ \cos\alpha=\dfrac{\text{priležna}}{\text{hipotenuza}},\ \tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}\).</p>
+<table class="vals"><thead><tr><th></th><th>\(30^\circ\)</th><th>\(45^\circ\)</th><th>\(180^\circ\)</th><th>\(210^\circ\)</th></tr></thead>
+<tbody>
+<tr><td>\(\sin\alpha\)</td><td>\(\tfrac12\)</td><td>\(\tfrac{\sqrt2}{2}\)</td><td>\(0\)</td><td>\(-\tfrac12\)</td></tr>
+<tr><td>\(\tan\alpha\)</td><td>\(\tfrac{\sqrt3}{3}\)</td><td>\(1\)</td><td>\(0\)</td><td>\(\tfrac{\sqrt3}{3}\)</td></tr>
+</tbody></table></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Katero zaporedje je aritmetično? Čemu je enak vsak člen glede na sosednja? Skicirajte grafe pri različnih \(d\).</span></div>
+          <div class="a"><p>Konstantna diferenca \(d\); vsak člen (razen prvega) je aritmetična sredina sosedov. Graf: točke na premici (narašča/pada/konstanten glede na predznak \(d\)).</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s14" data-search="kanal s prečnim profilom enakokrakega trapeza (dolžina 50 m). trapez linearna funkcija kotne funkcije definirajte trapez in opišite lastnosti. kateri trapez je enakokrak? kaj je srednjica trapeza? kako izračunamo višino trapeza? zapišite definicijo linearne funkcije in pomen konstant \(k\) in \(n\). kaj je graf linearne funkcije? definirajte kotne funkcije v pravokotnem trikotniku. dopolnite tabelo natančnih vrednosti (\(30^\circ,45^\circ,180^\circ,210^\circ\))." data-tags="Trapez|Linearna funkcija|Kotne funkcije">
+      <button class="head" aria-expanded="false">
+        <span class="num">14</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Kanal s prečnim profilom enakokrakega trapeza (dolžina 50 m).</span>
+          <span class="tags"><span class="tag" data-tag="Trapez">Trapez</span><span class="tag" data-tag="Linearna funkcija">Linearna funkcija</span><span class="tag" data-tag="Kotne funkcije">Kotne funkcije</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Definirajte trapez in opišite lastnosti. Kateri trapez je enakokrak? Kaj je srednjica trapeza? Kako izračunamo višino trapeza?</span></div>
+          <div class="a"><p><b>Trapez</b> je štirikotnik, ki ima (vsaj) en par vzporednih stranic — <b>osnovnici</b> \(a\) in \(c\); neporedni stranici sta <b>kraka</b>.</p>
+<ul>
+<li><b>Enakokraki trapez:</b> kraka sta enako dolga; ima dve osi somernosti kotov ob osnovnici in <span class="hl">enako dolgi diagonali</span>.</li>
+<li><b>Srednjica:</b> daljica, ki povezuje razpolovišči krakov; vzporedna je osnovnicama in dolga \(s=\dfrac{a+c}{2}\).</li>
+<li><b>Višina \(v\):</b> razdalja med osnovnicama; izračunamo jo npr. iz Pitagorovega izreka v pravokotnem trikotniku ob kraku.</li>
+</ul>
+<p>Ploščina: \(S=\dfrac{a+c}{2}\cdot v=s\cdot v\).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Zapišite definicijo linearne funkcije in pomen konstant \(k\) in \(n\). Kaj je graf linearne funkcije?</span></div>
+          <div class="a"><p><b>Linearna funkcija:</b> \(f(x)=kx+n\), \(k,n\in\mathbb{R}\). \(k\) je smerni koeficient (naklon), \(n\) začetna vrednost (presečišče z osjo \(y\)). Graf je <span class="hl">premica</span>.</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Definirajte kotne funkcije v pravokotnem trikotniku. Dopolnite tabelo natančnih vrednosti (\(30^\circ,45^\circ,180^\circ,210^\circ\)).</span></div>
+          <div class="a"><p>\(\sin\alpha=\dfrac{\text{nasprotna}}{\text{hipotenuza}},\ \cos\alpha=\dfrac{\text{priležna}}{\text{hipotenuza}},\ \tan\alpha=\dfrac{\text{nasprotna}}{\text{priležna}}\).</p>
+<table class="vals"><thead><tr><th></th><th>\(30^\circ\)</th><th>\(45^\circ\)</th><th>\(180^\circ\)</th><th>\(210^\circ\)</th></tr></thead>
+<tbody>
+<tr><td>\(\sin\alpha\)</td><td>\(\tfrac12\)</td><td>\(\tfrac{\sqrt2}{2}\)</td><td>\(0\)</td><td>\(-\tfrac12\)</td></tr>
+<tr><td>\(\tan\alpha\)</td><td>\(\tfrac{\sqrt3}{3}\)</td><td>\(1\)</td><td>\(0\)</td><td>\(\tfrac{\sqrt3}{3}\)</td></tr>
+</tbody></table></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s15" data-search="zasaditev parcele 15 m × 20 m s sadikami. logaritem statistika paralelogram razložite definicijo logaritma. kateri logaritem je desetiški in kateri naravni? zapišite zvezo med njima. razložite, kako narišemo histogram, frekvenčni poligon in frekvenčni kolač. definirajte paralelogram in opišite lastnosti. naštejte posebne primere in opišite enega." data-tags="Logaritem|Statistika|Paralelogram">
+      <button class="head" aria-expanded="false">
+        <span class="num">15</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Zasaditev parcele 15 m × 20 m s sadikami.</span>
+          <span class="tags"><span class="tag" data-tag="Logaritem">Logaritem</span><span class="tag" data-tag="Statistika">Statistika</span><span class="tag" data-tag="Paralelogram">Paralelogram</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Razložite definicijo logaritma. Kateri logaritem je desetiški in kateri naravni? Zapišite zvezo med njima.</span></div>
+          <div class="a"><p><b>Logaritem</b> števila \(b\) pri osnovi \(a\) je eksponent, s katerim moramo potencirati osnovo, da dobimo \(b\):</p>
+\[ \log_a b=x \iff a^x=b \quad (a>0,\ a\neq1,\ b>0) \]
+<ul>
+<li><b>Desetiški logaritem</b> ima osnovo 10: \(\log b=\log_{10} b\).</li>
+<li><b>Naravni logaritem</b> ima osnovo \(e\approx2{,}718\): \(\ln b=\log_{e} b\).</li>
+</ul>
+<p>Zveza (prehod med osnovama): \(\log_a b=\dfrac{\ln b}{\ln a}\), posebej \(\log b=\dfrac{\ln b}{\ln 10}\) oz. \(\ln b=\dfrac{\log b}{\log e}\).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Razložite, kako narišemo histogram, frekvenčni poligon in frekvenčni kolač.</span></div>
+          <div class="a"><p><b>Histogram</b> — stikajoči stolpci (širina = razred, višina = frekvenca). <b>Frekvenčni poligon</b> — povežemo sredine vrhov stolpcev. <b>Frekvenčni kolač</b> — deleži v krogu, \(\alpha=\dfrac{f}{N}\cdot360^\circ\).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Definirajte paralelogram in opišite lastnosti. Naštejte posebne primere in opišite enega.</span></div>
+          <div class="a"><p>Štirikotnik z dvema paroma vzporednih stranic. Nasprotni stranici in kota enaki, sosednja kota \(180^\circ\), diagonali se razpolavljata. Posebni primeri: pravokotnik, kvadrat, romb. <i>Pravokotnik</i>: paralelogram z vsemi notranjimi koti \(90^\circ\) in enako dolgima diagonalama.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s16" data-search="kolesar (15 km/h) in šofer (90 km/h). linearna funkcija statistika krog in krožnica zapišite definicijo linearne funkcije in pomen konstant \(k\) in \(n\). kaj je njen graf? definirajte aritmetično sredino, modus in mediano. geometrijski definiciji kroga in krožnice. v katero množico spada \(\pi\)? razložite pojme polmer, premer, tetiva, tangenta, krožni lok, središčni in obodni kot." data-tags="Linearna funkcija|Statistika|Krog in krožnica">
+      <button class="head" aria-expanded="false">
+        <span class="num">16</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Kolesar (15 km/h) in šofer (90 km/h).</span>
+          <span class="tags"><span class="tag" data-tag="Linearna funkcija">Linearna funkcija</span><span class="tag" data-tag="Statistika">Statistika</span><span class="tag" data-tag="Krog in krožnica">Krog in krožnica</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Zapišite definicijo linearne funkcije in pomen konstant \(k\) in \(n\). Kaj je njen graf?</span></div>
+          <div class="a"><p>\(f(x)=kx+n\); \(k\) je smerni koeficient (naklon, \(k=\tan\varphi\)), \(n\) je začetna vrednost (presečišče z osjo \(y\)). Graf je <span class="hl">premica</span>. Pri premem sorazmerju je \(n=0\) (\(y=kx\)).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Definirajte aritmetično sredino, modus in mediano.</span></div>
+          <div class="a"><ul>
+<li><b>Aritmetična sredina:</b> \(\bar{x}=\dfrac{\sum x_i}{n}\) — povprečje.</li>
+<li><b>Modus:</b> <span class="hl">najpogostejša vrednost</span> v podatkih (lahko jih je več ali nobenega).</li>
+<li><b>Mediana:</b> <span class="hl">srednja vrednost</span> urejenih podatkov; pri sodem številu podatkov je povprečje obeh srednjih.</li>
+</ul></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Geometrijski definiciji kroga in krožnice. V katero množico spada \(\pi\)? Razložite pojme polmer, premer, tetiva, tangenta, krožni lok, središčni in obodni kot.</span></div>
+          <div class="a"><p><b>Krožnica</b> — množica točk z enako razdaljo \(r\) od središča; <b>krog</b> — krožnica z notranjostjo. \(\pi\) je iracionalno (realno) število.</p>
+<p>Polmer (središče → krožnica), premer \(d=2r\), tetiva (daljica med dvema točkama krožnice), tangenta (dotika v eni točki), krožni lok (del krožnice), središčni kot (vrh v središču), obodni kot (vrh na krožnici; nad istim lokom je pol središčnega).</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s17" data-search="zemljišče v obliki trapeza abcd (osnovnici 60 m in 40 m, razdalja 50 m). trapez kosinusni izrek odvod narišite trapez in opišite lastnosti (stranice, koti, diagonali). kaj je višina? kaj je srednjica in njene lastnosti? pri katerih trapezih sta diagonali enako dolgi? v katerem liku je definiran kosinusni izrek? kaj lahko izračunamo in kateri podatki so potrebni? opišite geometrijski pomen odvoda. kako s prvim odvodom ugotovimo lokalni ekstrem funkcije \(f\) v točki \(x_0\)?" data-tags="Trapez|Kosinusni izrek|Odvod">
+      <button class="head" aria-expanded="false">
+        <span class="num">17</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Zemljišče v obliki trapeza ABCD (osnovnici 60 m in 40 m, razdalja 50 m).</span>
+          <span class="tags"><span class="tag" data-tag="Trapez">Trapez</span><span class="tag" data-tag="Kosinusni izrek">Kosinusni izrek</span><span class="tag" data-tag="Odvod">Odvod</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Narišite trapez in opišite lastnosti (stranice, koti, diagonali). Kaj je višina? Kaj je srednjica in njene lastnosti? Pri katerih trapezih sta diagonali enako dolgi?</span></div>
+          <div class="a"><p><b>Trapez</b> ima par vzporednih osnovnic in dva kraka. Vsota notranjih kotov je \(360^\circ\); kota ob istem kraku sta suplementarna (\(180^\circ\)).</p>
+<ul>
+<li><b>Višina:</b> razdalja med osnovnicama.</li>
+<li><b>Srednjica:</b> povezuje razpolovišči krakov, vzporedna osnovnicama, dolžine \(s=\dfrac{a+c}{2}\).</li>
+<li>Diagonali sta enako dolgi pri <span class="hl">enakokrakem trapezu</span> (in pri pravokotniku/kvadratu kot posebnih primerih).</li>
+</ul></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">V katerem liku je definiran kosinusni izrek? Kaj lahko izračunamo in kateri podatki so potrebni?</span></div>
+          <div class="a"><p>V <b>poljubnem trikotniku</b>: \(c^2=a^2+b^2-2ab\cos\gamma\). Z njim izračunamo tretjo stranico (če poznamo dve stranici in vmesni kot) ali poljuben kot (če poznamo vse tri stranice).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Opišite geometrijski pomen odvoda. Kako s prvim odvodom ugotovimo lokalni ekstrem funkcije \(f\) v točki \(x_0\)?</span></div>
+          <div class="a"><p><b>Geometrijski pomen odvoda:</b> \(f'(x_0)\) je <span class="hl">smerni koeficient tangente</span> na graf v točki \((x_0, f(x_0))\): \(f'(x_0)=k_{\text{tangente}}=\tan\varphi\).</p>
+<p><b>Lokalni ekstrem:</b> potreben pogoj je \(f'(x_0)=0\). Če prvi odvod ob \(x_0\) spremeni predznak:</p>
+<ul>
+<li>iz \(+\) v \(-\) → <b>lokalni maksimum</b>,</li>
+<li>iz \(-\) v \(+\) → <b>lokalni minimum</b>.</li>
+</ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s18" data-search="miha veže 5000 € na banki (4 % letno, obrestno obrestovanje). obrestni račun eksponentna funkcija prizma opišite osnovne pojme obrestno obrestnega računa: glavnica, obresti, obrestovalni faktor, kapitalizacijsko obdobje. kako izračunamo višino privarčevanega zneska? katera funkcija povezuje vrednost glavnice s številom obdobij? skicirajte graf \(f(x)=a^x\) za \(a>1\) in za \(0<a<1\). naštejte vsaj štiri lastnosti eksponentne funkcije. opišite pokončno tristrano prizmo. formuli za \(p\) in \(v\). katera je pravilna in katera enakoroba? posebni primeri." data-tags="Obrestni račun|Eksponentna funkcija|Prizma">
+      <button class="head" aria-expanded="false">
+        <span class="num">18</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Miha veže 5000 € na banki (4 % letno, obrestno obrestovanje).</span>
+          <span class="tags"><span class="tag" data-tag="Obrestni račun">Obrestni račun</span><span class="tag" data-tag="Eksponentna funkcija">Eksponentna funkcija</span><span class="tag" data-tag="Prizma">Prizma</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Opišite osnovne pojme obrestno obrestnega računa: glavnica, obresti, obrestovalni faktor, kapitalizacijsko obdobje. Kako izračunamo višino privarčevanega zneska?</span></div>
+          <div class="a"><ul>
+<li><b>Glavnica:</b> vloženi (osnovni) znesek \(G_0\).</li>
+<li><b>Obresti:</b> nadomestilo za vloženi denar; v vsakem obdobju \(\dfrac{p}{100}\cdot\) (trenutna glavnica).</li>
+<li><b>Obrestovalni faktor:</b> <span class="hl">\(r=1+\dfrac{p}{100}\)</span> — z njim množimo glavnico v vsakem obdobju.</li>
+<li><b>Kapitalizacijsko obdobje:</b> obdobje, po katerem se obresti pripišejo glavnici (npr. eno leto).</li>
+</ul>
+<p>Pri obrestnem obrestovanju z letnim pripisom obresti se obresti pripisujejo glavnici in se naprej obrestujejo:</p>
+\[ G_n=G_0\cdot r^{\,n}=G_0\left(1+\tfrac{p}{100}\right)^{n} \]</div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Katera funkcija povezuje vrednost glavnice s številom obdobij? Skicirajte graf \(f(x)=a^x\) za \(a>1\) in za \(0<a<1\). Naštejte vsaj štiri lastnosti eksponentne funkcije.</span></div>
+          <div class="a"><p>Glavnico s številom obdobij povezuje <span class="hl">eksponentna funkcija</span> \(f(x)=a^x\).</p>
+<p>Lastnosti \(f(x)=a^x\) (\(a>0,\ a\neq1\)):</p>
+<ul>
+<li>definicijsko območje \(D=\mathbb{R}\), zaloga vrednosti \(Z=(0,\infty)\) — vedno pozitivna;</li>
+<li>graf gre skozi točko \((0,1)\) (ker \(a^0=1\));</li>
+<li>za \(a>1\) je naraščajoča, za \(0<a<1\) padajoča;</li>
+<li>os \(x\) (\(y=0\)) je vodoravna asimptota; funkcija je injektivna (obrnljiva, inverz je logaritem).</li>
+</ul></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Opišite pokončno tristrano prizmo. Formuli za \(P\) in \(V\). Katera je pravilna in katera enakoroba? Posebni primeri.</span></div>
+          <div class="a"><p>\(P=2S_{\text{osn}}+O_{\text{osn}}\cdot v\), \(V=S_{\text{osn}}\cdot v\). Pravilna ima osnovno ploskev pravilni večkotnik; enakoroba: osnovni rob \(=\) višina. Posebni primeri prizem: kvader, kocka.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s19" data-search="nadomestni upor vezja: \(	frac1{r_n}=	frac1{r_1}+	frac1{r_2}\). ulomki linearna enačba racionalna funkcija kaj je ulomek? kako ulomke seštevamo, odštevamo, množimo in delimo? zapišite primer končnega in neskončnega decimalnega zapisa. kaj je linearna enačba in kaj je njena rešitev? kdaj sta enačbi ekvivalentni? opišite postopke za ekvivalentno enačbo. primer linearne in nelinearne enačbe. definirajte racionalno funkcijo. kje je definirana? kako poiščemo ničle in pole? kako se graf obnaša v okolici ničel in polov?" data-tags="Ulomki|Linearna enačba|Racionalna funkcija">
+      <button class="head" aria-expanded="false">
+        <span class="num">19</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Nadomestni upor vezja: \(	frac1{R_n}=	frac1{R_1}+	frac1{R_2}\).</span>
+          <span class="tags"><span class="tag" data-tag="Ulomki">Ulomki</span><span class="tag" data-tag="Linearna enačba">Linearna enačba</span><span class="tag" data-tag="Racionalna funkcija">Racionalna funkcija</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Kaj je ulomek? Kako ulomke seštevamo, odštevamo, množimo in delimo? Zapišite primer končnega in neskončnega decimalnega zapisa.</span></div>
+          <div class="a"><p><b>Ulomek</b> \(\dfrac{a}{b}\ (b\neq0)\): \(a\) števec, \(b\) imenovalec.</p>
+<ul>
+<li><b>Seštevanje/odštevanje:</b> najprej skupni imenovalec, nato seštejemo/odštejemo števca.</li>
+<li><b>Množenje:</b> \(\dfrac{a}{b}\cdot\dfrac{c}{d}=\dfrac{ac}{bd}\).</li>
+<li><b>Deljenje:</b> množimo z obratno vrednostjo: \(\dfrac{a}{b}:\dfrac{c}{d}=\dfrac{a}{b}\cdot\dfrac{d}{c}\).</li>
+</ul>
+<p><b>Končen</b> decimalni zapis: \(\dfrac{1}{4}=0{,}25\). <b>Neskončen (periodičen)</b>: \(\dfrac{1}{3}=0{,}333\ldots=0{,}\overline{3}\).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Kaj je linearna enačba in kaj je njena rešitev? Kdaj sta enačbi ekvivalentni? Opišite postopke za ekvivalentno enačbo. Primer linearne in nelinearne enačbe.</span></div>
+          <div class="a"><p><b>Linearna enačba</b> z eno neznanko: \(ax+b=0\ (a\neq0)\). Njena <b>rešitev</b> je vrednost neznanke, ki enačbo spremeni v pravilno izjavo: \(x=-\dfrac{b}{a}\).</p>
+<p>Dve enačbi sta <b>ekvivalentni</b>, če imata <span class="hl">isto množico rešitev</span>. Ekvivalentno enačbo dobimo, če obema stranema prištejemo/odštejemo isti izraz ali ju pomnožimo/delimo z istim neničelnim številom.</p>
+<p>Primer linearne: \(2x+3=7\). Primer nelinearne: \(x^2-4=0\) (kvadratna).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Definirajte racionalno funkcijo. Kje je definirana? Kako poiščemo ničle in pole? Kako se graf obnaša v okolici ničel in polov?</span></div>
+          <div class="a"><p><b>Racionalna funkcija</b> je kvocient dveh polinomov: \(f(x)=\dfrac{p(x)}{q(x)}\).</p>
+<ul>
+<li><b>Definirana</b> je povsod, kjer je imenovalec \(q(x)\neq0\).</li>
+<li><b>Ničle:</b> vrednosti \(x\), kjer je \(p(x)=0\) (in \(q(x)\neq0\)) — graf seka os \(x\).</li>
+<li><b>Poli:</b> ničle imenovalca \(q(x)=0\) (ki niso hkrati ničle števca).</li>
+<li>V okolici <b>ničle</b> gre graf skozi os \(x\); v okolici <b>pola</b> ima funkcija <span class="hl">navpično asimptoto</span> (vrednosti gredo v \(\pm\infty\)).</li>
+</ul></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s20" data-search="prometni znak v obliki enakostraničnega trikotnika. kvadratna enačba trikotnik valj zapišite kvadratno enačbo. kako izračunamo rešitve? kako je z rešljivostjo v množici realnih števil? opišite trikotnik. definirajte notranji in zunanji kot. kaj je višina trikotnika? kaj je težiščnica? kako poiščemo središče včrtanega kroga? opišite pokončni valj. skicirajte mrežo. kaj je osni presek? kateri valj je enakostraničen? izrazite \(v\) in \(p\) enakostraničnega valja s polmerom \(r\)." data-tags="Kvadratna enačba|Trikotnik|Valj">
+      <button class="head" aria-expanded="false">
+        <span class="num">20</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Prometni znak v obliki enakostraničnega trikotnika.</span>
+          <span class="tags"><span class="tag" data-tag="Kvadratna enačba">Kvadratna enačba</span><span class="tag" data-tag="Trikotnik">Trikotnik</span><span class="tag" data-tag="Valj">Valj</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Zapišite kvadratno enačbo. Kako izračunamo rešitve? Kako je z rešljivostjo v množici realnih števil?</span></div>
+          <div class="a"><p><b>Kvadratna enačba:</b> \(ax^2+bx+c=0\ (a\neq0)\). Rešitve:</p>
+\[ x_{1,2}=\frac{-b\pm\sqrt{D}}{2a},\qquad D=b^2-4ac \]
+<p>Rešljivost v \(\mathbb{R}\) glede na diskriminanto \(D\):</p>
+<ul>
+<li>\(D>0\) → dve različni realni rešitvi,</li>
+<li>\(D=0\) → ena (dvojna) realna rešitev,</li>
+<li>\(D<0\) → ni realnih rešitev.</li>
+</ul></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Opišite trikotnik. Definirajte notranji in zunanji kot. Kaj je višina trikotnika? Kaj je težiščnica? Kako poiščemo središče včrtanega kroga?</span></div>
+          <div class="a"><p><b>Trikotnik</b> je lik s tremi oglišči in tremi stranicami.</p>
+<ul>
+<li><b>Notranji kot:</b> kot med dvema stranicama v oglišču; vsota \(=180^\circ\).</li>
+<li><b>Zunanji kot:</b> sokot notranjega (\(180^\circ-\) notranji); enak je vsoti nasprotnih dveh notranjih kotov.</li>
+<li><b>Višina:</b> pravokotnica iz oglišča na nasprotno stranico (ali njeno nosilko).</li>
+<li><b>Težiščnica:</b> daljica od oglišča do razpolovišča nasprotne stranice; tri se sekajo v težišču.</li>
+</ul>
+<p><b>Središče včrtanega kroga</b> je <span class="hl">presečišče simetral notranjih kotov</span> — enako oddaljeno od vseh treh stranic.</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Opišite pokončni valj. Skicirajte mrežo. Kaj je osni presek? Kateri valj je enakostraničen? Izrazite \(V\) in \(P\) enakostraničnega valja s polmerom \(r\).</span></div>
+          <div class="a"><p>Pokončni valj: dve skladni krožni osnovni ploskvi \(+\) plašč; mreža = dva kroga \(+\) pravokotnik (\(2\pi r\times v\)). Osni presek je pravokotnik \(2r\times v\).</p>
+<p><b>Enakostranični valj:</b> \(v=2r\). Tedaj:</p>
+\[ P=2\pi r^2+2\pi r\cdot 2r=6\pi r^2 \qquad V=\pi r^2\cdot 2r=2\pi r^3 \]</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s21" data-search="na motoristični dirki je tekmovalo 25 dirkačev. aritmetično zaporedje valj obrestni račun katero zaporedje je aritmetično? opišite lastnosti (naraščanje, padanje, omejenost). primer naraščajočega zaporedja. kako izračunamo vsoto prvih \(n\) členov, če poznamo prvi in zadnji člen? opišite pokončni valj. skicirajte mrežo. kaj je os valja? kako dobimo osni presek? kateri valj je enakostraničen? izrazite \(p\) in \(v\) enakostraničnega valja s polmerom \(r\). razložite pojme glavnica, obresti, obrestna mera, obrestovalna doba, obrestovalni faktor. razlika med navadnim in obrestnim obrestovanjem." data-tags="Aritmetično zaporedje|Valj|Obrestni račun">
+      <button class="head" aria-expanded="false">
+        <span class="num">21</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Na motoristični dirki je tekmovalo 25 dirkačev.</span>
+          <span class="tags"><span class="tag" data-tag="Aritmetično zaporedje">Aritmetično zaporedje</span><span class="tag" data-tag="Valj">Valj</span><span class="tag" data-tag="Obrestni račun">Obrestni račun</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Katero zaporedje je aritmetično? Opišite lastnosti (naraščanje, padanje, omejenost). Primer naraščajočega zaporedja. Kako izračunamo vsoto prvih \(n\) členov, če poznamo prvi in zadnji člen?</span></div>
+          <div class="a"><p>Aritmetično zaporedje ima konstantno diferenco \(d=a_{n+1}-a_n\).</p>
+<ul>
+<li><b>Naraščajoče</b>, če \(d>0\); <b>padajoče</b>, če \(d<0\); <b>konstantno</b>, če \(d=0\).</li>
+<li><b>Omejenost:</b> naraščajoče je navzdol omejeno (s \(a_1\)) in navzgor neomejeno; padajoče obratno; konstantno je omejeno.</li>
+</ul>
+<p>Primer naraščajočega: \(2,5,8,11,\ldots\) (\(d=3\)).</p>
+<p>Vsota prvih \(n\) členov (prvi \(a_1\), zadnji \(a_n\)):</p>
+\[ S_n=\frac{n}{2}\,(a_1+a_n) \]</div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Opišite pokončni valj. Skicirajte mrežo. Kaj je os valja? Kako dobimo osni presek? Kateri valj je enakostraničen? Izrazite \(P\) in \(V\) enakostraničnega valja s polmerom \(r\).</span></div>
+          <div class="a"><p>Os valja je premica skozi središči obeh osnovnih ploskev. <b>Osni presek</b> dobimo s presekom valja z ravnino skozi os — pravokotnik \(2r\times v\). Mreža = dva kroga \(+\) pravokotnik.</p>
+<p><b>Enakostranični valj</b> (\(v=2r\)): \(P=6\pi r^2\), \(V=2\pi r^3\).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Razložite pojme glavnica, obresti, obrestna mera, obrestovalna doba, obrestovalni faktor. Razlika med navadnim in obrestnim obrestovanjem.</span></div>
+          <div class="a"><ul>
+<li><b>Glavnica</b> — vloženi znesek; <b>obresti</b> — nadomestilo zanj; <b>obrestna mera \(p\)</b> — odstotek na obdobje; <b>obrestovalna doba</b> — čas obrestovanja; <b>obrestovalni faktor</b> \(r=1+\dfrac{p}{100}\).</li>
+</ul>
+<p><b>Navadno obrestovanje:</b> obresti se računajo vedno od <span class="hl">iste začetne glavnice</span> (linearna rast): \(G_n=G_0\left(1+\tfrac{p}{100}n\right)\).</p>
+<p><b>Obrestno obrestovanje:</b> obresti se pripisujejo glavnici in se naprej obrestujejo (eksponentna rast): \(G_n=G_0\,r^{\,n}\).</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s22" data-search="silos v obliki valja (2r = 15,6 m, v = 27,4 m). kvadratna funkcija sorazmerje enotska krožnica kako imenujemo graf kvadratne funkcije? kaj je teme? definirajte ničlo funkcije. pomen diskriminante. skicirajte navzgor omejeno kvadratno funkcijo s temenom v prvem kvadrantu. kateri količini sta v premem sorazmerju? kaj velja za količini v obratnem sorazmerju? navedite po dva primera. definirajte kotno stopinjo in radian. zapišite pretvornik. opišite enotsko krožnico in kotne funkcije v njej. poimenujte kvadrante in zapišite predznake sin in cos." data-tags="Kvadratna funkcija|Sorazmerje|Enotska krožnica">
+      <button class="head" aria-expanded="false">
+        <span class="num">22</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Silos v obliki valja (2r = 15,6 m, v = 27,4 m).</span>
+          <span class="tags"><span class="tag" data-tag="Kvadratna funkcija">Kvadratna funkcija</span><span class="tag" data-tag="Sorazmerje">Sorazmerje</span><span class="tag" data-tag="Enotska krožnica">Enotska krožnica</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Kako imenujemo graf kvadratne funkcije? Kaj je teme? Definirajte ničlo funkcije. Pomen diskriminante. Skicirajte navzgor omejeno kvadratno funkcijo s temenom v prvem kvadrantu.</span></div>
+          <div class="a"><p>Graf kvadratne funkcije je <span class="hl">parabola</span>. <b>Teme</b> \(T(p,q)\) je njena najvišja oz. najnižja točka; \(p=-\dfrac{b}{2a},\ q=f(p)\).</p>
+<p><b>Ničla funkcije</b> je vrednost \(x\), pri kateri je \(f(x)=0\) (presečišče z osjo \(x\)).</p>
+<p><b>Diskriminanta</b> \(D=b^2-4ac\): \(D>0\) dve ničli, \(D=0\) ena (teme na osi \(x\)), \(D<0\) ni realnih ničel.</p>
+<p>»Navzgor omejena« funkcija ima \(a<0\) (parabola odprta navzdol, teme = maksimum); s temenom v prvem kvadrantu pomeni \(p>0\) in \(q>0\).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Kateri količini sta v premem sorazmerju? Kaj velja za količini v obratnem sorazmerju? Navedite po dva primera.</span></div>
+          <div class="a"><ul>
+<li><b>Premo sorazmerje:</b> ko se ena količina poveča, se druga v istem razmerju poveča — <span class="hl">kvocient je konstanten</span>: \(\dfrac{y}{x}=k\) oz. \(y=kx\). Primer: pot pri stalni hitrosti glede na čas; cena glede na količino blaga.</li>
+<li><b>Obratno sorazmerje:</b> ko se ena poveča, se druga v istem razmerju zmanjša — <span class="hl">produkt je konstanten</span>: \(x\cdot y=k\) oz. \(y=\dfrac{k}{x}\). Primer: hitrost in čas pri stalni poti; število delavcev in čas dela.</li>
+</ul></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Definirajte kotno stopinjo in radian. Zapišite pretvornik. Opišite enotsko krožnico in kotne funkcije v njej. Poimenujte kvadrante in zapišite predznake sin in cos.</span></div>
+          <div class="a"><p><b>Kotna stopinja:</b> \(\tfrac{1}{360}\) polnega kota. <b>Radian:</b> kot, ki mu pripada lok dolžine \(r\). Pretvornik: \(180^\circ=\pi\) rad, torej \(\alpha_{\text{rad}}=\alpha_\circ\cdot\dfrac{\pi}{180^\circ}\).</p>
+<p>V <b>enotski krožnici</b> (\(r=1\)) je za točko na krožnici \(T(\cos\alpha,\sin\alpha)\).</p>
+<table class="vals"><thead><tr><th>kvadrant</th><th>I</th><th>II</th><th>III</th><th>IV</th></tr></thead>
+<tbody>
+<tr><td>\(\sin\)</td><td>\(+\)</td><td>\(+\)</td><td>\(-\)</td><td>\(-\)</td></tr>
+<tr><td>\(\cos\)</td><td>\(+\)</td><td>\(-\)</td><td>\(-\)</td><td>\(+\)</td></tr>
+</tbody></table></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s23" data-search="gasilec naredi curek vode: \(f(x)=-	frac32 x^2+5x+1\). kvadratna funkcija linearna funkcija odvod zapišite enačbo kvadratne funkcije v splošni obliki. zapišite temensko in ničelno obliko. kaj je graf? kako se imenuje najvišja/najnižja točka? vpliv vodilnega koeficienta. definicija linearne funkcije in pomen \(k\) in \(n\). kaj je graf? kakšna sta grafa dveh lin. funkcij z enakima \(k\)? kako zapišemo enačbo premice skozi dve točki? kaj je odvod funkcije \(f\) v dani točki in kakšen geometrijski pomen ima? kaj je naklonski kot krivulje in kako ga izračunamo? odvajajte funkcijo in razložite pravila." data-tags="Kvadratna funkcija|Linearna funkcija|Odvod">
+      <button class="head" aria-expanded="false">
+        <span class="num">23</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Gasilec naredi curek vode: \(f(x)=-	frac32 x^2+5x+1\).</span>
+          <span class="tags"><span class="tag" data-tag="Kvadratna funkcija">Kvadratna funkcija</span><span class="tag" data-tag="Linearna funkcija">Linearna funkcija</span><span class="tag" data-tag="Odvod">Odvod</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Zapišite enačbo kvadratne funkcije v splošni obliki. Zapišite temensko in ničelno obliko. Kaj je graf? Kako se imenuje najvišja/najnižja točka? Vpliv vodilnega koeficienta.</span></div>
+          <div class="a"><p><b>Splošna oblika:</b> \(f(x)=ax^2+bx+c\). <b>Temenska:</b> \(f(x)=a(x-p)^2+q\) (teme \(T(p,q)\)). <b>Ničelna:</b> \(f(x)=a(x-x_1)(x-x_2)\) (\(x_1,x_2\) ničli).</p>
+<p>Graf je <b>parabola</b>; najvišja oz. najnižja točka je <span class="hl">teme</span>.</p>
+<p><b>Vodilni koeficient \(a\):</b> \(a>0\) → parabola odprta navzgor (teme = minimum); \(a<0\) → odprta navzdol (teme = maksimum); večji \(|a|\) → ožja parabola.</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Definicija linearne funkcije in pomen \(k\) in \(n\). Kaj je graf? Kakšna sta grafa dveh lin. funkcij z enakima \(k\)? Kako zapišemo enačbo premice skozi dve točki?</span></div>
+          <div class="a"><p>\(f(x)=kx+n\); \(k\) naklon, \(n\) presečišče z osjo \(y\). Graf je premica. Dve premici z <b>enakima \(k\)</b> sta <span class="hl">vzporedni</span>.</p>
+<p>Premica skozi točki \(A(x_1,y_1)\) in \(B(x_2,y_2)\): najprej \(k=\dfrac{y_2-y_1}{x_2-x_1}\), nato \(y-y_1=k(x-x_1)\).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Kaj je odvod funkcije \(f\) v dani točki in kakšen geometrijski pomen ima? Kaj je naklonski kot krivulje in kako ga izračunamo? Odvajajte funkcijo in razložite pravila.</span></div>
+          <div class="a"><p><b>Odvod</b> \(f'(x_0)\) je smerni koeficient tangente na graf v točki \((x_0,f(x_0))\). <b>Naklonski kot krivulje</b> \(\varphi\) je kot tangente z osjo \(x\): \(\tan\varphi=f'(x_0)\), torej \(\varphi=\arctan f'(x_0)\).</p>
+<p>Pravila odvajanja: \((x^n)'=n x^{n-1}\), \((c)'=0\), \((c\cdot f)'=c f'\), \((f\pm g)'=f'\pm g'\).</p>
+<p>Primer (curek): \(f(x)=-\tfrac32 x^2+5x+1\Rightarrow f'(x)=-3x+5\).</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s24" data-search="geometer izmeri parcelo (trikotnik: 200 m, 70 m, kot 138°). trikotnik kosinusni izrek sistem enačb definirajte trikotnik ter notranji in zunanji kot. zapišite pogoj za obstoj trikotnika. zveza med zunanjimi in notranjimi koti. vsota notranjih in vsota zunanjih kotov? zapišite kosinusni izrek za vse tri stranice trikotnika. kdaj ga uporabljamo? opišite sistem dveh linearnih enačb z dvema neznankama. geometrijski pomen. kako rešujemo?" data-tags="Trikotnik|Kosinusni izrek|Sistem enačb">
+      <button class="head" aria-expanded="false">
+        <span class="num">24</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Geometer izmeri parcelo (trikotnik: 200 m, 70 m, kot 138°).</span>
+          <span class="tags"><span class="tag" data-tag="Trikotnik">Trikotnik</span><span class="tag" data-tag="Kosinusni izrek">Kosinusni izrek</span><span class="tag" data-tag="Sistem enačb">Sistem enačb</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Definirajte trikotnik ter notranji in zunanji kot. Zapišite pogoj za obstoj trikotnika. Zveza med zunanjimi in notranjimi koti. Vsota notranjih in vsota zunanjih kotov?</span></div>
+          <div class="a"><p><b>Trikotnik</b> določajo tri nekolinearne točke (oglišča) in tri stranice.</p>
+<ul>
+<li><b>Pogoj za obstoj (trikotniška neenakost):</b> <span class="hl">vsota dveh stranic je večja od tretje</span>: \(a+b>c\) (in ciklično).</li>
+<li><b>Zveza:</b> zunanji kot je sokot notranjega: \(\alpha'=180^\circ-\alpha\); zunanji kot je enak vsoti nesosednjih notranjih kotov.</li>
+<li>Vsota notranjih kotov \(=180^\circ\); vsota zunanjih kotov \(=360^\circ\).</li>
+</ul>
+<p>Vrste glede na kote: ostrokotni (vsi koti \(<90^\circ\)), pravokotni (en kot \(=90^\circ\)), topokotni (en kot \(>90^\circ\)).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Zapišite kosinusni izrek za vse tri stranice trikotnika. Kdaj ga uporabljamo?</span></div>
+          <div class="a">\[ a^2=b^2+c^2-2bc\cos\alpha \]
+\[ b^2=a^2+c^2-2ac\cos\beta \]
+\[ c^2=a^2+b^2-2ab\cos\gamma \]
+<p>Uporabljamo ga, kadar poznamo <b>dve stranici in vmesni kot</b> (izračunamo tretjo stranico) ali <b>vse tri stranice</b> (izračunamo kot).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Opišite sistem dveh linearnih enačb z dvema neznankama. Geometrijski pomen. Kako rešujemo?</span></div>
+          <div class="a"><p>Dve linearni enačbi z \(x,y\); geometrijsko sta to dve premici, rešitev je njuno presečišče. Rešujemo z zamenjalnim, eliminacijskim ali grafičnim načinom; rešitev je urejen par \((x,y)\).</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s25" data-search="cena storitve v servisu: 2 € sprejem + 6 €/uro popravilo. linearna funkcija ulomki prizma definicija linearne funkcije in pomen \(k\) in \(n\). kaj je graf? opišite postopek risanja. kako zapišemo enačbo premice skozi dano točko z znanim \(k\)? kaj je ulomek? kdaj sta dva ulomka enaka? operacije z ulomki. katera števila so racionalna? kakšen decimalni zapis imajo? kdaj je končen? opišite prizmo. katera je pokončna, pravilna, enakoroba? posebni primeri. formuli za \(p\) in \(v\) pokončne 4-strane prizme (osnovna ploskev pravokotnik)." data-tags="Linearna funkcija|Ulomki|Prizma">
+      <button class="head" aria-expanded="false">
+        <span class="num">25</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Cena storitve v servisu: 2 € sprejem + 6 €/uro popravilo.</span>
+          <span class="tags"><span class="tag" data-tag="Linearna funkcija">Linearna funkcija</span><span class="tag" data-tag="Ulomki">Ulomki</span><span class="tag" data-tag="Prizma">Prizma</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Definicija linearne funkcije in pomen \(k\) in \(n\). Kaj je graf? Opišite postopek risanja. Kako zapišemo enačbo premice skozi dano točko z znanim \(k\)?</span></div>
+          <div class="a"><p>\(f(x)=kx+n\); \(k\) smerni koeficient, \(n\) začetna vrednost. Graf je premica.</p>
+<p><b>Risanje:</b> izberemo dve točki (npr. presečišče z osjo \(y\): \((0,n)\), in še eno iz \(k\)), ju nanesemo in povežemo s premico.</p>
+<p>Premica skozi točko \(T(x_0,y_0)\) z znanim \(k\): <span class="hl">\(y-y_0=k(x-x_0)\)</span>.</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Kaj je ulomek? Kdaj sta dva ulomka enaka? Operacije z ulomki. Katera števila so racionalna? Kakšen decimalni zapis imajo? Kdaj je končen?</span></div>
+          <div class="a"><p>Ulomek \(\dfrac{a}{b}\ (b\neq0)\); enaka, če \(ad=bc\). Operacije: skupni imenovalec pri seštevanju/odštevanju, množenje po pravilu \(\dfrac{a}{b}\cdot\dfrac{c}{d}=\dfrac{ac}{bd}\), deljenje z obratno vrednostjo.</p>
+<p><b>Racionalna števila</b> \(\mathbb{Q}\) so vsa, ki jih lahko zapišemo kot ulomek celih števil \(\dfrac{a}{b},\ b\neq0\). Imajo <span class="hl">končen ali neskončen periodičen</span> decimalni zapis. Zapis je <b>končen</b>, če okrajšani ulomek v imenovalcu vsebuje le prafaktorja 2 in/ali 5.</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Opišite prizmo. Katera je pokončna, pravilna, enakoroba? Posebni primeri. Formuli za \(P\) in \(V\) pokončne 4-strane prizme (osnovna ploskev pravokotnik).</span></div>
+          <div class="a"><p><b>Pokončna</b> prizma: stranski robovi pravokotni na osnovni ploskvi. <b>Pravilna:</b> pokončna + pravilni večkotnik za osnovno ploskev. <b>Enakoroba:</b> osnovni rob \(=\) višina. Posebni primeri: kvader, kocka.</p>
+<p>Pokončna 4-strana prizma z osnovno ploskvijo pravokotnik (\(a\times b\), višina \(v\)):</p>
+\[ P=2ab+2(a+b)v \qquad V=a\,b\,v \]</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s26" data-search="dve ponudbi za rojstnodnevno zabavo (fiksni + variabilni stroški). linearna funkcija kombinatorika paralelogram definicija linearne funkcije in pomen \(k\) in \(n\). kako zapišemo enačbo premice skozi dve dani točki? kako izračunamo vrednost funkcije v dani točki? s čim se ukvarja kombinatorika? razlika med permutacijami, variacijami in kombinacijami brez ponavljanja? pojasnite \(n!\). definirajte paralelogram in opišite lastnosti. naštejte posebne primere in opišite enega." data-tags="Linearna funkcija|Kombinatorika|Paralelogram">
+      <button class="head" aria-expanded="false">
+        <span class="num">26</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Dve ponudbi za rojstnodnevno zabavo (fiksni + variabilni stroški).</span>
+          <span class="tags"><span class="tag" data-tag="Linearna funkcija">Linearna funkcija</span><span class="tag" data-tag="Kombinatorika">Kombinatorika</span><span class="tag" data-tag="Paralelogram">Paralelogram</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Definicija linearne funkcije in pomen \(k\) in \(n\). Kako zapišemo enačbo premice skozi dve dani točki? Kako izračunamo vrednost funkcije v dani točki?</span></div>
+          <div class="a"><p>\(f(x)=kx+n\); \(k\) naklon, \(n\) presečišče z osjo \(y\).</p>
+<p>Premica skozi \(A(x_1,y_1)\), \(B(x_2,y_2)\): \(k=\dfrac{y_2-y_1}{x_2-x_1}\), nato \(y-y_1=k(x-x_1)\).</p>
+<p><b>Vrednost v točki</b> dobimo z vstavljanjem: za \(x=x_0\) izračunamo \(f(x_0)=k x_0+n\).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">S čim se ukvarja kombinatorika? Razlika med permutacijami, variacijami in kombinacijami brez ponavljanja? Pojasnite \(n!\).</span></div>
+          <div class="a"><p>Kombinatorika prešteva razporeditve in izbore. <b>Permutacije</b> \(P_n=n!\) (razvrstitve vseh elementov, vrstni red pomemben). <b>Variacije</b> \(V_n^r=\dfrac{n!}{(n-r)!}\) (izbor \(r\) z vrstnim redom). <b>Kombinacije</b> \(C_n^r=\dbinom{n}{r}\) (izbor \(r\) brez vrstnega reda). \(n!=1\cdot2\cdots n,\ 0!=1\).</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Definirajte paralelogram in opišite lastnosti. Naštejte posebne primere in opišite enega.</span></div>
+          <div class="a"><p>Štirikotnik z dvema paroma vzporednih stranic. Nasprotni stranici/kota enaki, sosednja kota \(180^\circ\), diagonali se razpolavljata. Posebni primeri: pravokotnik, kvadrat, romb. <i>Kvadrat</i>: vse stranice enake, vsi koti \(90^\circ\), diagonali enaki, pravokotni in razpolavljata kote.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s27" data-search="viličar: 62 l goriva, poraba 15 l/uro. linearna funkcija prizma aritmetično zaporedje zapišite definicijo linearne funkcije. kaj je njen graf in kako ga narišemo? geometrijski pomen smernega koeficienta? kakšna sta grafa dveh lin. funkcij z enakima \(k\)? opišite prizmo. katera je pokončna, pravilna, enakoroba? posebni primeri. formuli za \(p\) in \(v\) pokončne 3-strane prizme (osnovna ploskev enakokraki trikotnik). katero zaporedje je aritmetično? opišite lastnosti (naraščanje, padanje, omejenost). narišite grafe pri različnih \(d\)." data-tags="Linearna funkcija|Prizma|Aritmetično zaporedje">
+      <button class="head" aria-expanded="false">
+        <span class="num">27</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Viličar: 62 l goriva, poraba 15 l/uro.</span>
+          <span class="tags"><span class="tag" data-tag="Linearna funkcija">Linearna funkcija</span><span class="tag" data-tag="Prizma">Prizma</span><span class="tag" data-tag="Aritmetično zaporedje">Aritmetično zaporedje</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Zapišite definicijo linearne funkcije. Kaj je njen graf in kako ga narišemo? Geometrijski pomen smernega koeficienta? Kakšna sta grafa dveh lin. funkcij z enakima \(k\)?</span></div>
+          <div class="a"><p>\(f(x)=kx+n\); graf je premica, narišemo jo skozi dve točki. <b>Geometrijski pomen \(k\):</b> naklon premice glede na os \(x\), \(k=\tan\varphi\) (\(k>0\) narašča, \(k<0\) pada). Dve premici z enakima \(k\) sta <span class="hl">vzporedni</span>.</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Opišite prizmo. Katera je pokončna, pravilna, enakoroba? Posebni primeri. Formuli za \(P\) in \(V\) pokončne 3-strane prizme (osnovna ploskev enakokraki trikotnik).</span></div>
+          <div class="a"><p>Pokončna (stranski robovi pravokotni na osnovni ploskvi), pravilna (pravilni večkotnik), enakoroba (osnovni rob \(=\) višina). Posebni primeri: kvader, kocka.</p>
+<p>Pokončna 3-strana prizma z enakokrakim trikotnikom (osnovnica \(a\), krak \(b\), višina trikotnika \(v_t\), višina prizme \(v\)):</p>
+\[ P=2\cdot\frac{a\,v_t}{2}+(a+2b)\,v \qquad V=\frac{a\,v_t}{2}\cdot v \]</div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Katero zaporedje je aritmetično? Opišite lastnosti (naraščanje, padanje, omejenost). Narišite grafe pri različnih \(d\).</span></div>
+          <div class="a"><p>Konstantna diferenca \(d\). Naraščajoče (\(d>0\)), padajoče (\(d<0\)), konstantno (\(d=0\)). Graf so točke na premici. Naraščajoče je navzdol omejeno, padajoče navzgor; konstantno je omejeno.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s28" data-search="družina na taborjenju — šotori različnih oblik. stožec aritmetično zaporedje potence opišite pokončni stožec. kaj je osni presek (skozi premer osnovne ploskve in vrh)? kateri stožec je enakostraničen? formuli za \(p\) in \(v\) enakostraničnega pokončnega stožca. katero zaporedje je aritmetično? opišite lastnosti. kako narišemo graf zaporedja? narišite grafe za vse vrednosti \(d\). definirajte potenco z negativnim celim eksponentom in naštejte pravila za računanje s potencami s celimi eksponenti. razložite (desetiške) predpone k merskim enotam." data-tags="Stožec|Aritmetično zaporedje|Potence">
+      <button class="head" aria-expanded="false">
+        <span class="num">28</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Družina na taborjenju — šotori različnih oblik.</span>
+          <span class="tags"><span class="tag" data-tag="Stožec">Stožec</span><span class="tag" data-tag="Aritmetično zaporedje">Aritmetično zaporedje</span><span class="tag" data-tag="Potence">Potence</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Opišite pokončni stožec. Kaj je osni presek (skozi premer osnovne ploskve in vrh)? Kateri stožec je enakostraničen? Formuli za \(P\) in \(V\) enakostraničnega pokončnega stožca.</span></div>
+          <div class="a"><p><b>Pokončni stožec</b> omejujeta krožna osnovna ploskev in plašč (del stožčaste ploskve); vrh leži nad središčem osnovne ploskve. Stranica \(s=\sqrt{r^2+v^2}\).</p>
+<p><b>Osni presek</b> (skozi os, čez premer in vrh) je <span class="hl">enakokraki trikotnik</span> z osnovnico \(2r\) in krakoma \(s\).</p>
+<p><b>Enakostranični stožec:</b> osni presek je enakostranični trikotnik, torej \(s=2r\) (in \(v=r\sqrt3\)).</p>
+\[ P=\pi r^2+\pi r s=\pi r^2+\pi r\cdot 2r=3\pi r^2 \]
+\[ V=\frac{1}{3}\pi r^2 v=\frac{1}{3}\pi r^2\cdot r\sqrt3=\frac{\sqrt3}{3}\pi r^3 \]</div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Katero zaporedje je aritmetično? Opišite lastnosti. Kako narišemo graf zaporedja? Narišite grafe za vse vrednosti \(d\).</span></div>
+          <div class="a"><p>Konstantna diferenca \(d=a_{n+1}-a_n\). Graf narišemo kot <span class="hl">posamezne točke \((n, a_n)\)</span> (ne zvezna črta!), ki ležijo na premici. \(d>0\) naraščajoče, \(d<0\) padajoče, \(d=0\) konstantno.</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Definirajte potenco z negativnim celim eksponentom in naštejte pravila za računanje s potencami s celimi eksponenti. Razložite (desetiške) predpone k merskim enotam.</span></div>
+          <div class="a"><p><b>Potenca z negativnim eksponentom:</b> \(a^{-n}=\dfrac{1}{a^n}\ (a\neq0)\); \(a^0=1\).</p>
+<p>Pravila (\(a,b\neq0\), \(m,n\in\mathbb{Z}\)):</p>
+\[ a^m\cdot a^n=a^{m+n},\quad \frac{a^m}{a^n}=a^{m-n},\quad (a^m)^n=a^{mn},\quad (ab)^n=a^n b^n,\quad \Big(\tfrac{a}{b}\Big)^n=\tfrac{a^n}{b^n} \]
+<p><b>Desetiške predpone:</b> kilo \(k=10^3\), hekto \(h=10^2\), deka \(da=10^1\); deci \(d=10^{-1}\), centi \(c=10^{-2}\), mili \(m=10^{-3}\), mikro \(\mu=10^{-6}\); večje: mega \(M=10^6\), giga \(G=10^9\).</p></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situacija" id="s29" data-search="stadion barcelone (98 700 gledalcev), igrišče 105 × 68 m. paralelogram kvadratna funkcija linearna enačba definirajte paralelogram in opišite lastnosti. naštejte posebne primere in opišite enega. zapišite definicijo kvadratne funkcije. pomen vodilnega koeficienta? kaj nam pove diskriminanta (vse možnosti)? kaj je linearna enačba? razložite postopke reševanja. koliko rešitev ima lahko linearna enačba?" data-tags="Paralelogram|Kvadratna funkcija|Linearna enačba">
+      <button class="head" aria-expanded="false">
+        <span class="num">29</span>
+        <span class="head-body">
+          <span class="eyebrow">Učna situacija</span>
+          <span class="title">Stadion Barcelone (98 700 gledalcev), igrišče 105 × 68 m.</span>
+          <span class="tags"><span class="tag" data-tag="Paralelogram">Paralelogram</span><span class="tag" data-tag="Kvadratna funkcija">Kvadratna funkcija</span><span class="tag" data-tag="Linearna enačba">Linearna enačba</span></span>
+        </span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="body">
+        <div class="qa">
+          <div class="q"><span class="qnum">1</span><span class="qtext">Definirajte paralelogram in opišite lastnosti. Naštejte posebne primere in opišite enega.</span></div>
+          <div class="a"><p>Štirikotnik z dvema paroma vzporednih stranic. Nasprotni stranici in kota enaki, sosednja kota \(180^\circ\), diagonali se razpolavljata; vsota notranjih kotov \(360^\circ\). Posebni primeri: pravokotnik, kvadrat, romb. <i>Pravokotnik</i>: vsi koti \(90^\circ\), diagonali enako dolgi.</p></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">2</span><span class="qtext">Zapišite definicijo kvadratne funkcije. Pomen vodilnega koeficienta? Kaj nam pove diskriminanta (vse možnosti)?</span></div>
+          <div class="a"><p><b>Kvadratna funkcija:</b> \(f(x)=ax^2+bx+c\ (a\neq0)\), graf je parabola.</p>
+<p><b>Vodilni koeficient \(a\):</b> \(a>0\) → odprta navzgor (teme = minimum), \(a<0\) → navzdol (teme = maksimum); večji \(|a|\) → ožja parabola.</p>
+<p><b>Diskriminanta \(D=b^2-4ac\):</b></p>
+<ul>
+<li>\(D>0\) → dve realni ničli (graf seka os \(x\) v dveh točkah),</li>
+<li>\(D=0\) → ena (dvojna) ničla (graf se dotakne osi \(x\) — teme na osi \(x\)),</li>
+<li>\(D<0\) → ni realnih ničel (graf ne seka osi \(x\)).</li>
+</ul></div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qnum">3</span><span class="qtext">Kaj je linearna enačba? Razložite postopke reševanja. Koliko rešitev ima lahko linearna enačba?</span></div>
+          <div class="a"><p><b>Linearna enačba</b> z eno neznanko ima obliko \(ax+b=0\). Rešujemo z <b>ekvivalentnimi pretvorbami</b>: člene z neznanko prenesemo na eno stran, ostale na drugo, nato delimo s koeficientom pri neznanki.</p>
+<p>Število rešitev:</p>
+<ul>
+<li>\(a\neq0\) → <b>natanko ena</b> rešitev \(x=-\dfrac{b}{a}\),</li>
+<li>\(a=0,\ b=0\) → <b>neskončno</b> rešitev (\(0=0\), velja za vsak \(x\)),</li>
+<li>\(a=0,\ b\neq0\) → <b>nobene</b> rešitve (protislovje).</li>
+</ul></div>
+        </div>
+      </div>
+    </article>
+    <div class="noresult" id="noresult">Ni zadetkov za to iskanje.</div>
+  </main>
+</div>
+
+<footer class="wrap">
+  Učni pripomoček — rešena teorija. Računski primeri so namenoma izpuščeni. <b>Vedno preveri formule pred izpitom.</b>
+</footer>
+
+<button class="totop" id="totop" aria-label="Na vrh">↑</button>
+
+<script>
+const $=(s,c=document)=>c.querySelector(s);
+const $$=(s,c=document)=>[...c.querySelectorAll(s)];
+
+/* accordion */
+$$('.situacija .head').forEach(h=>{
+  h.addEventListener('click',()=>{
+    const card=h.closest('.situacija');
+    const open=card.classList.toggle('open');
+    h.setAttribute('aria-expanded',open);
+  });
+});
+
+/* expand / collapse all */
+const toggleAll=$('#toggleAll');
+toggleAll.addEventListener('click',()=>{
+  const cards=$$('.situacija:not(.hidden)');
+  const anyClosed=cards.some(c=>!c.classList.contains('open'));
+  cards.forEach(c=>{c.classList.toggle('open',anyClosed);c.querySelector('.head').setAttribute('aria-expanded',anyClosed);});
+  toggleAll.textContent=anyClosed?'Skrči vse':'Razširi vse';
+});
+
+/* search */
+const search=$('#search'), noresult=$('#noresult');
+function applyFilters(){
+  const q=search.value.trim().toLowerCase();
+  const active=$('.filter.active').dataset.filter;
+  let shown=0;
+  $$('.situacija').forEach(card=>{
+    const matchQ=!q||card.dataset.search.includes(q);
+    const matchT=active==='all'||card.dataset.tags.split('|').includes(active);
+    const vis=matchQ&&matchT;
+    card.classList.toggle('hidden',!vis);
+    if(vis){shown++; if(q) {card.classList.add('open');card.querySelector('.head').setAttribute('aria-expanded',true);} }
+  });
+  noresult.classList.toggle('show',shown===0);
+}
+search.addEventListener('input',applyFilters);
+
+/* tag filters */
+$$('.filter').forEach(b=>b.addEventListener('click',()=>{
+  $('.filter.active').classList.remove('active');
+  b.classList.add('active');
+  applyFilters();
+}));
+/* click tag chip -> filter */
+$$('.tag').forEach(t=>t.addEventListener('click',e=>{
+  e.stopPropagation();
+  const f=$$('.filter').find(x=>x.dataset.filter===t.dataset.tag);
+  if(f){$('.filter.active').classList.remove('active');f.classList.add('active');applyFilters();
+    window.scrollTo({top:0,behavior:'smooth'});}
+}));
+
+/* active nav highlight via scroll */
+const links=$$('.navlink');
+const map=new Map(links.map(l=>[l.getAttribute('href').slice(1),l]));
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('active'));
+      const l=map.get(e.target.id); if(l)l.classList.add('active');
+    }
+  });
+},{rootMargin:'-40% 0px -55% 0px'});
+$$('.situacija').forEach(c=>io.observe(c));
+
+/* open on nav click */
+links.forEach(l=>l.addEventListener('click',()=>{
+  const card=$('#'+l.getAttribute('href').slice(1));
+  if(card){card.classList.add('open');card.querySelector('.head').setAttribute('aria-expanded',true);}
+}));
+
+/* to top */
+const totop=$('#totop');
+addEventListener('scroll',()=>{totop.classList.toggle('show',scrollY>600);});
+totop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
